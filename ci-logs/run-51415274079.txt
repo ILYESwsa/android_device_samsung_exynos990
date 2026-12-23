@@ -1,258 +1,258 @@
-== Wed Dec 23 20:10:10 UTC 2026 run=51415274079 sha=8c6cc63ee925a38de7e9414a5cfea409b57a4a1e
+== Wed Dec 23 20:12:11 UTC 2026 run=51415274079 sha=8c6cc63ee925a38de7e9414a5cfea409b57a4a1e
                total        used        free      shared  buff/cache   available
-Mem:           15988        5319         356          32       10312       10290
-Swap:          28671         200       28471
-/dev/root       146G  115G   32G  79% /
+Mem:           15988        5411         255          32       10321       10198
+Swap:          28671         199       28472
+/dev/root       146G  115G   31G  79% /
 == oom/kill messages
 == last 250 lines of build.log
-[ 52% 12612/24102] //bionic/libc:libc_openbsd clang upstream-openbsd/lib/libc/string/wcswidth.c (priority: 13)
-[ 52% 12613/24102] //bionic/libc:libc_openbsd clang bionic/fts.c (priority: 13)
-[ 52% 12614/24102] //bionic/libc:libc_openbsd clang++ stdio/vfprintf.cpp (priority: 13)
-[ 52% 12615/24102] //bionic/libc:libc_openbsd clang++ stdio/vfwprintf.cpp (priority: 13)
-[ 52% 12616/24102] //bionic/libc:libc_openbsd clang upstream-openbsd/lib/libc/string/strcat.c (priority: 13)
-[ 52% 12617/24102] //bionic/libc:libc_openbsd clang upstream-openbsd/lib/libc/string/stpncpy.c (priority: 13)
-[ 52% 12618/24102] //bionic/libc:libc_openbsd clang upstream-openbsd/lib/libc/string/strncat.c (priority: 13)
-[ 52% 12619/24102] //bionic/libc:libc_openbsd clang upstream-openbsd/lib/libc/string/strncpy.c (priority: 13)
-[ 52% 12620/24102] //bionic/libc:libc_openbsd_large_stack clang upstream-openbsd/lib/libc/string/memmem.c (priority: 13)
-[ 52% 12621/24102] //bionic/libc:libc_openbsd_large_stack clang upstream-openbsd/lib/libc/string/strstr.c (priority: 13)
-[ 52% 12622/24102] //bionic/libc:libc_static_dispatch clang++ arch-arm64/dynamic_function_dispatch.cpp (priority: 13)
-[ 52% 12623/24102] //bionic/libc:libc_static_dispatch clang++ arch-arm64/dynamic_function_dispatch.cpp (priority: 13)
-[ 52% 12624/24102] //bionic/libc:libc_syscalls clang++ bionic/__set_errno.cpp (priority: 13)
-[ 52% 12625/24102] //bionic/libc:libc_syscalls clang syscalls-arm64.S (priority: 13)
-[ 52% 12626/24102] //bionic/libc:libc_tzcode clang tzcode/asctime.c (priority: 13)
-[ 52% 12627/24102] //bionic/libc:libc_tzcode clang tzcode/difftime.c (priority: 13)
-[ 52% 12628/24102] //bionic/libc:libc_tzcode clang tzcode/localtime.c (priority: 13)
-[ 52% 12629/24102] //bionic/libc:libc_tzcode clang tzcode/strftime.c (priority: 13)
-[ 52% 12630/24102] //bionic/libc:libc_tzcode clang tzcode/strptime.c (priority: 13)
-[ 52% 12631/24102] //bionic/libc:libc_tzcode clang++ tzcode/bionic.cpp (priority: 13)
-[ 52% 12632/24102] //bionic/libc:libc_tzcode clang upstream-openbsd/lib/libc/locale/_def_time.c (priority: 13)
-[ 52% 12633/24102] //bionic/libc:libc_tzcode clang upstream-freebsd/lib/libc/locale/wcsftime.c (priority: 13)
-[ 52% 12634/24102] //bionic/libc:libc_unwind_static clang++ bionic/dl_iterate_phdr_static.cpp (priority: 13)
-[ 52% 12635/24102] //bionic/libc:libc_unwind_static clang++ bionic/dl_iterate_phdr_static.cpp (priority: 13)
-[ 52% 12636/24102] //external/libcap:libcap strip libcap.so (priority: 13)
-[ 52% 12637/24102] //external/libcap:libcap clang libcap/cap_alloc.c (priority: 13)
-[ 52% 12638/24102] //external/libcap:libcap clang libcap/cap_extint.c (priority: 13)
-[ 52% 12639/24102] //external/libcap:libcap clang libcap/cap_file.c (priority: 13)
-[ 52% 12640/24102] //external/libcap:libcap clang libcap/cap_flag.c (priority: 13)
-[ 52% 12641/24102] //external/libcap:libcap clang libcap/cap_proc.c (priority: 13)
-[ 52% 12642/24102] //external/libcap:libcap clang libcap/cap_text.c (priority: 13)
-[ 52% 12643/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/a_bitstr.cc (priority: 13)
-[ 52% 12644/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/a_bool.cc (priority: 13)
-[ 52% 12645/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/a_d2i_fp.cc (priority: 13)
-[ 52% 12646/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/a_dup.cc (priority: 13)
-[ 52% 12647/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/a_gentm.cc (priority: 13)
-[ 52% 12648/24102] //system/core/healthd:libcharger_sysprop clang++ sysprop/charger.sysprop.cpp (priority: 13)
-[ 52% 12649/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/a_i2d_fp.cc (priority: 13)
-[ 52% 12650/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/a_mbstr.cc (priority: 13)
-[ 52% 12651/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/a_int.cc (priority: 13)
-[ 52% 12652/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/a_octet.cc (priority: 13)
-[ 52% 12653/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/a_object.cc (priority: 13)
-[ 52% 12654/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/a_strex.cc (priority: 13)
-[ 52% 12655/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/a_strnid.cc (priority: 13)
-[ 52% 12656/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/a_time.cc (priority: 13)
-[ 52% 12657/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/a_type.cc (priority: 13)
-[ 52% 12658/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/a_utctm.cc (priority: 13)
-[ 52% 12659/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/asn1_par.cc (priority: 13)
-[ 52% 12660/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/asn_pack.cc (priority: 13)
-[ 52% 12661/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/f_int.cc (priority: 13)
-[ 52% 12662/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/f_string.cc (priority: 13)
-[ 52% 12663/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/asn1_lib.cc (priority: 13)
-[ 52% 12664/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/posix_time.cc (priority: 13)
-[ 52% 12665/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/tasn_enc.cc (priority: 13)
-[ 52% 12666/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/tasn_dec.cc (priority: 13)
-[ 52% 12667/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/tasn_fre.cc (priority: 13)
-[ 52% 12668/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/tasn_typ.cc (priority: 13)
-[ 52% 12669/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/tasn_new.cc (priority: 13)
-[ 52% 12670/24102] //external/boringssl:libcrypto_static clang++ src/crypto/asn1/tasn_utl.cc (priority: 13)
-[ 52% 12671/24102] //external/boringssl:libcrypto_static clang++ src/crypto/base64/base64.cc (priority: 13)
-[ 52% 12672/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bio/bio.cc (priority: 13)
-[ 52% 12673/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bio/bio_mem.cc (priority: 13)
-[ 52% 12674/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bio/errno.cc (priority: 13)
-[ 52% 12675/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bio/connect.cc (priority: 13)
-[ 52% 12676/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bio/fd.cc (priority: 13)
-[ 52% 12677/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bio/file.cc (priority: 13)
-[ 52% 12678/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bio/hexdump.cc (priority: 13)
-[ 52% 12679/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bio/printf.cc (priority: 13)
-[ 52% 12680/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bio/pair.cc (priority: 13)
-[ 52% 12681/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bio/socket.cc (priority: 13)
-[ 52% 12682/24102] //external/boringssl:libcrypto_static clang++ src/crypto/blake2/blake2.cc (priority: 13)
-[ 52% 12683/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bio/socket_helper.cc (priority: 13)
-[ 52% 12684/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bn_extra/bn_asn1.cc (priority: 13)
-[ 52% 12685/24102] //external/boringssl:libcrypto_static clang++ src/crypto/buf/buf.cc (priority: 13)
-[ 52% 12686/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bn_extra/convert.cc (priority: 13)
-[ 52% 12687/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bytestring/ber.cc (priority: 13)
-[ 52% 12688/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bytestring/asn1_compat.cc (priority: 13)
-[ 52% 12689/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bytestring/cbb.cc (priority: 13)
-[ 52% 12690/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bytestring/unicode.cc (priority: 13)
-[ 52% 12691/24102] //external/boringssl:libcrypto_static clang++ src/crypto/bytestring/cbs.cc (priority: 13)
-[ 52% 12692/24102] //external/boringssl:libcrypto_static clang++ src/crypto/chacha/chacha.cc (priority: 13)
-[ 52% 12693/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cipher_extra/derive_key.cc (priority: 13)
-[ 52% 12694/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cipher_extra/cipher_extra.cc (priority: 13)
-[ 52% 12695/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cipher_extra/e_aesctrhmac.cc (priority: 13)
-[ 52% 12696/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cipher_extra/e_aesgcmsiv.cc (priority: 13)
-[ 52% 12697/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cipher_extra/e_chacha20poly1305.cc (priority: 13)
-[ 52% 12698/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cipher_extra/e_des.cc (priority: 13)
-[ 52% 12699/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cipher_extra/e_null.cc (priority: 13)
-[ 52% 12700/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cipher_extra/e_rc2.cc (priority: 13)
-[ 52% 12701/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cipher_extra/e_rc4.cc (priority: 13)
-[ 52% 12702/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cipher_extra/e_tls.cc (priority: 13)
-[ 52% 12703/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cipher_extra/tls_cbc.cc (priority: 13)
-[ 52% 12704/24102] //external/boringssl:libcrypto_static clang++ src/crypto/conf/conf.cc (priority: 13)
-[ 52% 12705/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cpu_aarch64_apple.cc (priority: 13)
-[ 52% 12706/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cpu_aarch64_fuchsia.cc (priority: 13)
-[ 52% 12707/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cpu_aarch64_openbsd.cc (priority: 13)
-[ 52% 12708/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cpu_aarch64_linux.cc (priority: 13)
-[ 52% 12709/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cpu_aarch64_sysreg.cc (priority: 13)
-[ 52% 12710/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cpu_aarch64_win.cc (priority: 13)
-[ 52% 12711/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cpu_arm_freebsd.cc (priority: 13)
-[ 52% 12712/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cpu_intel.cc (priority: 13)
-[ 52% 12713/24102] //external/boringssl:libcrypto_static clang++ src/crypto/cpu_arm_linux.cc (priority: 13)
-[ 52% 12714/24102] //external/boringssl:libcrypto_static clang++ src/crypto/crypto.cc (priority: 13)
-[ 52% 12715/24102] //external/boringssl:libcrypto_static clang++ src/crypto/curve25519/curve25519_64_adx.cc (priority: 13)
-[ 52% 12716/24102] //external/boringssl:libcrypto_static clang++ src/crypto/curve25519/curve25519.cc (priority: 13)
-[ 52% 12717/24102] //external/boringssl:libcrypto_static clang++ src/crypto/curve25519/spake25519.cc (priority: 13)
-[ 52% 12718/24102] //external/boringssl:libcrypto_static clang++ src/crypto/des/des.cc (priority: 13)
-[ 52% 12719/24102] //external/boringssl:libcrypto_static clang++ src/crypto/dh_extra/dh_asn1.cc (priority: 13)
-[ 52% 12720/24102] //external/boringssl:libcrypto_static clang++ src/crypto/dh_extra/params.cc (priority: 13)
-[ 52% 12721/24102] //external/boringssl:libcrypto_static clang++ src/crypto/digest_extra/digest_extra.cc (priority: 13)
-[ 52% 12722/24102] //external/boringssl:libcrypto_static clang++ src/crypto/dsa/dsa.cc (priority: 13)
-[ 52% 12723/24102] //external/boringssl:libcrypto_static clang++ src/crypto/dsa/dsa_asn1.cc (priority: 13)
-[ 52% 12724/24102] //external/boringssl:libcrypto_static clang++ src/crypto/ec_extra/ec_asn1.cc (priority: 13)
-[ 52% 12725/24102] //external/boringssl:libcrypto_static clang++ src/crypto/ec_extra/ec_derive.cc (priority: 13)
-[ 52% 12726/24102] //external/boringssl:libcrypto_static clang++ src/crypto/ec_extra/hash_to_curve.cc (priority: 13)
-[ 52% 12727/24102] //external/boringssl:libcrypto_static clang++ src/crypto/ecdh_extra/ecdh_extra.cc (priority: 13)
-[ 52% 12728/24102] //external/boringssl:libcrypto_static clang++ src/crypto/engine/engine.cc (priority: 13)
-[ 52% 12729/24102] //external/boringssl:libcrypto_static clang++ src/crypto/ecdsa_extra/ecdsa_asn1.cc (priority: 13)
-[ 52% 12730/24102] //external/boringssl:libcrypto_static clang++ src/crypto/err/err.cc (priority: 13)
-[ 52% 12731/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/evp.cc (priority: 13)
-[ 52% 12732/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/evp_ctx.cc (priority: 13)
-[ 52% 12733/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/p_dh.cc (priority: 13)
-[ 52% 12734/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/evp_asn1.cc (priority: 13)
-[ 52% 12735/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/p_dh_asn1.cc (priority: 13)
-[ 52% 12736/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/p_dsa_asn1.cc (priority: 13)
-[ 52% 12737/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/p_ec_asn1.cc (priority: 13)
-[ 52% 12738/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/p_ed25519.cc (priority: 13)
-[ 52% 12739/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/p_ec.cc (priority: 13)
-[ 52% 12740/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/p_hkdf.cc (priority: 13)
-[ 52% 12741/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/p_ed25519_asn1.cc (priority: 13)
-[ 52% 12742/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/p_rsa_asn1.cc (priority: 13)
-[ 52% 12743/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/p_rsa.cc (priority: 13)
-[ 52% 12744/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/p_x25519.cc (priority: 13)
-[ 52% 12745/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/pbkdf.cc (priority: 13)
-[ 52% 12746/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/p_x25519_asn1.cc (priority: 13)
-[ 52% 12747/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/print.cc (priority: 13)
-[ 52% 12748/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/scrypt.cc (priority: 13)
-[ 52% 12749/24102] //external/boringssl:libcrypto_static clang++ src/crypto/evp/sign.cc (priority: 13)
-[ 52% 12750/24102] //external/boringssl:libcrypto_static clang++ src/crypto/fipsmodule/fips_shared_support.cc (priority: 13)
-[ 52% 12751/24102] //external/boringssl:libcrypto_static clang++ src/crypto/ex_data.cc (priority: 13)
-[ 52% 12752/24102] //external/boringssl:libcrypto_static clang++ src/crypto/hpke/hpke.cc (priority: 13)
-[ 52% 12753/24102] //external/boringssl:libcrypto_static clang++ src/crypto/hrss/hrss.cc (priority: 13)
-[ 52% 12754/24102] //external/boringssl:libcrypto_static clang++ src/crypto/kyber/kyber.cc (priority: 13)
-[ 52% 12755/24102] //external/boringssl:libcrypto_static clang++ src/crypto/lhash/lhash.cc (priority: 13)
-[ 52% 12756/24102] //external/boringssl:libcrypto_static clang++ src/crypto/md4/md4.cc (priority: 13)
-[ 52% 12757/24102] //external/boringssl:libcrypto_static clang++ src/crypto/md5/md5.cc (priority: 13)
-[ 52% 12758/24102] //external/boringssl:libcrypto_static clang++ src/crypto/mldsa/mldsa.cc (priority: 13)
-[ 52% 12759/24102] //external/boringssl:libcrypto_static clang++ src/crypto/mlkem/mlkem.cc (priority: 13)
-[ 52% 12760/24102] //external/boringssl:libcrypto_static clang++ src/crypto/mem.cc (priority: 13)
-[ 52% 12761/24102] //external/boringssl:libcrypto_static clang++ src/crypto/obj/obj_xref.cc (priority: 13)
-[ 52% 12762/24102] //external/boringssl:libcrypto_static clang++ src/crypto/obj/obj.cc (priority: 13)
-[ 52% 12763/24102] //external/boringssl:libcrypto_static clang++ src/crypto/pem/pem_all.cc (priority: 13)
-[ 52% 12764/24102] //external/boringssl:libcrypto_static clang++ src/crypto/pem/pem_info.cc (priority: 13)
-[ 52% 12765/24102] //external/boringssl:libcrypto_static clang++ src/crypto/pem/pem_oth.cc (priority: 13)
-[ 52% 12766/24102] //external/boringssl:libcrypto_static clang++ src/crypto/pem/pem_pk8.cc (priority: 13)
-[ 52% 12767/24102] //external/boringssl:libcrypto_static clang++ src/crypto/pem/pem_pkey.cc (priority: 13)
-[ 52% 12768/24102] //external/boringssl:libcrypto_static clang++ src/crypto/pem/pem_lib.cc (priority: 13)
-[ 52% 12769/24102] //external/boringssl:libcrypto_static clang++ src/crypto/pem/pem_x509.cc (priority: 13)
-[ 52% 12770/24102] //external/boringssl:libcrypto_static clang++ src/crypto/pem/pem_xaux.cc (priority: 13)
-[ 52% 12771/24102] //external/boringssl:libcrypto_static clang++ src/crypto/pkcs7/pkcs7.cc (priority: 13)
-[ 52% 12772/24102] //external/boringssl:libcrypto_static clang++ src/crypto/pkcs7/pkcs7_x509.cc (priority: 13)
-[ 52% 12773/24102] //external/boringssl:libcrypto_static clang++ src/crypto/pkcs8/p5_pbev2.cc (priority: 13)
-[ 52% 12774/24102] //external/boringssl:libcrypto_static clang++ src/crypto/pkcs8/pkcs8.cc (priority: 13)
-[ 53% 12775/24102] //external/boringssl:libcrypto_static clang++ src/crypto/pkcs8/pkcs8_x509.cc (priority: 13)
-[ 53% 12776/24102] //external/boringssl:libcrypto_static clang++ src/crypto/poly1305/poly1305.cc (priority: 13)
-[ 53% 12777/24102] //external/boringssl:libcrypto_static clang++ src/crypto/poly1305/poly1305_arm.cc (priority: 13)
-[ 53% 12778/24102] //external/boringssl:libcrypto_static clang++ src/crypto/poly1305/poly1305_vec.cc (priority: 13)
-[ 53% 12779/24102] //external/boringssl:libcrypto_static clang++ src/crypto/rand_extra/deterministic.cc (priority: 13)
-[ 53% 12780/24102] //external/boringssl:libcrypto_static clang++ src/crypto/pool/pool.cc (priority: 13)
-[ 53% 12781/24102] //external/boringssl:libcrypto_static clang++ src/crypto/rand_extra/fork_detect.cc (priority: 13)
-[ 53% 12782/24102] //external/boringssl:libcrypto_static clang++ src/crypto/rand_extra/forkunsafe.cc (priority: 13)
-[ 53% 12783/24102] //external/boringssl:libcrypto_static clang++ src/crypto/rand_extra/getentropy.cc (priority: 13)
-[ 53% 12784/24102] //external/boringssl:libcrypto_static clang++ src/crypto/rand_extra/ios.cc (priority: 13)
-[ 53% 12785/24102] //external/boringssl:libcrypto_static clang++ src/crypto/rand_extra/rand_extra.cc (priority: 13)
-[ 53% 12786/24102] //external/boringssl:libcrypto_static clang++ src/crypto/rand_extra/trusty.cc (priority: 13)
-[ 53% 12787/24102] //external/boringssl:libcrypto_static clang++ src/crypto/rand_extra/passive.cc (priority: 13)
-[ 53% 12788/24102] //external/boringssl:libcrypto_static clang++ src/crypto/rand_extra/urandom.cc (priority: 13)
-[ 53% 12789/24102] //external/boringssl:libcrypto_static clang++ src/crypto/rand_extra/windows.cc (priority: 13)
-[ 53% 12790/24102] //external/boringssl:libcrypto_static clang++ src/crypto/rc4/rc4.cc (priority: 13)
-[ 53% 12791/24102] //external/boringssl:libcrypto_static clang++ src/crypto/refcount.cc (priority: 13)
-[ 53% 12792/24102] //external/boringssl:libcrypto_static clang++ src/crypto/rsa_extra/rsa_asn1.cc (priority: 13)
-[ 53% 12793/24102] //external/boringssl:libcrypto_static clang++ src/crypto/rsa_extra/rsa_extra.cc (priority: 13)
-[ 53% 12794/24102] //external/boringssl:libcrypto_static clang++ src/crypto/rsa_extra/rsa_print.cc (priority: 13)
-[ 53% 12795/24102] //external/boringssl:libcrypto_static clang++ src/crypto/rsa_extra/rsa_crypt.cc (priority: 13)
-[ 53% 12796/24102] //external/boringssl:libcrypto_static clang++ src/crypto/sha/sha1.cc (priority: 13)
-[ 53% 12797/24102] //external/boringssl:libcrypto_static clang++ src/crypto/sha/sha256.cc (priority: 13)
-[ 53% 12798/24102] //external/boringssl:libcrypto_static clang++ src/crypto/sha/sha512.cc (priority: 13)
-[ 53% 12799/24102] //external/boringssl:libcrypto_static clang++ src/crypto/slhdsa/slhdsa.cc (priority: 13)
-[ 53% 12800/24102] //external/boringssl:libcrypto_static clang++ src/crypto/siphash/siphash.cc (priority: 13)
-[ 53% 12801/24102] //external/boringssl:libcrypto_static clang++ src/crypto/stack/stack.cc (priority: 13)
-[ 53% 12802/24102] //external/boringssl:libcrypto_static clang++ src/crypto/spake2plus/spake2plus.cc (priority: 13)
-[ 53% 12803/24102] //external/boringssl:libcrypto_static clang++ src/crypto/thread.cc (priority: 13)
-[ 53% 12804/24102] //external/boringssl:libcrypto_static clang++ src/crypto/thread_none.cc (priority: 13)
-[ 53% 12805/24102] //external/boringssl:libcrypto_static clang++ src/crypto/thread_pthread.cc (priority: 13)
-[ 53% 12806/24102] //external/boringssl:libcrypto_static clang++ src/crypto/thread_win.cc (priority: 13)
-[ 53% 12807/24102] //external/boringssl:libcrypto_static clang++ src/crypto/trust_token/pmbtoken.cc (priority: 13)
-[ 53% 12808/24102] //external/boringssl:libcrypto_static clang++ src/crypto/trust_token/trust_token.cc (priority: 13)
-[ 53% 12809/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/a_digest.cc (priority: 13)
-[ 53% 12810/24102] //external/boringssl:libcrypto_static clang++ src/crypto/trust_token/voprf.cc (priority: 13)
-[ 53% 12811/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/a_sign.cc (priority: 13)
-[ 53% 12812/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/a_verify.cc (priority: 13)
-[ 53% 12813/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/algorithm.cc (priority: 13)
-[ 53% 12814/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/asn1_gen.cc (priority: 13)
-[ 53% 12815/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/by_dir.cc (priority: 13)
-[ 53% 12816/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/i2d_pr.cc (priority: 13)
-[ 53% 12817/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/name_print.cc (priority: 13)
-[ 53% 12818/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/by_file.cc (priority: 13)
-[ 53% 12819/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/rsa_pss.cc (priority: 13)
-[ 53% 12820/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/policy.cc (priority: 13)
-[ 53% 12821/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/t_crl.cc (priority: 13)
-[ 53% 12822/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/t_req.cc (priority: 13)
-[ 53% 12823/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/t_x509.cc (priority: 13)
-[ 53% 12824/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/t_x509a.cc (priority: 13)
-[ 53% 12825/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_akey.cc (priority: 13)
-[ 53% 12826/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_akeya.cc (priority: 13)
-[ 53% 12827/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_alt.cc (priority: 13)
-[ 53% 12828/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_bcons.cc (priority: 13)
-[ 53% 12829/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_bitst.cc (priority: 13)
-[ 53% 12830/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_conf.cc (priority: 13)
-[ 53% 12831/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_cpols.cc (priority: 13)
-[ 53% 12832/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_crld.cc (priority: 13)
-[ 53% 12833/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_enum.cc (priority: 13)
-[ 53% 12834/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_extku.cc (priority: 13)
-[ 53% 12835/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_genn.cc (priority: 13)
-[ 53% 12836/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_ia5.cc (priority: 13)
-[ 53% 12837/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_info.cc (priority: 13)
-[ 53% 12838/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_int.cc (priority: 13)
-[ 53% 12839/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_lib.cc (priority: 13)
-[ 53% 12840/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_ncons.cc (priority: 13)
-[ 53% 12841/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_ocsp.cc (priority: 13)
-[ 53% 12842/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_pcons.cc (priority: 13)
-[ 53% 12843/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_pmaps.cc (priority: 13)
-[ 53% 12844/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_prn.cc (priority: 13)
-[ 53% 12845/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_skey.cc (priority: 13)
-[ 53% 12846/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_purp.cc (priority: 13)
-[ 53% 12847/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/x509.cc (priority: 13)
-[ 53% 12848/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/v3_utl.cc (priority: 13)
-[ 53% 12849/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/x509_att.cc (priority: 13)
-[ 53% 12850/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/x509_d2.cc (priority: 13)
-[ 53% 12851/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/x509_def.cc (priority: 13)
-[ 53% 12852/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/x509_cmp.cc (priority: 13)
-[ 53% 12853/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/x509_ext.cc (priority: 13)
-[ 53% 12854/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/x509_lu.cc (priority: 13)
-[ 53% 12855/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/x509_obj.cc (priority: 13)
-[ 53% 12856/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/x509_req.cc (priority: 13)
-[ 53% 12857/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/x509_set.cc (priority: 13)
-[ 53% 12858/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/x509_txt.cc (priority: 13)
-[ 53% 12859/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/x509_trs.cc (priority: 13)
-[ 53% 12860/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/x509_v3.cc (priority: 13)
-[ 53% 12861/24102] //external/boringssl:libcrypto_static clang++ src/crypto/x509/x509_vfy.cc (priority: 13)
+      |         ^
+      |         ==
+external/bash/subst.c:9621:13: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 9621 |       if (c = string[sindex])
+      |           ~~^~~~~~~~~~~~~~~~
+external/bash/subst.c:9621:13: note: place parentheses around the assignment to silence this warning
+ 9621 |       if (c = string[sindex])
+      |             ^               
+      |           (                 )
+external/bash/subst.c:9621:13: note: use '==' to turn this assignment into an equality comparison
+ 9621 |       if (c = string[sindex])
+      |             ^
+      |             ==
+external/bash/subst.c:11887:31: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 11887 |   for (dquote = sindex = 0; c = string[sindex];)
+       |                             ~~^~~~~~~~~~~~~~~~
+external/bash/subst.c:11887:31: note: place parentheses around the assignment to silence this warning
+ 11887 |   for (dquote = sindex = 0; c = string[sindex];)
+       |                               ^               
+       |                             (                 )
+external/bash/subst.c:11887:31: note: use '==' to turn this assignment into an equality comparison
+ 11887 |   for (dquote = sindex = 0; c = string[sindex];)
+       |                               ^
+       |                               ==
+external/bash/subst.c:12431:33: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 12431 |           for (eindex = 0; temp_string = expansions[eindex]; eindex++)
+       |                            ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+external/bash/subst.c:12431:33: note: place parentheses around the assignment to silence this warning
+ 12431 |           for (eindex = 0; temp_string = expansions[eindex]; eindex++)
+       |                                        ^                   
+       |                            (                               )
+external/bash/subst.c:12431:33: note: use '==' to turn this assignment into an equality comparison
+ 12431 |           for (eindex = 0; temp_string = expansions[eindex]; eindex++)
+       |                                        ^
+       |                                        ==
+external/bash/subst.c:12692:12: warning: array subscript is of type 'char' [-Wchar-subscripts]
+ 12692 |               omap[l->word->word[oind]] = 1;
+       |                   ^~~~~~~~~~~~~~~~~~~~
+19 warnings generated.
+[ 60% 14596/24102] //external/bash:bash clang xmalloc.c (priority: 12)
+[ 60% 14597/24102] //external/bc:bc clang src/args.c (priority: 12)
+[ 60% 14598/24102] //external/bc:bc clang src/bc.c (priority: 12)
+[ 60% 14599/24102] //external/bc:bc clang src/bc_lex.c (priority: 12)
+[ 60% 14600/24102] //external/bc:bc clang src/bc_parse.c (priority: 12)
+[ 60% 14601/24102] //external/bc:bc clang src/data.c (priority: 12)
+[ 60% 14602/24102] //external/bash:bash clang y.tab.c (priority: 12)
+/usr/local/src/chet/src/bash/src/parse.y:2924:28: warning: passing 'const char *' to parameter of type 'char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 2924 |       report_syntax_error (_("maximum here-document count exceeded"));
+      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+external/bash/bashintl.h:36:18: note: expanded from macro '_'
+   36 | #define _(msgid)        gettext(msgid)
+      |                         ^~~~~~~~~~~~~~
+external/bash/include/gettext.h:46:25: note: expanded from macro 'gettext'
+   46 | # define gettext(Msgid) ((const char *) (Msgid))
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/src/chet/src/bash/src/parse.y:210:47: note: passing argument to parameter here
+  210 | static void report_syntax_error PARAMS((char *));
+      |                                               ^
+/usr/local/src/chet/src/bash/src/parse.y:4550:17: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 4550 |       if (etext = error_token_from_token (cond_token))
+      |           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/src/chet/src/bash/src/parse.y:4550:17: note: place parentheses around the assignment to silence this warning
+ 4550 |       if (etext = error_token_from_token (cond_token))
+      |                 ^                                    
+      |           (                                          )
+/usr/local/src/chet/src/bash/src/parse.y:4550:17: note: use '==' to turn this assignment into an equality comparison
+ 4550 |       if (etext = error_token_from_token (cond_token))
+      |                 ^
+      |                 ==
+/usr/local/src/chet/src/bash/src/parse.y:4632:14: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 4632 |           if (etext = error_token_from_token (cond_token))
+      |               ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/src/chet/src/bash/src/parse.y:4632:14: note: place parentheses around the assignment to silence this warning
+ 4632 |           if (etext = error_token_from_token (cond_token))
+      |                     ^                                    
+      |               (                                          )
+/usr/local/src/chet/src/bash/src/parse.y:4632:14: note: use '==' to turn this assignment into an equality comparison
+ 4632 |           if (etext = error_token_from_token (cond_token))
+      |                     ^
+      |                     ==
+/usr/local/src/chet/src/bash/src/parse.y:4664:14: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 4664 |           if (etext = error_token_from_token (tok))
+      |               ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/src/chet/src/bash/src/parse.y:4664:14: note: place parentheses around the assignment to silence this warning
+ 4664 |           if (etext = error_token_from_token (tok))
+      |                     ^                             
+      |               (                                   )
+/usr/local/src/chet/src/bash/src/parse.y:4664:14: note: use '==' to turn this assignment into an equality comparison
+ 4664 |           if (etext = error_token_from_token (tok))
+      |                     ^
+      |                     ==
+/usr/local/src/chet/src/bash/src/parse.y:4715:14: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 4715 |           if (etext = error_token_from_token (tok))
+      |               ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/src/chet/src/bash/src/parse.y:4715:14: note: place parentheses around the assignment to silence this warning
+ 4715 |           if (etext = error_token_from_token (tok))
+      |                     ^                             
+      |               (                                   )
+/usr/local/src/chet/src/bash/src/parse.y:4715:14: note: use '==' to turn this assignment into an equality comparison
+ 4715 |           if (etext = error_token_from_token (tok))
+      |                     ^
+      |                     ==
+/usr/local/src/chet/src/bash/src/parse.y:4742:14: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 4742 |           if (etext = error_token_from_token (tok))
+      |               ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/src/chet/src/bash/src/parse.y:4742:14: note: place parentheses around the assignment to silence this warning
+ 4742 |           if (etext = error_token_from_token (tok))
+      |                     ^                             
+      |               (                                   )
+/usr/local/src/chet/src/bash/src/parse.y:4742:14: note: use '==' to turn this assignment into an equality comparison
+ 4742 |           if (etext = error_token_from_token (tok))
+      |                     ^
+      |                     ==
+/usr/local/src/chet/src/bash/src/parse.y:4760:22: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 4760 |       else if (etext = error_token_from_token (tok))
+      |                ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/src/chet/src/bash/src/parse.y:4760:22: note: place parentheses around the assignment to silence this warning
+ 4760 |       else if (etext = error_token_from_token (tok))
+      |                      ^                             
+      |                (                                   )
+/usr/local/src/chet/src/bash/src/parse.y:4760:22: note: use '==' to turn this assignment into an equality comparison
+ 4760 |       else if (etext = error_token_from_token (tok))
+      |                      ^
+      |                      ==
+/usr/local/src/chet/src/bash/src/parse.y:5690:12: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 5690 |   while (c = *string++)
+      |          ~~^~~~~~~~~~~
+/usr/local/src/chet/src/bash/src/parse.y:5690:12: note: place parentheses around the assignment to silence this warning
+ 5690 |   while (c = *string++)
+      |            ^          
+      |          (            )
+/usr/local/src/chet/src/bash/src/parse.y:5690:12: note: use '==' to turn this assignment into an equality comparison
+ 5690 |   while (c = *string++)
+      |            ^
+      |            ==
+/usr/local/src/chet/src/bash/src/parse.y:6106:9: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 6106 |   if (t = find_token_in_alist (tok, word_token_alist, 0))
+      |       ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/src/chet/src/bash/src/parse.y:6106:9: note: place parentheses around the assignment to silence this warning
+ 6106 |   if (t = find_token_in_alist (tok, word_token_alist, 0))
+      |         ^                                               
+      |       (                                                 )
+/usr/local/src/chet/src/bash/src/parse.y:6106:9: note: use '==' to turn this assignment into an equality comparison
+ 6106 |   if (t = find_token_in_alist (tok, word_token_alist, 0))
+      |         ^
+      |         ==
+/usr/local/src/chet/src/bash/src/parse.y:6109:9: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 6109 |   if (t = find_token_in_alist (tok, other_token_alist, 0))
+      |       ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/src/chet/src/bash/src/parse.y:6109:9: note: place parentheses around the assignment to silence this warning
+ 6109 |   if (t = find_token_in_alist (tok, other_token_alist, 0))
+      |         ^                                                
+      |       (                                                  )
+/usr/local/src/chet/src/bash/src/parse.y:6109:9: note: use '==' to turn this assignment into an equality comparison
+ 6109 |   if (t = find_token_in_alist (tok, other_token_alist, 0))
+      |         ^
+      |         ==
+/usr/local/src/chet/src/bash/src/parse.y:6261:8: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 6261 |           msg = EOF_Reached ? _("syntax error: unexpected end of file") : _("syntax error");
+      |               ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/src/chet/src/bash/src/parse.y:6385:10: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 6385 |   if (ea = expanding_alias ())
+      |       ~~~^~~~~~~~~~~~~~~~~~~~
+/usr/local/src/chet/src/bash/src/parse.y:6385:10: note: place parentheses around the assignment to silence this warning
+ 6385 |   if (ea = expanding_alias ())
+      |          ^                   
+      |       (                      )
+/usr/local/src/chet/src/bash/src/parse.y:6385:10: note: use '==' to turn this assignment into an equality comparison
+ 6385 |   if (ea = expanding_alias ())
+      |          ^
+      |          ==
+12 warnings generated.
+[ 60% 14603/24102] //external/bc:bc clang src/dc.c (priority: 12)
+[ 60% 14604/24102] //external/bc:bc clang src/dc_lex.c (priority: 12)
+[ 60% 14605/24102] //external/bc:bc clang src/dc_parse.c (priority: 12)
+[ 60% 14606/24102] //external/bc:bc clang src/history.c (priority: 12)
+[ 60% 14607/24102] //external/bc:bc clang src/file.c (priority: 12)
+[ 60% 14608/24102] //external/bc:bc clang src/lang.c (priority: 12)
+[ 60% 14609/24102] //external/bc:bc clang src/library.c (priority: 12)
+[ 60% 14610/24102] //external/bc:bc clang src/lex.c (priority: 12)
+[ 60% 14611/24102] //external/bc:bc clang src/main.c (priority: 12)
+[ 60% 14612/24102] //external/bc:bc clang src/opt.c (priority: 12)
+[ 60% 14613/24102] //external/bc:bc clang src/parse.c (priority: 12)
+[ 60% 14614/24102] //external/bc:bc clang src/num.c (priority: 12)
+[ 60% 14615/24102] //external/bc:bc clang src/rand.c (priority: 12)
+[ 60% 14616/24102] //external/bc:bc clang src/read.c (priority: 12)
+[ 60% 14617/24102] //external/bc:bc clang src/program.c (priority: 12)
+[ 60% 14618/24102] //external/bc:bc clang src/vector.c (priority: 12)
+[ 60% 14619/24102] //external/bc:bc clang gen/bc_help.c (priority: 12)
+[ 60% 14620/24102] //external/bc:bc clang src/vm.c (priority: 12)
+[ 60% 14621/24102] //external/boringssl:bcm_object remove addrsig bcm_object.o [apex31] (priority: 12)
+[ 60% 14622/24102] //external/bc:bc clang gen/lib.c (priority: 12)
+[ 60% 14623/24102] //system/extras/bootctl:bootctl clang++ bootctl.cpp (priority: 12)
+[ 60% 14624/24102] //system/core/healthd:charger clang++ charger.cpp (priority: 12)
+[ 60% 14625/24102] //build/make/tools:check_elf_file embedded python archive [linux_glibc] (priority: 12)
+[ 60% 14626/24102] //build/make/tools:check_radio_versions embedded python archive [linux_glibc] (priority: 12)
+[ 60% 14627/24102] //bionic/libc:crtbegin_static remove addrsig crtbegin_static.o (priority: 12)
+[ 60% 14628/24102] //bionic/libc:crtbegin_static remove addrsig crtbegin_static.o (priority: 12)
+[ 60% 14629/24102] cp /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/.intermediates/bionic/libc/crtend_android/android_ramdisk_arm64_armv8-2a-dotprod/crtend_android.o (priority: 12)
+[ 60% 14630/24102] //external/e2fsprogs/e2fsck:e2fsck clang e2fsck.c (priority: 12)
+[ 60% 14631/24102] //external/e2fsprogs/e2fsck:e2fsck clang super.c (priority: 12)
+[ 60% 14632/24102] //external/e2fsprogs/e2fsck:e2fsck clang pass1.c (priority: 12)
+[ 60% 14633/24102] //system/core/healthd:charger clang++ charger_utils.cpp (priority: 12)
+[ 60% 14634/24102] //external/e2fsprogs/e2fsck:e2fsck clang pass1b.c (priority: 12)
+[ 60% 14635/24102] //external/e2fsprogs/e2fsck:e2fsck clang pass2.c (priority: 12)
+[ 60% 14636/24102] //external/e2fsprogs/e2fsck:e2fsck clang pass3.c (priority: 12)
+[ 60% 14637/24102] //external/e2fsprogs/e2fsck:e2fsck clang pass4.c (priority: 12)
+[ 60% 14638/24102] //external/e2fsprogs/e2fsck:e2fsck clang logfile.c (priority: 12)
+[ 60% 14639/24102] //external/e2fsprogs/e2fsck:e2fsck clang pass5.c (priority: 12)
+[ 60% 14640/24102] //external/e2fsprogs/e2fsck:e2fsck clang recovery.c (priority: 12)
+[ 60% 14641/24102] //external/e2fsprogs/e2fsck:e2fsck clang journal.c (priority: 12)
+[ 60% 14642/24102] //external/e2fsprogs/e2fsck:e2fsck clang revoke.c (priority: 12)
+[ 60% 14643/24102] //external/e2fsprogs/e2fsck:e2fsck clang badblocks.c (priority: 12)
+[ 60% 14644/24102] //external/e2fsprogs/e2fsck:e2fsck clang util.c (priority: 12)
+[ 60% 14645/24102] //external/e2fsprogs/e2fsck:e2fsck clang dirinfo.c (priority: 12)
+[ 60% 14646/24102] //external/e2fsprogs/e2fsck:e2fsck clang unix.c (priority: 12)
+[ 60% 14647/24102] //external/e2fsprogs/e2fsck:e2fsck clang dx_dirinfo.c (priority: 12)
+[ 60% 14648/24102] //external/e2fsprogs/e2fsck:e2fsck clang ehandler.c (priority: 12)
+[ 60% 14649/24102] //external/e2fsprogs/e2fsck:e2fsck clang problem.c (priority: 12)
+[ 60% 14650/24102] //external/e2fsprogs/e2fsck:e2fsck clang message.c (priority: 12)
+[ 60% 14651/24102] //external/e2fsprogs/e2fsck:e2fsck clang ea_refcount.c (priority: 12)
+[ 60% 14652/24102] //external/e2fsprogs/e2fsck:e2fsck clang quota.c (priority: 12)
+[ 60% 14653/24102] //external/e2fsprogs/e2fsck:e2fsck clang region.c (priority: 12)
+[ 60% 14654/24102] //external/e2fsprogs/e2fsck:e2fsck clang sigcatcher.c (priority: 12)
+[ 60% 14655/24102] //external/e2fsprogs/e2fsck:e2fsck clang rehash.c (priority: 12)
+[ 60% 14656/24102] //external/e2fsprogs/e2fsck:e2fsck clang readahead.c (priority: 12)
+[ 60% 14657/24102] //external/e2fsprogs/e2fsck:e2fsck clang extents.c (priority: 12)
+[ 60% 14658/24102] //external/e2fsprogs/e2fsck:e2fsck clang encrypted_files.c (priority: 12)
+[ 60% 14659/24102] //system/core/fastboot:fastbootd clang++ device/aera_telemetry.cpp (priority: 12)
+[ 60% 14660/24102] //system/core/fastboot:fastbootd clang++ device/dual_client.cpp (priority: 12)
+[ 60% 14661/24102] //system/core/fastboot:fastbootd clang++ device/commands.cpp (priority: 12)
+[ 60% 14662/24102] //system/core/fastboot:fastbootd clang++ device/fastboot_device.cpp (priority: 12)
+[ 60% 14663/24102] //system/core/fastboot:fastbootd clang++ device/flashing.cpp (priority: 12)
+[ 60% 14664/24102] //system/core/fastboot:fastbootd clang++ device/main.cpp (priority: 12)
+[ 60% 14665/24102] //system/core/fastboot:fastbootd clang++ device/usb.cpp (priority: 12)
+[ 60% 14666/24102] //system/core/fastboot:fastbootd clang++ device/usb_iouring.cpp (priority: 12)
+[ 60% 14667/24102] //system/core/fastboot:fastbootd clang++ device/usb_client.cpp (priority: 12)
+[ 60% 14668/24102] //system/core/fastboot:fastbootd clang++ device/tcp_client.cpp (priority: 12)
+[ 60% 14669/24102] //system/core/fastboot:fastbootd clang++ device/utility.cpp (priority: 12)
+[ 60% 14670/24102] //system/core/fastboot:fastbootd clang++ device/variables.cpp (priority: 12)
+[ 60% 14671/24102] //system/sepolicy:file_contexts.concat.tmp generate file_contexts.concat.tmp (priority: 12)
+[ 60% 14672/24102] //system/sepolicy:file_contexts_bin_gen raw genrule.sbox.textproto (priority: 12)
+[ 60% 14673/24102] //system/core/fastboot:fastbootd clang++ socket.cpp (priority: 12)
+[ 60% 14674/24102] //external/ntfs-3g:fsck.ntfs clang ntfsprogs/ntfsfix.c (priority: 12)
+[ 60% 14675/24102] //external/f2fs-tools:fsck.f2fs link fsck.f2fs (priority: 12)
+[ 60% 14676/24102] //build/soong/scripts:gen_build_prop embedded python archive [linux_glibc] (priority: 12)
+[ 60% 14677/24102] //external/ntfs-3g:fsck.ntfs clang ntfsprogs/utils.c (priority: 12)
+[ 60% 14678/24102] //system/hwservicemanager:hwservicemanager clang++ service.cpp (priority: 12)
+[ 60% 14679/24102] //system/core/init:init_first_stage clang++ block_dev_initializer.cpp (priority: 12)
+[ 60% 14680/24102] //system/core/init:init_first_stage clang++ first_stage_console.cpp (priority: 12)
 == out/error.log
