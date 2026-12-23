@@ -1,0 +1,21 @@
+== Wed Dec 23 19:30:19 UTC 2026 run=51414501869 sha=79b6b2289ed0cf7c252e78d2600f66c214a1644e
+               total        used        free      shared  buff/cache   available
+Mem:           15988         654        5229          51       10104       14656
+Swap:              0           0           0
+/dev/root       146G   98G   49G  67% /
+== oom/kill messages
+== last 250 lines of build.log
+Filesystem       Size  Used Avail Use% Mounted on
+/dev/root        146G   98G   49G  67% /
+tmpfs            7.9G  172K  7.9G   1% /dev/shm
+tmpfs            3.2G 1012K  3.2G   1% /run
+tmpfs            5.0M     0  5.0M   0% /run/lock
+efivarfs         128M   34K  128M   1% /sys/firmware/efi/efivars
+/dev/nvme0n1p15  105M  6.1M   99M   6% /boot/efi
+tmpfs            1.6G   12K  1.6G   1% /run/user/1001
+               total        used        free      shared  buff/cache   available
+Mem:           15988         680        6800          51        8507       14630
+Swap:              0           0           0
+18G	/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/twrp/.repo
+57G	/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/twrp
+== out/error.log
