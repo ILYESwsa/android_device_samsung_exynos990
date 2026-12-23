@@ -1,0 +1,460 @@
+
+name: Build TWRP recovery (Galaxy S20 x1s, twrp-16.0)
+
+on:
+  push:
+    branches: [twrp-16.0]
+    # Doc-only pushes must not burn a 6-hour runner (the 2026-11-16 README push did).
+    paths-ignore:
+      - '**.md'
+      - '.gitignore'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write   # prune stale actions/cache entries (see "Prune stale caches")
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    env:
+      LC_ALL: C
+
+    steps:
+      - name: Free disk space and add swap
+        shell: bash
+        run: |
+          df -h
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost \
+            /usr/share/swift /usr/local/.ghcup /usr/local/share/powershell /usr/local/share/chromium \
+            /usr/share/miniconda /opt/microsoft /opt/az /usr/lib/google-cloud-sdk /usr/lib/jvm /usr/lib/firefox \
+            /usr/local/aws-cli /usr/local/aws-sam-cli /usr/local/julia* /usr/local/n /opt/google /usr/local/graalvm
+          sudo docker image prune -af || true
+          # Docker is never used by this build: prune with the daemon up,
+          # then stop the daemons and drop their data or rm reclaims nothing.
+          sudo docker system prune -af --volumes 2>/dev/null || true
+          sudo systemctl stop docker.service docker.socket containerd 2>/dev/null || true
+          sudo rm -rf /var/lib/docker /var/lib/containerd
+
+          # Snap packages (LXD etc.): their squashfs images are loop-mounted,
+          # so unmount first or deleting the files frees no space.
+          sudo systemctl stop snapd snapd.socket snapd.seeded.service 2>/dev/null || true
+          for m in $(awk '/ squashfs /{print $2}' /proc/mounts | sort -r); do
+            sudo umount -f "$m" 2>/dev/null || sudo umount -l "$m" 2>/dev/null || true
+          done
+          sudo rm -rf /var/lib/snapd /var/cache/snapd /snap
+
+          # Docs, man pages and translations are dead weight in a headless
+          # build; apt lists come back with apt-get update in the next step.
+          sudo rm -rf /usr/share/doc /usr/share/man /usr/share/locale /var/lib/apt/lists/*
+          sudo journalctl --rotate --vacuum-time=1s 2>/dev/null || true
+          sudo apt-get clean
+          sudo swapoff -a || true
+          sudo rm -f /swapfile /mnt/swapfile
+          ROOT_FREE=$(df --output=avail -BG / | tail -1 | tr -dc 0-9)
+          MNT_FREE=$(df --output=avail -BG /mnt 2>/dev/null | tail -1 | tr -dc 0-9)
+          echo "free GB after cleanup: /=${ROOT_FREE:-0} /mnt=${MNT_FREE:-0}"
+
+          if [ "${MNT_FREE:-0}" -gt "${ROOT_FREE:-0}" ]; then
+            sudo mkdir -p /mnt/twrp
+            sudo chown "$(id -u):$(id -g)" /mnt/twrp
+            rm -rf "$GITHUB_WORKSPACE/twrp"
+            ln -sfn /mnt/twrp "$GITHUB_WORKSPACE/twrp"
+            BIG=/mnt
+            BIGFREE=$MNT_FREE
+          else
+            mkdir -p "$GITHUB_WORKSPACE/twrp"
+            BIG=/
+            BIGFREE=$ROOT_FREE
+          fi
+
+          echo "source tree on: $BIG ($BIGFREE GB free)"
+          # What still eats the disk, in case another round of cleanup is needed.
+          sudo du -xh --max-depth=1 / 2>/dev/null | sort -rh | head -12
+          df -h
+
+      - name: Install build dependencies
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git-core gnupg flex bison build-essential zip curl zlib1g-dev \
+            libc6-dev-i386 libncurses5 lib32z1-dev x11proto-core-dev libx11-dev libgl1-mesa-dev \
+            libxml2-utils xsltproc unzip fontconfig python3 python-is-python3 bc rsync lz4 \
+            libssl-dev cpio xz-utils zstd ccache
+
+          mkdir -p ~/bin
+          curl -s https://storage.googleapis.com/git-repo-downloads/repo -o ~/bin/repo
+          chmod a+x ~/bin/repo
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+          git config --global user.name "ci"
+          git config --global user.email "ci@users.noreply.github.com"
+          git config --global color.ui false
+
+      - name: Restore ccache
+        continue-on-error: true   # a cache-service hiccup must not kill a 1.5 h run
+        uses: actions/cache/restore@v4
+        with:
+          path: twrp/out/ccache
+          key: ccache-twrp16-${{ github.run_id }}
+          restore-keys: |
+            ccache-twrp16-
+
+      - name: Restore source cache
+        id: srccache
+        continue-on-error: true   # worst case: one cold sync
+        uses: actions/cache/restore@v4
+        with:
+          # Per-run key + restore-keys: always restore the newest previous
+          # snapshot and always save a fresh one (GitHub caches are
+          # immutable, so a stable key can never be refreshed).
+          path: twrp-src-cache.tar.zst
+          key: twrp-src-twrp16-${{ github.run_id }}
+          restore-keys: |
+            twrp-src-twrp16-
+
+      - name: Checkout device tree
+        # Runs before the source sync: the sync step copies local_manifests/
+        # from this checkout into .repo before `repo sync`.
+        uses: actions/checkout@v4
+        with:
+          path: twrp/device/samsung/exynos990
+
+      - name: Sync TWRP 16.0 sources
+        shell: bash
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/twrp"
+          cd "$GITHUB_WORKSPACE/twrp"
+
+          sync_tree() {
+            # TWRP-Test twrp-16.0 is a full AOSP 16 manifest. Its twrp-default.xml
+            # already includes remove-minimal.xml (the ~600-project trim), so
+            # nothing may be added to local_manifests: a second copy removes the
+            # same projects again and repo aborts with "remove-project element
+            # specifies non-existent project" (run 50602757102).
+            repo init -u https://github.com/TWRP-Test/platform_manifest_twrp_aosp.git -b twrp-16.0 --depth=1 &&
+            # The seeded .repo may carry stale project checkout state
+            # from an earlier run; force the manifest-driven update so the
+            # manifest revisions are really fetched and checked out.
+            repo sync -c -j8 --force-sync --force-remove-dirty --no-clone-bundle --no-tags
+          }
+
+          # Seed .repo from the bounded source cache (git object stores for the
+          # biggest projects) so repo sync only has to fetch the delta.
+          SRCTAR="$GITHUB_WORKSPACE/twrp-src-cache.tar.zst"
+          SEEDED=false
+          if [ -f "$SRCTAR" ]; then
+            echo "source cache: $(stat -c %s "$SRCTAR") bytes, extracting..."
+            mkdir -p .repo
+            if tar --use-compress-program='zstd -T0' -xf "$SRCTAR" -C .repo; then
+              SEEDED=true
+              echo "seeded .repo: $(du -sh .repo 2>/dev/null | cut -f1), $(find .repo/project-objects -type d -name '*.git' 2>/dev/null | wc -l) object stores"
+            else
+              echo "source cache is corrupt, syncing cold" >&2
+              rm -rf .repo
+            fi
+          else
+            echo "no source cache, full sync"
+          fi
+
+          if ! sync_tree; then
+            if [ "$SEEDED" = true ]; then
+              echo "::warning::sync with the seeded .repo failed, wiping the seed and retrying cold"
+              rm -rf .repo
+            else
+              echo "::warning::sync failed, retrying (repo sync resumes)"
+            fi
+            sync_tree
+          fi
+
+          df -h /
+
+      - name: Snapshot source cache
+        id: srcsnap
+        # Only when the restore missed. Re-saving a 6.6 GB snapshot every run
+        # pushed the repo over the 10 GB cache quota (old + new source cache
+        # + ccache), and GitHub then evicted the source cache or ccache, so
+        # the next build started cold. A hit keeps the existing snapshot; the
+        # sync step only fetches the delta (~13 min either way).
+        if: steps.srccache.outputs.cache-matched-key == ''
+        shell: bash
+        run: |
+          # Rebuild the bounded source cache after every sync: manifests, every
+          # chosen project's small git config dir, and the largest git object
+          # stores, capped at ~6.2 GB so that one source cache plus the 3 GB
+          # ccache fits GitHub's 10 GB cache quota (git packs barely compress,
+          # so the tar stays near raw size). The "Prune stale caches" step
+          # deletes older generations so the quota never overflows.
+          # Only project dirs whose object store made it into the budget are
+          # included; the rest are simply re-cloned on the next cold sync.
+          TAR="$GITHUB_WORKSPACE/twrp-src-cache.tar.zst"
+          rm -f "$TAR"
+          cd "$GITHUB_WORKSPACE/twrp/.repo" || { echo "no .repo, skipping"; exit 0; }
+
+          BUDGET=$((6 * 1024 * 1024 * 1024 + 200 * 1024 * 1024))   # 6.2 GB
+          # Modern repo (2.x) layout: projects/<path>.git/objects is a symlink
+          # into project-objects/<owner>/<repo>.git/objects (there are no
+          # alternates files), and object stores live in nested owner dirs
+          # (project-objects/platform/build.git, not project_build.git).
+          # Pick whole object stores biggest-first until the budget is full.
+          USED=$(du -sb manifests manifests.git 2>/dev/null | awk '{s+=$1} END{print s+0}' || true)
+          STORES=""
+          LIST="manifests manifests.git"
+          while IFS=$'\t' read -r sz p; do
+            [ "$((USED + sz))" -gt "$BUDGET" ] && continue
+            store=${p#project-objects/}
+            STORES="$STORES$store "
+            LIST="$LIST $p"
+            USED=$((USED + sz))
+          done < <(find project-objects -type d -name '*.git' -exec du -sb {} + 2>/dev/null | sort -rn)
+          echo "cached object stores:$(echo $STORES | wc -w), raw budget used: $((USED / 1024 / 1024)) MB"
+
+          # NOTE: do NOT reset LIST here — the tar must carry the object
+          # stores selected above, not just the per-project gitdirs. A gitdir
+          # whose "objects" symlink dangles (store not in the tar) forces a
+          # full re-clone at best and breaks repo sync at worst.
+          while IFS= read -r d; do
+            # repo 2.x points projects/<path>.git/objects at the shared store
+            # with a relative symlink; older repo versions used an
+            # objects/info/alternates file. Support both so the snapshot
+            # survives a repo layout change.
+            target=""
+            if [ -L "$d/objects" ]; then
+              target=$(readlink "$d/objects")
+            elif [ -f "$d/objects/info/alternates" ]; then
+              target=$(head -n1 "$d/objects/info/alternates")
+            fi
+            case "$target" in
+              *project-objects/*) ;;
+              *) continue ;;
+            esac
+            store=${target#*project-objects/}
+            store=${store%/objects}
+            store=${store%/}
+            case " $STORES " in
+              *" $store "*) LIST="$LIST $d" ;;
+            esac
+          done < <(find projects -type d -name '*.git' 2>/dev/null)
+          echo "snapshot entries: $(echo $LIST | wc -w)"
+
+          if ! tar --use-compress-program='zstd -T0' -cf "$TAR" $LIST; then
+            echo "tar failed, skipping source cache" >&2
+            rm -f "$TAR"
+            exit 0
+          fi
+          SIZE=$(stat -c %s "$TAR")
+          echo "source cache tarball: $SIZE bytes"
+          if [ "$SIZE" -lt $((100 * 1024 * 1024)) ]; then
+            echo "snapshot too small, refusing to cache" >&2
+            rm -f "$TAR"
+            exit 0
+          fi
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+
+      - name: Save source cache
+        if: steps.srcsnap.outputs.ok == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: twrp-src-cache.tar.zst
+          key: twrp-src-twrp16-${{ github.run_id }}
+
+      - name: Prepare ci-logs branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -s -o /dev/null -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/git/refs" \
+            -d "{\"ref\":\"refs/heads/ci-logs\",\"sha\":\"$GITHUB_SHA\"}" || true
+
+      - name: Disk and memory diagnostics
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            df -h
+            swapon --show
+            free -m
+            du -sh "$GITHUB_WORKSPACE/twrp/.repo" 2>/dev/null
+            du -sh --exclude=.repo "$GITHUB_WORKSPACE/twrp" 2>/dev/null
+          } > "$GITHUB_WORKSPACE/build.log" 2>&1
+
+          bash "$GITHUB_WORKSPACE/twrp/device/samsung/exynos990/.github/ci-push-log.sh"
+
+      - name: Free build disk (drop uploaded snapshot and .repo)
+        # The 2026-12-04 run died at 95% with a 100% full disk (192 MB free)
+        # while RAM was fine and swap was 99% unused — this is a disk problem
+        # only. The source snapshot is already uploaded to the Actions cache by
+        # "Save source cache", and .repo is only needed while syncing (the next
+        # run re-seeds it from the uploaded snapshot). The build itself never
+        # reads either. The swapfile is deliberately left untouched.
+        shell: bash
+        run: |
+          TAR="$GITHUB_WORKSPACE/twrp-src-cache.tar.zst"
+          if [ -f "$TAR" ]; then
+            echo "uploaded source snapshot still on disk: $(du -h "$TAR" | cut -f1) — deleting local copy"
+            rm -f "$TAR"
+          fi
+          if [ -d "$GITHUB_WORKSPACE/twrp/.repo" ]; then
+            echo ".repo (git object stores, re-seeded next run from cache): $(du -sh "$GITHUB_WORKSPACE/twrp/.repo" | cut -f1)"
+            rm -rf "$GITHUB_WORKSPACE/twrp/.repo"
+          fi
+          df -h /
+
+      - name: Add disk swap for soong_build
+        shell: bash
+        run: |
+          sudo swapoff -a || true
+          sudo rm -f /swapfile /mnt/swapfile
+
+          ROOT_FREE=$(df --output=avail -BG / | tail -1 | tr -dc 0-9)
+          MNT_FREE=$(df --output=avail -BG /mnt 2>/dev/null | tail -1 | tr -dc 0-9)
+
+          echo "free GB: /=$ROOT_FREE /mnt=${MNT_FREE:-0}"
+
+          if [ "${MNT_FREE:-0}" -ge 26 ]; then
+            SWF=/mnt/swapfile
+            FREE=$MNT_FREE
+            SZ=$(( FREE - 2 ))
+          else
+            SWF=/swapfile
+            FREE=$ROOT_FREE
+            SZ=$(( FREE - 14 ))
+          fi
+
+          [ "$SZ" -gt 28 ] && SZ=28
+
+          if [ "$SZ" -ge 8 ]; then
+            sudo fallocate -l ${SZ}G "$SWF" &&
+            sudo chmod 600 "$SWF" &&
+            sudo mkswap "$SWF" >/dev/null &&
+            sudo swapon "$SWF"
+          fi
+
+          sudo systemctl stop docker.socket docker containerd snapd mysql postgresql apache2 nginx php8.1-fpm 2>/dev/null || true
+
+          sync
+          echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null
+          sudo sysctl vm.swappiness=100
+
+          df -h
+          swapon --show
+          free -h
+
+      - name: Build recovery image
+        id: build
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PUSH="bash $GITHUB_WORKSPACE/twrp/device/samsung/exynos990/.github/ci-push-log.sh"
+
+          trap "$PUSH" EXIT
+          trap "$PUSH; exit 143" TERM
+
+          cd "$GITHUB_WORKSPACE/twrp"
+
+          export ALLOW_MISSING_DEPENDENCIES=true
+
+          # Store ccache inside the writable Android output directory.
+          export CCACHE_DIR="$GITHUB_WORKSPACE/twrp/out/ccache"
+          mkdir -p "$CCACHE_DIR"
+
+          export USE_CCACHE=1
+          export CCACHE_EXEC=/usr/bin/ccache
+          export CCACHE_MAXSIZE=3G
+          export CCACHE_COMPRESS=1
+          export CCACHE_NOHASHDIR=1
+          export CCACHE_COMPILERCHECK=content
+          export CCACHE_SLOPPINESS=include_file_mtime,include_file_ctime,time_macros
+          export CCACHE_BASEDIR="$(readlink -f "$GITHUB_WORKSPACE/twrp")"
+
+          ccache -M 3G
+          ccache -z
+
+          # Keep soong_build's Go heap small.
+          export GOGC=40
+          export GOMEMLIMIT=11GiB
+          export GOMAXPROCS=2
+
+          source build/envsetup.sh
+          lunch twrp_x1s-bp2a-eng
+
+          # Push build log every 2 minutes.
+          (
+            while true; do
+              sleep 120
+              $PUSH
+            done
+          ) &
+
+          mka adbd recoveryimage -j2 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+
+      - name: ccache stats
+        if: always()
+        shell: bash
+        run: |
+          export CCACHE_DIR="$GITHUB_WORKSPACE/twrp/out/ccache"
+          ccache -s 2>&1 | tail -12 || true
+
+      - name: Save ccache
+        # Not on cancellation: a run cancelled by a newer push has only a
+        # partial ccache (~1 GB), and saving it made "Prune stale caches"
+        # delete the full 3 GB one, so the next build ran cold (2.5 h vs 1.5 h).
+        if: steps.build.outcome == 'success' || steps.build.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: twrp/out/ccache
+          key: ccache-twrp16-${{ github.run_id }}
+
+      - name: Upload recovery image
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovery-x1s
+          path: twrp/out/target/product/x1s/recovery.img
+          if-no-files-found: error
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: |
+            build.log
+            twrp/out/error.log
+          if-no-files-found: warn
+
+      - name: Prune stale caches
+        # actions/cache storage is 10 GB per repo. The per-run ccache keys
+        # used to pile up (3 GB each) until quota eviction ate the 6.2 GB
+        # source cache, forcing full re-syncs. Keep only the newest entry of
+        # each prefix: 6.2 GB source + 3 GB ccache = 9.2 GB, always in budget.
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for PREFIX in twrp-src-twrp16- ccache-twrp16-; do
+            curl -s -H "Authorization: Bearer $GH_TOKEN" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/caches?key=$PREFIX&per_page=100" \
+              | python3 -c 'import sys, json; [print(c["id"], c["key"], c["size_in_bytes"]) for c in sorted(json.load(sys.stdin).get("actions_caches", []), key=lambda c: c["last_accessed_at"], reverse=True)[1:]]' \
+              | while read -r id key size; do
+                  echo "pruning $key ($size bytes)"
+                  curl -s -o /dev/null -X DELETE \
+                    -H "Authorization: Bearer $GH_TOKEN" \
+                    "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/caches/$id"
+                done || true
+          done
+          echo "cache pruning done"

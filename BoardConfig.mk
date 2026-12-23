@@ -51,6 +51,28 @@ BOARD_ROOT_EXTRA_FOLDERS := \
     prism \
     spu
 
+# Non-A/B device with a separate recovery partition. Declared explicitly (the
+# TWRP-Test twrp-16.0 tree only adds update_engine_sideload when
+# AB_OTA_UPDATER is true).
+AB_OTA_UPDATER := false
+BOARD_USES_RECOVERY_AS_BOOT := false
+
+# Android 16: the recovery binary links against the boot control client and
+# libandroidfw even on A-only devices. Ship the whole DT_NEEDED chain, not just
+# the top library, or the linker kills recovery at every start (found the hard
+# way on the F11 twrp-16.0 tree: init restarting 'recovery' every ~5 s).
+TARGET_RECOVERY_DEVICE_MODULES += \
+    libboot_control_client \
+    android.hardware.boot-V1-ndk \
+    libincfs \
+    libsysutils
+
+TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += \
+    $(TARGET_OUT_SHARED_LIBRARIES)/libboot_control_client.so \
+    $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.boot-V1-ndk.so \
+    $(TARGET_OUT_SHARED_LIBRARIES)/libincfs.so \
+    $(TARGET_OUT_SHARED_LIBRARIES)/libsysutils.so
+
 # Android Verified Boot
 BOARD_AVB_ENABLE := true
 BOARD_AVB_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)

@@ -19,27 +19,26 @@ Available at [https://github.com/ExtremeXT/990_upstream_v2/](https://github.com/
 
 ## Bugs
 
-- /data decryption
+- /data decryption (no TW_INCLUDE_CRYPTO flags are set; unchanged from android-12.1)
 
-## How to build
+## How to build (Android 16, `twrp-16.0` branch, x1s only)
 
-This device tree was tested and is fully compatible with [minimal-manifest-twrp](https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp).
-
-1. Set up the build environment following the instructions [here](https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp/blob/twrp-12.1/README.md#getting-started)
-
-2. In the root folder of the fetched repo, clone the device tree:
-
-```bash
-git clone https://github.com/ExtremeXT/android_device_samsung_exynos990.git -b android-12.1 device/samsung/exynos990
-```
-
-3. To build:
+This branch keeps only the Galaxy S20 (x1s). It builds against
+[TWRP-Test/platform_manifest_twrp_aosp](https://github.com/TWRP-Test/platform_manifest_twrp_aosp)
+(branch `twrp-16.0`); its `twrp-default.xml` already includes `remove-minimal.xml`, so nothing
+is added to `local_manifests`. The GitHub Actions workflow does exactly this on every push.
 
 ```bash
+repo init -u https://github.com/TWRP-Test/platform_manifest_twrp_aosp.git -b twrp-16.0 --depth=1
+repo sync -c -j8 --no-tags
+git clone https://github.com/ILYESwsa/android_device_samsung_exynos990.git -b twrp-16.0 device/samsung/exynos990
 . build/envsetup.sh
-lunch twrp_x1s-eng
+lunch twrp_x1s-bp2a-eng
 mka recoveryimage
 ```
+
+Status: bring-up, untested. The other devices (y2s, z3s, c1s, c2s, r8s) are only on the
+`android-12.1` branch.
 
 ## Copyright
 
