@@ -21,24 +21,29 @@ Available at [https://github.com/ExtremeXT/990_upstream_v2/](https://github.com/
 
 - /data decryption (no TW_INCLUDE_CRYPTO flags are set; unchanged from android-12.1)
 
-## How to build (Android 16, `twrp-16.0` branch, x1s only)
+## How to build (AERA Recovery, Android 16, `aera-16.0` branch, x1s only)
 
-This branch keeps only the Galaxy S20 (x1s). It builds against
-[TWRP-Test/platform_manifest_twrp_aosp](https://github.com/TWRP-Test/platform_manifest_twrp_aosp)
-(branch `twrp-16.0`); its `twrp-default.xml` already includes `remove-minimal.xml`, so nothing
-is added to `local_manifests`. The GitHub Actions workflow does exactly this on every push.
+This branch keeps only the Galaxy S20 (x1s) and builds AERA Recovery
+(`AERA-Recovery/android_manifest`, branch `aera-16.0`). `local_manifests/aera-gpu.xml` pins
+`bootable/recovery` to the `ILYESwsa/android_bootable_recovery` `aera-16.0-gpu` branch (upstream tip
+plus the multi-vendor GPU renderer incl. ARM Mali, and the no-KGSL browser fallback); the GitHub Actions
+workflow does this on every push. The TWRP-Test build of the same tree is the `twrp-16.0` branch.
 
 ```bash
-repo init -u https://github.com/TWRP-Test/platform_manifest_twrp_aosp.git -b twrp-16.0 --depth=1
+export AERA_BUILD_DEVICE=x1s        # BEFORE sourcing envsetup
+repo init -u https://github.com/AERA-Recovery/android_manifest.git -b aera-16.0 --depth=1
+git clone https://github.com/ILYESwsa/android_device_samsung_exynos990.git -b aera-16.0 device/samsung/exynos990
+mkdir -p .repo/local_manifests && cp device/samsung/exynos990/local_manifests/*.xml .repo/local_manifests/
 repo sync -c -j8 --no-tags
-git clone https://github.com/ILYESwsa/android_device_samsung_exynos990.git -b twrp-16.0 device/samsung/exynos990
 . build/envsetup.sh
 lunch twrp_x1s-bp2a-eng
 mka recoveryimage
 ```
 
-Status: bring-up, untested. The other devices (y2s, z3s, c1s, c2s, r8s) are only on the
-`android-12.1` branch.
+Device settings use AERA's public `AERA_*` names (raw `TW_*` only where AERA has none).
+`vendorsetup.sh` sets `AERA_DYNAMIC_SAMSUNG_FIX=1` (Exynos dynamic-partition workaround; needs a clean build).
+
+Status: bring-up, untested. `/data` decryption is not enabled (unchanged from android-12.1).
 
 ## Copyright
 

@@ -102,26 +102,26 @@ RECOVERY_SDCARD_ON_DATA := true
 # Use mke2fs to create ext4 images
 TARGET_USES_MKE2FS := true
 
-# TWRP specific build flags
-TW_DEVICE_VERSION := ArtisanROM_v3.5.0
-TW_THEME := portrait_hdpi
-TW_BRIGHTNESS_PATH := "/sys/class/backlight/panel/brightness"
-TW_CUSTOM_CPU_TEMP_PATH := "/sys/class/thermal/thermal_zone0/temp"
+# Device configuration (AERA_* names; raw TW_* only where AERA has no public name)
+AERA_DEVICE_VERSION := ArtisanROM_v3.5.0
+AERA_THEME := portrait_hdpi
+AERA_BRIGHTNESS_PATH := "/sys/class/backlight/panel/brightness"
+AERA_CUSTOM_CPU_TEMP_PATH := "/sys/class/thermal/thermal_zone0/temp"
 TW_Y_OFFSET := 100
-TW_H_OFFSET := -100
-TW_NO_REBOOT_BOOTLOADER := true
-TW_HAS_DOWNLOAD_MODE := true
-TW_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
-TW_BACKUP_EXCLUSIONS := /data/fonts/files
-TW_EXTRA_LANGUAGES := true
-TW_EXCLUDE_APEX := true
-TW_EXCLUDE_DEFAULT_USB_INIT := true
-TW_ENABLE_FS_COMPRESSION := true
-TW_INCLUDE_NTFS_3G := true
-TW_INCLUDE_LIBRESETPROP := true
-TW_INCLUDE_RESETPROP := true
-TW_INCLUDE_REPACKTOOLS := true
-TW_INCLUDE_LPDUMP := true
-TW_INCLUDE_LPTOOLS := true
-TWRP_INCLUDE_LOGCAT := true
+AERA_H_OFFSET := -100
+AERA_NO_REBOOT_BOOTLOADER := true
+AERA_HAS_DOWNLOAD_MODE := true
+AERA_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
+AERA_BACKUP_EXCLUSIONS := /data/fonts/files
+AERA_EXTRA_LANGUAGES := true
+AERA_EXCLUDE_APEX := true
+AERA_EXCLUDE_DEFAULT_USB_INIT := true
+AERA_ENABLE_FS_COMPRESSION := true
+AERA_INCLUDE_NTFS_3G := true
+AERA_INCLUDE_LIBRESETPROP := true
+AERA_INCLUDE_RESETPROP := true
+AERA_INCLUDE_REPACKTOOLS := true
+AERA_INCLUDE_LPDUMP := true
+AERA_INCLUDE_LPTOOLS := true
+AERA_INCLUDE_LOGCAT := true
 TARGET_USES_LOGD := true

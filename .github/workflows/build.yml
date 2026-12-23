@@ -1,9 +1,9 @@
 
-name: Build TWRP recovery (Galaxy S20 x1s, twrp-16.0)
+name: Build AERA recovery (Galaxy S20 x1s)
 
 on:
   push:
-    branches: [twrp-16.0]
+    branches: [aera-16.0]
     # Doc-only pushes must not burn a 6-hour runner (the 2026-11-16 README push did).
     paths-ignore:
       - '**.md'
@@ -23,6 +23,7 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 360
     env:
+      AERA_BUILD_DEVICE: x1s
       LC_ALL: C
 
     steps:
@@ -61,14 +62,14 @@ jobs:
           echo "free GB after cleanup: /=${ROOT_FREE:-0} /mnt=${MNT_FREE:-0}"
 
           if [ "${MNT_FREE:-0}" -gt "${ROOT_FREE:-0}" ]; then
-            sudo mkdir -p /mnt/twrp
-            sudo chown "$(id -u):$(id -g)" /mnt/twrp
-            rm -rf "$GITHUB_WORKSPACE/twrp"
-            ln -sfn /mnt/twrp "$GITHUB_WORKSPACE/twrp"
+            sudo mkdir -p /mnt/aera
+            sudo chown "$(id -u):$(id -g)" /mnt/aera
+            rm -rf "$GITHUB_WORKSPACE/aera"
+            ln -sfn /mnt/aera "$GITHUB_WORKSPACE/aera"
             BIG=/mnt
             BIGFREE=$MNT_FREE
           else
-            mkdir -p "$GITHUB_WORKSPACE/twrp"
+            mkdir -p "$GITHUB_WORKSPACE/aera"
             BIG=/
             BIGFREE=$ROOT_FREE
           fi
@@ -100,10 +101,10 @@ jobs:
         continue-on-error: true   # a cache-service hiccup must not kill a 1.5 h run
         uses: actions/cache/restore@v4
         with:
-          path: twrp/out/ccache
-          key: ccache-twrp16-${{ github.run_id }}
+          path: aera/out/ccache
+          key: ccache-aera16-${{ github.run_id }}
           restore-keys: |
-            ccache-twrp16-
+            ccache-aera16-
 
       - name: Restore source cache
         id: srccache
@@ -113,40 +114,43 @@ jobs:
           # Per-run key + restore-keys: always restore the newest previous
           # snapshot and always save a fresh one (GitHub caches are
           # immutable, so a stable key can never be refreshed).
-          path: twrp-src-cache.tar.zst
-          key: twrp-src-twrp16-${{ github.run_id }}
+          path: aera-src-cache.tar.zst
+          key: aera-src-aera16-${{ github.run_id }}
           restore-keys: |
-            twrp-src-twrp16-
+            aera-src-aera16-
 
       - name: Checkout device tree
         # Runs before the source sync: the sync step copies local_manifests/
         # from this checkout into .repo before `repo sync`.
         uses: actions/checkout@v4
         with:
-          path: twrp/device/samsung/exynos990
+          path: aera/device/samsung/exynos990
 
-      - name: Sync TWRP 16.0 sources
+      - name: Sync AERA 16.0 sources
         shell: bash
         run: |
-          mkdir -p "$GITHUB_WORKSPACE/twrp"
-          cd "$GITHUB_WORKSPACE/twrp"
+          mkdir -p "$GITHUB_WORKSPACE/aera"
+          cd "$GITHUB_WORKSPACE/aera"
 
           sync_tree() {
-            # TWRP-Test twrp-16.0 is a full AOSP 16 manifest. Its twrp-default.xml
-            # already includes remove-minimal.xml (the ~600-project trim), so
-            # nothing may be added to local_manifests: a second copy removes the
-            # same projects again and repo aborts with "remove-project element
-            # specifies non-existent project" (run 50602757102).
-            repo init -u https://github.com/TWRP-Test/platform_manifest_twrp_aosp.git -b twrp-16.0 --depth=1 &&
-            # The seeded .repo may carry stale project checkout state
+            # The device tree pins bootable/recovery to the fork branch with
+            # the two upstream GPU PRs (local_manifests/aera-gpu.xml); the
+            # file must be inside .repo before `repo sync` reads the
+            # manifests, so it is copied right after init. The device-tree
+            # checkout step above ran before this one.
+            repo init -u https://github.com/AERA-Recovery/android_manifest.git -b aera-16.0 --depth=1 &&
+            mkdir -p .repo/local_manifests &&
+            cp "$GITHUB_WORKSPACE/aera/device/samsung/exynos990/local_manifests/"*.xml .repo/local_manifests/ &&
+            ls -1 .repo/local_manifests/ &&
+            # The seeded .repo may carry the pinned project's checkout state
             # from an earlier run; force the manifest-driven update so the
-            # manifest revisions are really fetched and checked out.
+            # fork branch is really fetched and checked out.
             repo sync -c -j8 --force-sync --force-remove-dirty --no-clone-bundle --no-tags
           }
 
           # Seed .repo from the bounded source cache (git object stores for the
           # biggest projects) so repo sync only has to fetch the delta.
-          SRCTAR="$GITHUB_WORKSPACE/twrp-src-cache.tar.zst"
+          SRCTAR="$GITHUB_WORKSPACE/aera-src-cache.tar.zst"
           SEEDED=false
           if [ -f "$SRCTAR" ]; then
             echo "source cache: $(stat -c %s "$SRCTAR") bytes, extracting..."
@@ -192,9 +196,9 @@ jobs:
           # deletes older generations so the quota never overflows.
           # Only project dirs whose object store made it into the budget are
           # included; the rest are simply re-cloned on the next cold sync.
-          TAR="$GITHUB_WORKSPACE/twrp-src-cache.tar.zst"
+          TAR="$GITHUB_WORKSPACE/aera-src-cache.tar.zst"
           rm -f "$TAR"
-          cd "$GITHUB_WORKSPACE/twrp/.repo" || { echo "no .repo, skipping"; exit 0; }
+          cd "$GITHUB_WORKSPACE/aera/.repo" || { echo "no .repo, skipping"; exit 0; }
 
           BUDGET=$((6 * 1024 * 1024 * 1024 + 200 * 1024 * 1024))   # 6.2 GB
           # Modern repo (2.x) layout: projects/<path>.git/objects is a symlink
@@ -261,8 +265,32 @@ jobs:
         continue-on-error: true
         uses: actions/cache/save@v4
         with:
-          path: twrp-src-cache.tar.zst
-          key: twrp-src-twrp16-${{ github.run_id }}
+          path: aera-src-cache.tar.zst
+          key: aera-src-aera16-${{ github.run_id }}
+
+      - name: Apply device patches to AERA sources
+        # Tree-local patches against the AERA source repos, applied after every
+        # sync (the trees come out of .repo pristine, so this never double-
+        # applies) and before the build. A patch that no longer applies must
+        # not brick the build: warn loudly and continue without it.
+        shell: bash
+        run: |
+          AERA="$GITHUB_WORKSPACE/aera"
+          DEV="$AERA/device/samsung/exynos990"
+          apply_one() {  # $1 = patch file, $2 = repo dir under $AERA
+            echo "== applying $(basename "$1") to $2"
+            if git -C "$AERA/$2" apply --check "$1" 2>/dev/null; then
+              git -C "$AERA/$2" apply "$1" && echo "applied cleanly"
+            elif patch -d "$AERA/$2" -p1 --batch --forward --silent < "$1"; then
+              echo "applied with patch(1)"
+            else
+              echo "::warning::$(basename "$1") failed to apply to $2 - building WITHOUT it"
+            fi
+          }
+          # Screenshot fallback chain + blocked power-action feedback (generic UI).
+          # The F11-only patches (fbdev fast present, 60 Hz cap, DIRECT render,
+          # vold user0 bind mount) are not used: the S20 panel is DRM, not mtkfb.
+          apply_one "$DEV/patches/bootable_recovery-action-feedback.patch" bootable/recovery
 
       - name: Prepare ci-logs branch
         shell: bash
@@ -284,11 +312,11 @@ jobs:
             df -h
             swapon --show
             free -m
-            du -sh "$GITHUB_WORKSPACE/twrp/.repo" 2>/dev/null
-            du -sh --exclude=.repo "$GITHUB_WORKSPACE/twrp" 2>/dev/null
+            du -sh "$GITHUB_WORKSPACE/aera/.repo" 2>/dev/null
+            du -sh --exclude=.repo "$GITHUB_WORKSPACE/aera" 2>/dev/null
           } > "$GITHUB_WORKSPACE/build.log" 2>&1
 
-          bash "$GITHUB_WORKSPACE/twrp/device/samsung/exynos990/.github/ci-push-log.sh"
+          bash "$GITHUB_WORKSPACE/aera/device/samsung/exynos990/.github/ci-push-log.sh"
 
       - name: Free build disk (drop uploaded snapshot and .repo)
         # The 2026-12-04 run died at 95% with a 100% full disk (192 MB free)
@@ -299,14 +327,14 @@ jobs:
         # reads either. The swapfile is deliberately left untouched.
         shell: bash
         run: |
-          TAR="$GITHUB_WORKSPACE/twrp-src-cache.tar.zst"
+          TAR="$GITHUB_WORKSPACE/aera-src-cache.tar.zst"
           if [ -f "$TAR" ]; then
             echo "uploaded source snapshot still on disk: $(du -h "$TAR" | cut -f1) — deleting local copy"
             rm -f "$TAR"
           fi
-          if [ -d "$GITHUB_WORKSPACE/twrp/.repo" ]; then
-            echo ".repo (git object stores, re-seeded next run from cache): $(du -sh "$GITHUB_WORKSPACE/twrp/.repo" | cut -f1)"
-            rm -rf "$GITHUB_WORKSPACE/twrp/.repo"
+          if [ -d "$GITHUB_WORKSPACE/aera/.repo" ]; then
+            echo ".repo (git object stores, re-seeded next run from cache): $(du -sh "$GITHUB_WORKSPACE/aera/.repo" | cut -f1)"
+            rm -rf "$GITHUB_WORKSPACE/aera/.repo"
           fi
           df -h /
 
@@ -356,17 +384,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          PUSH="bash $GITHUB_WORKSPACE/twrp/device/samsung/exynos990/.github/ci-push-log.sh"
+          PUSH="bash $GITHUB_WORKSPACE/aera/device/samsung/exynos990/.github/ci-push-log.sh"
 
           trap "$PUSH" EXIT
           trap "$PUSH; exit 143" TERM
 
-          cd "$GITHUB_WORKSPACE/twrp"
+          cd "$GITHUB_WORKSPACE/aera"
 
           export ALLOW_MISSING_DEPENDENCIES=true
 
           # Store ccache inside the writable Android output directory.
-          export CCACHE_DIR="$GITHUB_WORKSPACE/twrp/out/ccache"
+          export CCACHE_DIR="$GITHUB_WORKSPACE/aera/out/ccache"
           mkdir -p "$CCACHE_DIR"
 
           export USE_CCACHE=1
@@ -376,7 +404,7 @@ jobs:
           export CCACHE_NOHASHDIR=1
           export CCACHE_COMPILERCHECK=content
           export CCACHE_SLOPPINESS=include_file_mtime,include_file_ctime,time_macros
-          export CCACHE_BASEDIR="$(readlink -f "$GITHUB_WORKSPACE/twrp")"
+          export CCACHE_BASEDIR="$(readlink -f "$GITHUB_WORKSPACE/aera")"
 
           ccache -M 3G
           ccache -z
@@ -403,7 +431,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          export CCACHE_DIR="$GITHUB_WORKSPACE/twrp/out/ccache"
+          export CCACHE_DIR="$GITHUB_WORKSPACE/aera/out/ccache"
           ccache -s 2>&1 | tail -12 || true
 
       - name: Save ccache
@@ -414,15 +442,15 @@ jobs:
         continue-on-error: true
         uses: actions/cache/save@v4
         with:
-          path: twrp/out/ccache
-          key: ccache-twrp16-${{ github.run_id }}
+          path: aera/out/ccache
+          key: ccache-aera16-${{ github.run_id }}
 
       - name: Upload recovery image
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: recovery-x1s
-          path: twrp/out/target/product/x1s/recovery.img
+          path: aera/out/target/product/x1s/recovery.img
           if-no-files-found: error
 
       - name: Upload build log
@@ -432,7 +460,7 @@ jobs:
           name: build-log
           path: |
             build.log
-            twrp/out/error.log
+            aera/out/error.log
           if-no-files-found: warn
 
       - name: Prune stale caches
@@ -446,7 +474,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for PREFIX in twrp-src-twrp16- ccache-twrp16-; do
+          for PREFIX in aera-src-aera16- ccache-aera16-; do
             curl -s -H "Authorization: Bearer $GH_TOKEN" \
               "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/caches?key=$PREFIX&per_page=100" \
               | python3 -c 'import sys, json; [print(c["id"], c["key"], c["size_in_bytes"]) for c in sorted(json.load(sys.stdin).get("actions_caches", []), key=lambda c: c["last_accessed_at"], reverse=True)[1:]]' \

@@ -21,7 +21,7 @@ $(foreach p, $(BOARD_PARTITION_LIST), $(eval BOARD_$(p)IMAGE_FILE_SYSTEM_TYPE :=
 $(foreach p, $(BOARD_PARTITION_LIST), $(eval TARGET_COPY_OUT_$(p) := $(call to-lower, $(p))))
 
 # Display
-TW_MAX_BRIGHTNESS := 25500
-TW_DEFAULT_BRIGHTNESS := 12800
+AERA_MAX_BRIGHTNESS := 25500
+AERA_DEFAULT_BRIGHTNESS := 12800
 
 include $(DEVICE_PATH)/BoardConfig.mk
