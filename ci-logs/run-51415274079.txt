@@ -1,180 +1,258 @@
-== Wed Dec 23 19:43:49 UTC 2026 run=51415274079 sha=8c6cc63ee925a38de7e9414a5cfea409b57a4a1e
+== Wed Dec 23 19:45:50 UTC 2026 run=51415274079 sha=8c6cc63ee925a38de7e9414a5cfea409b57a4a1e
                total        used        free      shared  buff/cache   available
-Mem:           15988        1257       13587          17        1144       14367
-Swap:          28671         243       28428
-/dev/root       146G  109G   37G  75% /
+Mem:           15988        5165        4854          18        5968       10457
+Swap:          28671         223       28448
+/dev/root       146G  110G   36G  76% /
 == oom/kill messages
 == last 250 lines of build.log
-fatal: not a git repository (or any of the parent directories): .git
-19:29:39 ************************************************************
-19:29:39 You are building on a machine with 15.6GB of RAM
-19:29:39 
-19:29:39 The minimum required amount of free memory is around 16GB,
-19:29:39 and even with that, some configurations may not work.
-19:29:39 
-19:29:39 If you run into segfaults or other errors, try reducing your
-19:29:39 -j value.
-19:29:39 ************************************************************
-Running product configuration...
-fatal: not a git repository (or any of the parent directories): .git
-============================================
-PLATFORM_VERSION_CODENAME=REL
-PLATFORM_VERSION=99.87.36
-TARGET_PRODUCT=twrp_x1s
-TARGET_BUILD_VARIANT=eng
-TARGET_ARCH=arm64
-TARGET_ARCH_VARIANT=armv8-2a-dotprod
-TARGET_CPU_VARIANT=generic
-HOST_OS=linux
-HOST_OS_EXTRA=Linux-6.8.0-1077-azure-x86_64-Ubuntu-22.04.5-LTS
-HOST_CROSS_OS=windows
-BUILD_ID=BP2A.250605.031.A2
-OUT_DIR=/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out
-SOONG_ONLY=false
-============================================
-[100% 1/1] bootstrap blueprint
-Running globs...
-[  1% 2/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/blueprint-deptools/pkg/github.com/google/blueprint/deptools.a
-[  2% 3/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/blueprint-gobtools/pkg/github.com/google/blueprint/gobtools.a
-[  3% 4/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/blueprint-metrics/pkg/github.com/google/blueprint/metrics.a
-[  3% 5/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/blueprint-optional/pkg/github.com/google/blueprint/optional.a
-[  4% 6/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/androidmk-parser/pkg/android/soong/androidmk/parser.a
-[  5% 7/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/blueprint-pathtools/pkg/github.com/google/blueprint/pathtools.a
-[  6% 8/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/blueprint-pool/pkg/github.com/google/blueprint/pool.a
-[  6% 9/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/blueprint-syncmap/pkg/github.com/google/blueprint/syncmap.a
-[  7% 10/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/blueprint-uniquelist/pkg/github.com/google/blueprint/uniquelist.a
-[  8% 11/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/blueprint-depset/pkg/github.com/google/blueprint/depset.a
-[  9% 12/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/go-cmp-internal-flags/pkg/github.com/google/go-cmp/cmp/internal/flags.a
-[  9% 13/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/blueprint-parser/pkg/github.com/google/blueprint/parser.a
-[ 10% 14/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/go-cmp-internal-diff/pkg/github.com/google/go-cmp/cmp/internal/diff.a
-[ 11% 15/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/blueprint-bpmodify/pkg/github.com/google/blueprint/bpmodify.a
-[ 12% 16/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/go-cmp-internal-function/pkg/github.com/google/go-cmp/cmp/internal/function.a
-[ 12% 17/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/go-cmp-internal-testprotos/pkg/github.com/google/go-cmp/cmp/internal/testprotos.a
-[ 13% 18/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/go-cmp-internal-teststructs/pkg/github.com/google/go-cmp/cmp/internal/teststructs.a
-[ 14% 19/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/go-cmp-internal-value/pkg/github.com/google/go-cmp/cmp/internal/value.a
-[ 15% 20/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/go-cmp/pkg/github.com/google/go-cmp/cmp.a
-[ 16% 21/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-detrand/pkg/google.golang.org/protobuf/internal/detrand.a
-[ 16% 22/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-android/pkg/google.golang.org/protobuf/android.a
-[ 17% 23/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-errors/pkg/google.golang.org/protobuf/internal/errors.a
-[ 18% 24/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-encoding-protowire/pkg/google.golang.org/protobuf/encoding/protowire.a
-[ 19% 25/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/blueprint-proptools/pkg/github.com/google/blueprint/proptools.a
-[ 19% 26/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-flags/pkg/google.golang.org/protobuf/internal/flags.a
-[ 20% 27/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-pragma/pkg/google.golang.org/protobuf/internal/pragma.a
-[ 21% 28/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-set/pkg/google.golang.org/protobuf/internal/set.a
-[ 22% 29/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-version/pkg/google.golang.org/protobuf/internal/version.a
-[ 22% 30/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-reflect-protoreflect/pkg/google.golang.org/protobuf/reflect/protoreflect.a
-[ 23% 31/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-descfmt/pkg/google.golang.org/protobuf/internal/descfmt.a
-[ 24% 32/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-descopts/pkg/google.golang.org/protobuf/internal/descopts.a
-[ 25% 33/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-encoding-messageset/pkg/google.golang.org/protobuf/internal/encoding/messageset.a
-[ 25% 34/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-genid/pkg/google.golang.org/protobuf/internal/genid.a
-[ 26% 35/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-order/pkg/google.golang.org/protobuf/internal/order.a
-[ 27% 36/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-strs/pkg/google.golang.org/protobuf/internal/strs.a
-[ 28% 37/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-encoding-text/pkg/google.golang.org/protobuf/internal/encoding/text.a
-[ 29% 38/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-encoding-defval/pkg/google.golang.org/protobuf/internal/encoding/defval.a
-[ 29% 39/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-reflect-protoregistry/pkg/google.golang.org/protobuf/reflect/protoregistry.a
-[ 30% 40/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-runtime-protoiface/pkg/google.golang.org/protobuf/runtime/protoiface.a
-[ 31% 41/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-proto/pkg/google.golang.org/protobuf/proto.a
-[ 32% 42/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-encoding-prototext/pkg/google.golang.org/protobuf/encoding/prototext.a
-[ 32% 43/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/blueprint/pkg/github.com/google/blueprint.a
-[ 33% 44/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-filedesc/pkg/google.golang.org/protobuf/internal/filedesc.a
-[ 34% 45/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/blueprint-bootstrap-bpdoc/pkg/github.com/google/blueprint/bootstrap/bpdoc.a
-[ 35% 46/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-encoding-tag/pkg/google.golang.org/protobuf/internal/encoding/tag.a
-[ 35% 47/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/blueprint-bootstrap/pkg/github.com/google/blueprint/bootstrap.a
-[ 36% 48/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/loadplugins/obj/loadplugins.a
-[ 37% 49/131] link /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/loadplugins/obj/loadplugins
-[ 38% 50/131] cp /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/loadplugins
-[ 38% 51/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong/pkg/android/soong.a
-[ 39% 52/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-android-allowlists/pkg/android/soong/android/allowlists.a
-[ 40% 53/131] write /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-cc/pkg/android/soong/cc.a.embedcfg
-[ 41% 54/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-remoteexec/pkg/android/soong/remoteexec.a
-[ 41% 55/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-response/pkg/android/soong/response.a
-[ 42% 56/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-shared/pkg/android/soong/shared.a
-[ 43% 57/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-starlark-format/pkg/android/soong/starlark_fmt.a
-[ 44% 58/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-android-soongconfig/pkg/android/soong/android/soongconfig.a
-[ 45% 59/131] create /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong_build/gen/plugin.go
-[ 45% 60/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-impl/pkg/google.golang.org/protobuf/internal/impl.a
-[ 46% 61/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-filetype/pkg/google.golang.org/protobuf/internal/filetype.a
-[ 47% 62/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-runtime-protoimpl/pkg/google.golang.org/protobuf/runtime/protoimpl.a
-[ 48% 63/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-android_team_proto/pkg/android/soong/android/team_proto.a
-[ 48% 64/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/sbox_proto/pkg/android/soong/cmd/sbox/sbox_proto.a
-[ 49% 65/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-ui-metrics_proto/pkg/android/soong/ui/metrics/metrics_proto.a
-[ 50% 66/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-android/pkg/android/soong/android.a
-[ 51% 67/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/kernel-config-soong-rules/pkg/android/soong/kernel/configs.a
-[ 51% 68/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-aconfig/pkg/android/soong/aconfig.a
-[ 52% 69/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-aconfig-build_flags/pkg/android/soong/aconfig/build_flags.a
-[ 53% 70/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-aidl-library/pkg/android/soong/aidl_library.a
-[ 54% 71/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-bloaty/pkg/android/soong/bloaty.a
-[ 54% 72/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-ci-tests/pkg/android/soong/ci_tests.a
-[ 55% 73/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-cc-config/pkg/android/soong/cc/config.a
-[ 56% 74/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-compliance/pkg/android/soong/compliance.a
-[ 57% 75/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-dexpreopt/pkg/android/soong/dexpreopt.a
-[ 58% 76/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-etc/pkg/android/soong/etc.a
-[ 58% 77/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-fuzz/pkg/android/soong/fuzz.a
-[ 59% 78/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-golang/pkg/android/soong/golang.a
-[ 60% 79/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-genrule/pkg/android/soong/genrule.a
-[ 61% 80/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-icu/pkg/android/soong/icu.a
-[ 61% 81/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-fs_config/pkg/android/soong/fs_config.a
-[ 62% 82/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-java-config/pkg/android/soong/java/config.a
-[ 63% 83/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-java-config-error_prone/pkg/android/soong/java/config/error_prone.a
-[ 64% 84/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-libchrome/pkg/android/soong/external/libchrome.a
-[ 64% 85/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-phony/pkg/android/soong/phony.a
-[ 65% 86/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-provenance/pkg/android/soong/provenance.a
-[ 66% 87/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-rust-config/pkg/android/soong/rust/config.a
-[ 67% 88/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-snapshot/pkg/android/soong/snapshot.a
-[ 67% 89/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-tradefed/pkg/android/soong/tradefed.a
-[ 68% 90/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-twrp-generator/pkg/twrp/soong/generator.a
-[ 69% 91/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-xml/pkg/android/soong/xml.a
-[ 70% 92/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-cc/pkg/android/soong/cc.a
-[ 70% 93/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-aera_host_defaults/pkg/bootable/recovery/aeraui/build.a
-[ 71% 94/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-android-sdk/pkg/android/soong/android_sdk.a
-[ 72% 95/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-bpf/pkg/android/soong/bpf.a
-[ 73% 96/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-clang/pkg/android/soong/external/clang.a
-[ 74% 97/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-clang-prebuilts/pkg/android/soong/prebuilts/clang/host/linux-x86/clangprebuilts.a
-[ 74% 98/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-kernel/pkg/android/soong/kernel.a
-[ 75% 99/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-libaosprecovery_defaults/pkg/bootable/recovery/libaosprecovery.a
-[ 76% 100/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-libbpf/pkg/android/soong/bpf/libbpf.a
-[ 77% 101/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-libminuitwrp_defaults/pkg/bootable/recovery/minuitwrp.a
-[ 77% 102/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-linkerconfig/pkg/android/soong/linkerconfig.a
-[ 78% 103/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-llvm/pkg/android/soong/external/llvm.a
-[ 79% 104/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-noto-fonts/pkg/android/soong/external/noto-fonts.a
-[ 80% 105/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-python/pkg/android/soong/python.a
-[ 80% 106/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-rust/pkg/android/soong/rust.a
-[ 81% 107/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-rust-prebuilts/pkg/android/soong/prebuilts/rust/rustprebuilts.a
-[ 82% 108/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-vold_defaults/pkg/system/vold.a
-[ 83% 109/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-java/pkg/android/soong/java.a
-[ 83% 110/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/hidl-soong-rules/pkg/android/soong/hidl.a
-[ 84% 111/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/aidl-soong-rules/pkg/android/soong/aidl.a
-[ 85% 112/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-aconfig-codegen/pkg/android/soong/aconfig/codegen.a
-[ 86% 113/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-api/pkg/android/soong/api.a
-[ 87% 114/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-csuite/pkg/android/soong/csuite.a
-[ 87% 115/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-sh/pkg/android/soong/sh.a
-[ 88% 116/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-filesystem/pkg/android/soong/filesystem.a
-[ 89% 117/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-suite-harness/pkg/android/soong/tradefed/suite_harness.a
-[ 90% 118/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-fsgen/pkg/android/soong/fsgen.a
-[ 90% 119/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-sysprop/pkg/android/soong/sysprop.a
-[ 91% 120/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-apex/pkg/android/soong/apex.a
-[ 92% 121/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-selinux/pkg/android/soong/selinux.a
-[ 93% 122/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-art/pkg/android/soong/art.a
-[ 93% 123/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-systemfeatures/pkg/android/soong/systemfeatures.a
-[ 94% 124/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-tradefed-modules/pkg/android/soong/tradefed_modules.a
-[ 95% 125/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-sdk/pkg/android/soong/sdk.a
-[ 96% 126/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/vintf-compatibility-matrix-soong-rules/pkg/android/soong/vintf-compatibility-matrix.a
-[ 96% 127/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/xsdc-soong-rules/pkg/android/soong/xsdc.a
-[ 97% 128/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong_build/obj/soong_build.a
-[ 98% 129/131] link /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong_build/obj/soong_build
-[ 99% 130/131] cp /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/soong_build
-[100% 131/131] analyzing Android.bp files and generating ninja file at /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/build.twrp_x1s.ninja
-Warning: Module 'CameraExtensionsProxy' depends on non-existing optional_uses_libs 'androidx.camera.extensions.impl'
-Warning: Module 'androidx.test.uiautomator_uiautomator' depends on non-existing optional_uses_libs 'com.android.extensions.xr'
-Warning: Module 'androidx.wear_wear' depends on non-existing optional_uses_libs 'wear-sdk'
-Warning: Module 'androidx.wear.compose_compose-foundation' depends on non-existing optional_uses_libs 'wear-sdk'
-Warning: Module 'androidx.wear.watchface_watchface-complications-data' depends on non-existing optional_uses_libs 'wear-sdk'
-Warning: Module 'androidx.wear.watchface_watchface-complications-data-source' depends on non-existing optional_uses_libs 'wear-sdk'
-Warning: Module 'androidx.wear.watchface_watchface' depends on non-existing optional_uses_libs 'wear-sdk'
-/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/build-twrp_x1s-cleanspec.ninja is missing, regenerating...
-fatal: not a git repository (or any of the parent directories): .git
-/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/build-twrp_x1s.ninja is missing, regenerating...
-[100% 132/132] initializing legacy Make module parser ...
-fatal: not a git repository (or any of the parent directories): .git
-[ 91% 133/145] including /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/installs-twrp_x1s.mk ...
+[  0% 230/24102] //external/icu/icu4c/source/common:libicuuc clang++ ruleiter.cpp [linux_glibc] (priority: 63)
+[  0% 231/24102] //external/icu/icu4c/source/common:libicuuc clang++ schriter.cpp [linux_glibc] (priority: 63)
+[  0% 232/24102] //external/icu/icu4c/source/common:libicuuc clang++ servlk.cpp [linux_glibc] (priority: 63)
+[  0% 233/24102] //external/icu/icu4c/source/common:libicuuc clang++ serv.cpp [linux_glibc] (priority: 63)
+[  0% 234/24102] //external/icu/icu4c/source/common:libicuuc clang++ servlkf.cpp [linux_glibc] (priority: 63)
+[  0% 235/24102] //external/icu/icu4c/source/common:libicuuc clang++ servls.cpp [linux_glibc] (priority: 63)
+[  0% 236/24102] //external/icu/icu4c/source/common:libicuuc clang++ servnotf.cpp [linux_glibc] (priority: 63)
+[  0% 237/24102] //external/icu/icu4c/source/common:libicuuc clang++ servrbf.cpp [linux_glibc] (priority: 63)
+[  0% 238/24102] //external/icu/icu4c/source/common:libicuuc clang++ servslkf.cpp [linux_glibc] (priority: 63)
+[  0% 239/24102] //external/icu/icu4c/source/common:libicuuc clang++ sharedobject.cpp [linux_glibc] (priority: 63)
+[  0% 240/24102] //external/icu/icu4c/source/common:libicuuc clang++ simpleformatter.cpp [linux_glibc] (priority: 63)
+[  0% 241/24102] //external/icu/icu4c/source/common:libicuuc clang++ static_unicode_sets.cpp [linux_glibc] (priority: 63)
+[  1% 242/24102] //external/icu/icu4c/source/common:libicuuc clang++ stringpiece.cpp [linux_glibc] (priority: 63)
+[  1% 243/24102] //external/icu/icu4c/source/common:libicuuc clang++ stringtriebuilder.cpp [linux_glibc] (priority: 63)
+[  1% 244/24102] //external/icu/icu4c/source/common:libicuuc clang++ uarrsort.cpp [linux_glibc] (priority: 63)
+[  1% 245/24102] //external/icu/icu4c/source/common:libicuuc clang++ ubidi_props.cpp [linux_glibc] (priority: 63)
+[  1% 246/24102] //external/icu/icu4c/source/common:libicuuc clang++ ubidi.cpp [linux_glibc] (priority: 63)
+[  1% 247/24102] //external/icu/icu4c/source/common:libicuuc clang++ ubiditransform.cpp [linux_glibc] (priority: 63)
+[  1% 248/24102] //external/icu/icu4c/source/common:libicuuc clang++ ubidiln.cpp [linux_glibc] (priority: 63)
+[  1% 249/24102] //external/icu/icu4c/source/common:libicuuc clang++ ubidiwrt.cpp [linux_glibc] (priority: 63)
+[  1% 250/24102] //external/icu/icu4c/source/common:libicuuc clang++ ubrk.cpp [linux_glibc] (priority: 63)
+[  1% 251/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucase.cpp [linux_glibc] (priority: 63)
+[  1% 252/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucasemap.cpp [linux_glibc] (priority: 63)
+[  1% 253/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucasemap_titlecase_brkiter.cpp [linux_glibc] (priority: 63)
+[  1% 254/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucat.cpp [linux_glibc] (priority: 63)
+[  1% 255/24102] //external/icu/icu4c/source/common:libicuuc clang++ uchar.cpp [linux_glibc] (priority: 63)
+[  1% 256/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucharstrie.cpp [linux_glibc] (priority: 63)
+[  1% 257/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucharstriebuilder.cpp [linux_glibc] (priority: 63)
+[  1% 258/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucharstrieiterator.cpp [linux_glibc] (priority: 63)
+[  1% 259/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucln_cmn.cpp [linux_glibc] (priority: 63)
+[  1% 260/24102] //external/icu/icu4c/source/common:libicuuc clang++ uchriter.cpp [linux_glibc] (priority: 63)
+[  1% 261/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucmndata.cpp [linux_glibc] (priority: 63)
+[  1% 262/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnv.cpp [linux_glibc] (priority: 63)
+[  1% 263/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnv2022.cpp [linux_glibc] (priority: 63)
+[  1% 264/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnv_bld.cpp [linux_glibc] (priority: 63)
+[  1% 265/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnv_cb.cpp [linux_glibc] (priority: 63)
+[  1% 266/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnv_cnv.cpp [linux_glibc] (priority: 63)
+[  1% 267/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnv_ct.cpp [linux_glibc] (priority: 63)
+[  1% 268/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnv_err.cpp [linux_glibc] (priority: 63)
+[  1% 269/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnv_ext.cpp [linux_glibc] (priority: 63)
+[  1% 270/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnv_io.cpp [linux_glibc] (priority: 63)
+[  1% 271/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnv_lmb.cpp [linux_glibc] (priority: 63)
+[  1% 272/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnv_set.cpp [linux_glibc] (priority: 63)
+[  1% 273/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnv_u16.cpp [linux_glibc] (priority: 63)
+[  1% 274/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnv_u32.cpp [linux_glibc] (priority: 63)
+[  1% 275/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnv_u7.cpp [linux_glibc] (priority: 63)
+[  1% 276/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnv_u8.cpp [linux_glibc] (priority: 63)
+[  1% 277/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnvbocu.cpp [linux_glibc] (priority: 63)
+[  1% 278/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnvdisp.cpp [linux_glibc] (priority: 63)
+[  1% 279/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnvhz.cpp [linux_glibc] (priority: 63)
+[  1% 280/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnvisci.cpp [linux_glibc] (priority: 63)
+[  1% 281/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnvlat1.cpp [linux_glibc] (priority: 63)
+[  1% 282/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnvscsu.cpp [linux_glibc] (priority: 63)
+[  1% 283/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnvmbcs.cpp [linux_glibc] (priority: 63)
+[  1% 284/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucol_swp.cpp [linux_glibc] (priority: 63)
+[  1% 285/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucnvsel.cpp [linux_glibc] (priority: 63)
+[  1% 286/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucptrie.cpp [linux_glibc] (priority: 63)
+[  1% 287/24102] //external/icu/icu4c/source/common:libicuuc clang++ udata.cpp [linux_glibc] (priority: 63)
+[  1% 288/24102] //external/icu/icu4c/source/common:libicuuc clang++ ucurr.cpp [linux_glibc] (priority: 63)
+[  1% 289/24102] //external/icu/icu4c/source/common:libicuuc clang++ udatamem.cpp [linux_glibc] (priority: 63)
+[  1% 290/24102] //external/icu/icu4c/source/common:libicuuc clang++ udataswp.cpp [linux_glibc] (priority: 63)
+[  1% 291/24102] //external/icu/icu4c/source/common:libicuuc clang++ uenum.cpp [linux_glibc] (priority: 63)
+[  1% 292/24102] //external/icu/icu4c/source/common:libicuuc clang++ uhash.cpp [linux_glibc] (priority: 63)
+[  1% 293/24102] //external/icu/icu4c/source/common:libicuuc clang++ uhash_us.cpp [linux_glibc] (priority: 63)
+[  1% 294/24102] //external/icu/icu4c/source/common:libicuuc clang++ uinit.cpp [linux_glibc] (priority: 63)
+[  1% 295/24102] //external/icu/icu4c/source/common:libicuuc clang++ uidna.cpp [linux_glibc] (priority: 63)
+[  1% 296/24102] //external/icu/icu4c/source/common:libicuuc clang++ uinvchar.cpp [linux_glibc] (priority: 63)
+[  1% 297/24102] //external/icu/icu4c/source/common:libicuuc clang++ uiter.cpp [linux_glibc] (priority: 63)
+[  1% 298/24102] //external/icu/icu4c/source/common:libicuuc clang++ ulist.cpp [linux_glibc] (priority: 63)
+[  1% 299/24102] //external/icu/icu4c/source/common:libicuuc clang++ uloc.cpp [linux_glibc] (priority: 63)
+[  1% 300/24102] //external/icu/icu4c/source/common:libicuuc clang++ uloc_keytype.cpp [linux_glibc] (priority: 63)
+[  1% 301/24102] //external/icu/icu4c/source/common:libicuuc clang++ ulocale.cpp [linux_glibc] (priority: 63)
+[  1% 302/24102] //external/icu/icu4c/source/common:libicuuc clang++ uloc_tag.cpp [linux_glibc] (priority: 63)
+[  1% 303/24102] //external/icu/icu4c/source/common:libicuuc clang++ ulocbuilder.cpp [linux_glibc] (priority: 63)
+[  1% 304/24102] //external/icu/icu4c/source/common:libicuuc clang++ umath.cpp [linux_glibc] (priority: 63)
+[  1% 305/24102] //external/icu/icu4c/source/common:libicuuc clang++ umapfile.cpp [linux_glibc] (priority: 63)
+[  1% 306/24102] //external/icu/icu4c/source/common:libicuuc clang++ umutex.cpp [linux_glibc] (priority: 63)
+[  1% 307/24102] //external/icu/icu4c/source/common:libicuuc clang++ umutablecptrie.cpp [linux_glibc] (priority: 63)
+[  1% 308/24102] //external/icu/icu4c/source/common:libicuuc clang++ unifiedcache.cpp [linux_glibc] (priority: 63)
+[  1% 309/24102] //external/icu/icu4c/source/common:libicuuc clang++ unifilt.cpp [linux_glibc] (priority: 63)
+[  1% 310/24102] //external/icu/icu4c/source/common:libicuuc clang++ unifunct.cpp [linux_glibc] (priority: 63)
+[  1% 311/24102] //external/icu/icu4c/source/common:libicuuc clang++ unames.cpp [linux_glibc] (priority: 63)
+[  1% 312/24102] //external/icu/icu4c/source/common:libicuuc clang++ uniset_closure.cpp [linux_glibc] (priority: 63)
+[  1% 313/24102] //external/icu/icu4c/source/common:libicuuc clang++ uniset.cpp [linux_glibc] (priority: 63)
+[  1% 314/24102] //external/icu/icu4c/source/common:libicuuc clang++ uniset_props.cpp [linux_glibc] (priority: 63)
+[  1% 315/24102] //external/icu/icu4c/source/common:libicuuc clang++ unisetspan.cpp [linux_glibc] (priority: 63)
+[  1% 316/24102] //external/icu/icu4c/source/common:libicuuc clang++ unistr_case.cpp [linux_glibc] (priority: 63)
+[  1% 317/24102] //external/icu/icu4c/source/common:libicuuc clang++ unistr.cpp [linux_glibc] (priority: 63)
+[  1% 318/24102] //external/icu/icu4c/source/common:libicuuc clang++ unistr_case_locale.cpp [linux_glibc] (priority: 63)
+[  1% 319/24102] //external/icu/icu4c/source/common:libicuuc clang++ unistr_cnv.cpp [linux_glibc] (priority: 63)
+[  1% 320/24102] //external/icu/icu4c/source/common:libicuuc clang++ unistr_props.cpp [linux_glibc] (priority: 63)
+[  1% 321/24102] //external/icu/icu4c/source/common:libicuuc clang++ unistr_titlecase_brkiter.cpp [linux_glibc] (priority: 63)
+[  1% 322/24102] //external/icu/icu4c/source/common:libicuuc clang++ unorm.cpp [linux_glibc] (priority: 63)
+[  1% 323/24102] //external/icu/icu4c/source/common:libicuuc clang++ unormcmp.cpp [linux_glibc] (priority: 63)
+[  1% 324/24102] //external/icu/icu4c/source/common:libicuuc clang++ uobject.cpp [linux_glibc] (priority: 63)
+[  1% 325/24102] //external/icu/icu4c/source/common:libicuuc clang++ ures_cnv.cpp [linux_glibc] (priority: 63)
+[  1% 326/24102] //external/icu/icu4c/source/common:libicuuc clang++ uprops.cpp [linux_glibc] (priority: 63)
+[  1% 327/24102] //external/icu/icu4c/source/common:libicuuc clang++ uresdata.cpp [linux_glibc] (priority: 63)
+[  1% 328/24102] //external/icu/icu4c/source/common:libicuuc clang++ uresbund.cpp [linux_glibc] (priority: 63)
+[  1% 329/24102] //external/icu/icu4c/source/common:libicuuc clang++ usc_impl.cpp [linux_glibc] (priority: 63)
+[  1% 330/24102] //external/icu/icu4c/source/common:libicuuc clang++ uscript.cpp [linux_glibc] (priority: 63)
+[  1% 331/24102] //external/icu/icu4c/source/common:libicuuc clang++ uscript_props.cpp [linux_glibc] (priority: 63)
+[  1% 332/24102] //external/icu/icu4c/source/common:libicuuc clang++ uset.cpp [linux_glibc] (priority: 63)
+[  1% 333/24102] //external/icu/icu4c/source/common:libicuuc clang++ uset_props.cpp [linux_glibc] (priority: 63)
+[  1% 334/24102] //external/icu/icu4c/source/common:libicuuc clang++ usetiter.cpp [linux_glibc] (priority: 63)
+[  1% 335/24102] //external/icu/icu4c/source/common:libicuuc clang++ ushape.cpp [linux_glibc] (priority: 63)
+[  1% 336/24102] //external/icu/icu4c/source/common:libicuuc clang++ ustack.cpp [linux_glibc] (priority: 63)
+[  1% 337/24102] //external/icu/icu4c/source/common:libicuuc clang++ usprep.cpp [linux_glibc] (priority: 63)
+[  1% 338/24102] //external/icu/icu4c/source/common:libicuuc clang++ ustr_cnv.cpp [linux_glibc] (priority: 63)
+[  1% 339/24102] //external/icu/icu4c/source/common:libicuuc clang++ ustr_titlecase_brkiter.cpp [linux_glibc] (priority: 63)
+[  1% 340/24102] //external/icu/icu4c/source/common:libicuuc clang++ ustr_wcs.cpp [linux_glibc] (priority: 63)
+[  1% 341/24102] //external/icu/icu4c/source/common:libicuuc clang++ ustrcase_locale.cpp [linux_glibc] (priority: 63)
+[  1% 342/24102] //external/icu/icu4c/source/common:libicuuc clang++ ustrcase.cpp [linux_glibc] (priority: 63)
+[  1% 343/24102] //external/icu/icu4c/source/common:libicuuc clang++ ustrfmt.cpp [linux_glibc] (priority: 63)
+[  1% 344/24102] //external/icu/icu4c/source/common:libicuuc clang++ ustrenum.cpp [linux_glibc] (priority: 63)
+[  1% 345/24102] //external/icu/icu4c/source/common:libicuuc clang++ ustring.cpp [linux_glibc] (priority: 63)
+[  1% 346/24102] //external/icu/icu4c/source/common:libicuuc clang++ ustrtrns.cpp [linux_glibc] (priority: 63)
+[  1% 347/24102] //external/icu/icu4c/source/common:libicuuc clang++ utf_impl.cpp [linux_glibc] (priority: 63)
+[  1% 348/24102] //external/icu/icu4c/source/common:libicuuc clang++ utext.cpp [linux_glibc] (priority: 63)
+[  1% 349/24102] //external/icu/icu4c/source/common:libicuuc clang++ util.cpp [linux_glibc] (priority: 63)
+[  1% 350/24102] //external/icu/icu4c/source/common:libicuuc clang++ util_props.cpp [linux_glibc] (priority: 63)
+[  1% 351/24102] //external/icu/icu4c/source/common:libicuuc clang++ utrace.cpp [linux_glibc] (priority: 63)
+[  1% 352/24102] //external/icu/icu4c/source/common:libicuuc clang++ utrie2.cpp [linux_glibc] (priority: 63)
+[  1% 353/24102] //external/icu/icu4c/source/common:libicuuc clang++ utrie.cpp [linux_glibc] (priority: 63)
+[  1% 354/24102] //external/icu/icu4c/source/common:libicuuc clang++ utrie_swap.cpp [linux_glibc] (priority: 63)
+[  1% 355/24102] //external/icu/icu4c/source/common:libicuuc clang++ utrie2_builder.cpp [linux_glibc] (priority: 63)
+[  1% 356/24102] //external/icu/icu4c/source/common:libicuuc clang++ utypes.cpp [linux_glibc] (priority: 63)
+[  1% 357/24102] //external/icu/icu4c/source/common:libicuuc clang++ uvector.cpp [linux_glibc] (priority: 63)
+[  1% 358/24102] //external/icu/icu4c/source/common:libicuuc clang++ uts46.cpp [linux_glibc] (priority: 63)
+[  1% 359/24102] //external/icu/icu4c/source/common:libicuuc clang++ uvectr32.cpp [linux_glibc] (priority: 63)
+[  1% 360/24102] //external/icu/icu4c/source/common:libicuuc clang++ wintz.cpp [linux_glibc] (priority: 63)
+[  1% 361/24102] //external/icu/icu4c/source:libicuuc_stubdata static link libicuuc_stubdata.a [linux_glibc] (priority: 63)
+[  1% 362/24102] //external/icu/icu4c/source/common:libicuuc clang++ uvectr64.cpp [linux_glibc] (priority: 63)
+[  1% 363/24102] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-errors/linux_glibc_x86_64/pkg/google.golang.org/protobuf/internal/errors.a (priority: 62)
+[  1% 364/24102] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-zip/linux_glibc_x86_64/pkg/android/soong/zip.a (priority: 63)
+[  1% 365/24102] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong_zip/linux_glibc_x86_64/obj/soong_zip.a (priority: 62)
+[  1% 366/24102] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/go-cmp-internal-flags/linux_glibc_x86_64/pkg/github.com/google/go-cmp/cmp/internal/flags.a (priority: 61)
+[  1% 367/24102] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/go-cmp-internal-testprotos/linux_glibc_x86_64/pkg/github.com/google/go-cmp/cmp/internal/testprotos.a (priority: 61)
+[  1% 368/24102] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-encoding-protowire/linux_glibc_x86_64/pkg/google.golang.org/protobuf/encoding/protowire.a (priority: 61)
+[  1% 369/24102] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-pragma/linux_glibc_x86_64/pkg/google.golang.org/protobuf/internal/pragma.a (priority: 61)
+[  1% 370/24102] //external/icu/icu4c/source/common:libicuuc link libicuuc-host.so [linux_glibc] (priority: 62)
+[  1% 371/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ anytrans.cpp [linux_glibc] (priority: 61)
+[  1% 372/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ alphaindex.cpp [linux_glibc] (priority: 61)
+[  1% 373/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ astro.cpp [linux_glibc] (priority: 61)
+[  1% 374/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ basictz.cpp [linux_glibc] (priority: 61)
+[  1% 375/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ bocsu.cpp [linux_glibc] (priority: 61)
+[  1% 376/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ brktrans.cpp [linux_glibc] (priority: 61)
+[  1% 377/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ buddhcal.cpp [linux_glibc] (priority: 61)
+[  1% 378/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ casetrn.cpp [linux_glibc] (priority: 61)
+[  1% 379/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ calendar.cpp [linux_glibc] (priority: 61)
+[  1% 380/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ cecal.cpp [linux_glibc] (priority: 61)
+[  1% 381/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ choicfmt.cpp [linux_glibc] (priority: 61)
+[  1% 382/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ chnsecal.cpp [linux_glibc] (priority: 61)
+[  1% 383/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ coleitr.cpp [linux_glibc] (priority: 61)
+[  1% 384/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collation.cpp [linux_glibc] (priority: 61)
+[  1% 385/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ coll.cpp [linux_glibc] (priority: 61)
+[  1% 386/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationcompare.cpp [linux_glibc] (priority: 61)
+[  1% 387/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationbuilder.cpp [linux_glibc] (priority: 61)
+[  1% 388/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationdata.cpp [linux_glibc] (priority: 61)
+[  1% 389/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationdatabuilder.cpp [linux_glibc] (priority: 61)
+[  1% 390/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationdatareader.cpp [linux_glibc] (priority: 61)
+[  1% 391/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationdatawriter.cpp [linux_glibc] (priority: 61)
+[  1% 392/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationfastlatin.cpp [linux_glibc] (priority: 61)
+[  1% 393/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationfcd.cpp [linux_glibc] (priority: 61)
+[  1% 394/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationfastlatinbuilder.cpp [linux_glibc] (priority: 61)
+[  1% 395/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationiterator.cpp [linux_glibc] (priority: 61)
+[  1% 396/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationkeys.cpp [linux_glibc] (priority: 61)
+[  1% 397/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationrootelements.cpp [linux_glibc] (priority: 61)
+[  1% 398/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationroot.cpp [linux_glibc] (priority: 61)
+[  1% 399/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationruleparser.cpp [linux_glibc] (priority: 61)
+[  1% 400/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationsets.cpp [linux_glibc] (priority: 61)
+[  1% 401/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationsettings.cpp [linux_glibc] (priority: 61)
+[  1% 402/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationtailoring.cpp [linux_glibc] (priority: 61)
+[  1% 403/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ collationweights.cpp [linux_glibc] (priority: 61)
+[  1% 404/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ compactdecimalformat.cpp [linux_glibc] (priority: 61)
+[  1% 405/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ coptccal.cpp [linux_glibc] (priority: 61)
+[  1% 406/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ cpdtrans.cpp [linux_glibc] (priority: 61)
+[  1% 407/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ csdetect.cpp [linux_glibc] (priority: 61)
+[  1% 408/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ csr2022.cpp [linux_glibc] (priority: 61)
+[  1% 409/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ csmatch.cpp [linux_glibc] (priority: 61)
+[  1% 410/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ csrecog.cpp [linux_glibc] (priority: 61)
+[  1% 411/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ csrmbcs.cpp [linux_glibc] (priority: 61)
+[  1% 412/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ csrucode.cpp [linux_glibc] (priority: 61)
+[  1% 413/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ csrsbcs.cpp [linux_glibc] (priority: 61)
+[  1% 414/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ csrutf8.cpp [linux_glibc] (priority: 61)
+[  1% 415/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ curramt.cpp [linux_glibc] (priority: 61)
+[  1% 416/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ currfmt.cpp [linux_glibc] (priority: 61)
+[  1% 417/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ currunit.cpp [linux_glibc] (priority: 61)
+[  1% 418/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ currpinf.cpp [linux_glibc] (priority: 61)
+[  1% 419/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ dangical.cpp [linux_glibc] (priority: 61)
+[  1% 420/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ datefmt.cpp [linux_glibc] (priority: 61)
+[  1% 421/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ dayperiodrules.cpp [linux_glibc] (priority: 61)
+[  1% 422/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ decContext.cpp [linux_glibc] (priority: 61)
+[  1% 423/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ dcfmtsym.cpp [linux_glibc] (priority: 61)
+[  1% 424/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ decimfmt.cpp [linux_glibc] (priority: 61)
+[  1% 425/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ decNumber.cpp [linux_glibc] (priority: 61)
+[  1% 426/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ displayoptions.cpp [linux_glibc] (priority: 61)
+[  1% 427/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ double-conversion-bignum-dtoa.cpp [linux_glibc] (priority: 61)
+[  1% 428/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ double-conversion-cached-powers.cpp [linux_glibc] (priority: 61)
+[  1% 429/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ double-conversion-double-to-string.cpp [linux_glibc] (priority: 61)
+[  1% 430/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ double-conversion-bignum.cpp [linux_glibc] (priority: 61)
+[  1% 431/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ double-conversion-fast-dtoa.cpp [linux_glibc] (priority: 61)
+[  1% 432/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ double-conversion-strtod.cpp [linux_glibc] (priority: 61)
+[  1% 433/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ double-conversion-string-to-double.cpp [linux_glibc] (priority: 61)
+[  1% 434/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ dtitvfmt.cpp [linux_glibc] (priority: 61)
+[  1% 435/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ dtfmtsym.cpp [linux_glibc] (priority: 61)
+[  1% 436/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ dtitvinf.cpp [linux_glibc] (priority: 61)
+[  1% 437/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ dtrule.cpp [linux_glibc] (priority: 61)
+[  1% 438/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ erarules.cpp [linux_glibc] (priority: 61)
+[  1% 439/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ dtptngen.cpp [linux_glibc] (priority: 61)
+[  1% 440/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ esctrn.cpp [linux_glibc] (priority: 61)
+[  1% 441/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ ethpccal.cpp [linux_glibc] (priority: 61)
+[  1% 442/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ fmtable.cpp [linux_glibc] (priority: 61)
+[  1% 443/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ fmtable_cnv.cpp [linux_glibc] (priority: 61)
+[  1% 444/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ format.cpp [linux_glibc] (priority: 61)
+[  1% 445/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ formatted_string_builder.cpp [linux_glibc] (priority: 61)
+[  1% 446/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ formattedval_iterimpl.cpp [linux_glibc] (priority: 61)
+[  1% 447/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ formattedval_sbimpl.cpp [linux_glibc] (priority: 61)
+[  1% 448/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ formattedvalue.cpp [linux_glibc] (priority: 61)
+[  1% 449/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ fphdlimp.cpp [linux_glibc] (priority: 61)
+[  1% 450/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ fpositer.cpp [linux_glibc] (priority: 61)
+[  1% 451/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ funcrepl.cpp [linux_glibc] (priority: 61)
+[  1% 452/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ gender.cpp [linux_glibc] (priority: 61)
+[  1% 453/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ gregocal.cpp [linux_glibc] (priority: 61)
+[  1% 454/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ gregoimp.cpp [linux_glibc] (priority: 61)
+[  1% 455/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ hebrwcal.cpp [linux_glibc] (priority: 61)
+[  1% 456/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ indiancal.cpp [linux_glibc] (priority: 61)
+[  1% 457/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ inputext.cpp [linux_glibc] (priority: 61)
+[  1% 458/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ islamcal.cpp [linux_glibc] (priority: 61)
+[  1% 459/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ iso8601cal.cpp [linux_glibc] (priority: 61)
+[  1% 460/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ japancal.cpp [linux_glibc] (priority: 61)
+[  1% 461/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ listformatter.cpp [linux_glibc] (priority: 61)
+[  1% 462/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ measfmt.cpp [linux_glibc] (priority: 61)
+[  1% 463/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ measunit.cpp [linux_glibc] (priority: 61)
+[  1% 464/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ measunit_extra.cpp [linux_glibc] (priority: 61)
+[  1% 465/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ messageformat2.cpp [linux_glibc] (priority: 61)
+[  1% 466/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ messageformat2_arguments.cpp [linux_glibc] (priority: 61)
+[  1% 467/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ messageformat2_checker.cpp [linux_glibc] (priority: 61)
+[  1% 468/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ messageformat2_data_model.cpp [linux_glibc] (priority: 61)
+[  1% 469/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ messageformat2_errors.cpp [linux_glibc] (priority: 61)
+[  1% 470/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ messageformat2_evaluation.cpp [linux_glibc] (priority: 61)
+[  1% 471/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ messageformat2_formattable.cpp [linux_glibc] (priority: 61)
+[  1% 472/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ messageformat2_formatter.cpp [linux_glibc] (priority: 61)
+[  1% 473/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ measure.cpp [linux_glibc] (priority: 61)
+[  1% 474/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ messageformat2_function_registry.cpp [linux_glibc] (priority: 61)
+[  1% 475/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ messageformat2_parser.cpp [linux_glibc] (priority: 61)
+[  1% 476/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ messageformat2_serializer.cpp [linux_glibc] (priority: 61)
+[  1% 477/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ name2uni.cpp [linux_glibc] (priority: 61)
+[  1% 478/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ msgfmt.cpp [linux_glibc] (priority: 61)
+[  1% 479/24102] //external/icu/icu4c/source/i18n:libicui18n clang++ nfrs.cpp [linux_glibc] (priority: 61)
 == out/error.log
