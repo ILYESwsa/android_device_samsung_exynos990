@@ -3,7 +3,7 @@ name: Build AERA recovery (Galaxy S20 x1s)
 
 on:
   push:
-    branches: [aera-16.0]
+    branches: [aera-16.0-v2]
     # Doc-only pushes must not burn a 6-hour runner (the 2026-11-16 README push did).
     paths-ignore:
       - '**.md'
@@ -120,8 +120,6 @@ jobs:
             aera-src-aera16-
 
       - name: Checkout device tree
-        # Runs before the source sync: the sync step copies local_manifests/
-        # from this checkout into .repo before `repo sync`.
         uses: actions/checkout@v4
         with:
           path: aera/device/samsung/exynos990
@@ -133,18 +131,10 @@ jobs:
           cd "$GITHUB_WORKSPACE/aera"
 
           sync_tree() {
-            # The device tree pins bootable/recovery to the fork branch with
-            # the two upstream GPU PRs (local_manifests/aera-gpu.xml); the
-            # file must be inside .repo before `repo sync` reads the
-            # manifests, so it is copied right after init. The device-tree
-            # checkout step above ran before this one.
             repo init -u https://github.com/AERA-Recovery/android_manifest.git -b aera-16.0 --depth=1 &&
-            mkdir -p .repo/local_manifests &&
-            cp "$GITHUB_WORKSPACE/aera/device/samsung/exynos990/local_manifests/"*.xml .repo/local_manifests/ &&
-            ls -1 .repo/local_manifests/ &&
-            # The seeded .repo may carry the pinned project's checkout state
-            # from an earlier run; force the manifest-driven update so the
-            # fork branch is really fetched and checked out.
+            # The seeded .repo may carry stale checkout state from an earlier
+            # run; force the manifest-driven update so branches are really
+            # fetched and checked out.
             repo sync -c -j8 --force-sync --force-remove-dirty --no-clone-bundle --no-tags
           }
 
@@ -267,30 +257,6 @@ jobs:
         with:
           path: aera-src-cache.tar.zst
           key: aera-src-aera16-${{ github.run_id }}
-
-      - name: Apply device patches to AERA sources
-        # Tree-local patches against the AERA source repos, applied after every
-        # sync (the trees come out of .repo pristine, so this never double-
-        # applies) and before the build. A patch that no longer applies must
-        # not brick the build: warn loudly and continue without it.
-        shell: bash
-        run: |
-          AERA="$GITHUB_WORKSPACE/aera"
-          DEV="$AERA/device/samsung/exynos990"
-          apply_one() {  # $1 = patch file, $2 = repo dir under $AERA
-            echo "== applying $(basename "$1") to $2"
-            if git -C "$AERA/$2" apply --check "$1" 2>/dev/null; then
-              git -C "$AERA/$2" apply "$1" && echo "applied cleanly"
-            elif patch -d "$AERA/$2" -p1 --batch --forward --silent < "$1"; then
-              echo "applied with patch(1)"
-            else
-              echo "::warning::$(basename "$1") failed to apply to $2 - building WITHOUT it"
-            fi
-          }
-          # Screenshot fallback chain + blocked power-action feedback (generic UI).
-          # The F11-only patches (fbdev fast present, 60 Hz cap, DIRECT render,
-          # vold user0 bind mount) are not used: the S20 panel is DRM, not mtkfb.
-          apply_one "$DEV/patches/bootable_recovery-action-feedback.patch" bootable/recovery
 
       - name: Prepare ci-logs branch
         shell: bash

@@ -1,9 +1,14 @@
+
 #
 # Copyright (C) 2024 The Android Open Source Project
 # Copyright (C) 2024 The TWRP Open Source Project
 #
 # SPDX-License-Identifier: Apache-2.0
 #
+# Per-device board-config entry point (TARGET_DEVICE=x1s makes the build
+# system search this directory first). Literal include path on purpose:
+# DEVICE_PATH is defined inside the root BoardConfig.mk, and this file runs
+# BEFORE that definition.
 
 # Partitions
 BOARD_BOOTIMAGE_PARTITION_SIZE := 61865984
@@ -24,4 +29,4 @@ $(foreach p, $(BOARD_PARTITION_LIST), $(eval TARGET_COPY_OUT_$(p) := $(call to-l
 AERA_MAX_BRIGHTNESS := 25500
 AERA_DEFAULT_BRIGHTNESS := 12800
 
-include $(DEVICE_PATH)/BoardConfig.mk
+include device/samsung/exynos990/BoardConfig.mk

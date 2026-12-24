@@ -1,0 +1,24 @@
+# AERA Recovery fstab for the Samsung Galaxy S20 (x1s, Exynos 990).
+# Installed as /system/etc/recovery.fstab by AERA's build/make.
+# Dynamic (super) partitions are listed here for mounting; raw firmware
+# partitions live in twrp.flags.
+
+# Logical partitions (super)
+system                   /system      ext4    ro        wait,logical,slotselect
+vendor                   /vendor      ext4    ro        wait,logical,slotselect
+product                  /product     ext4    ro        wait,logical,slotselect
+odm                      /odm         ext4    ro        wait,logical,slotselect
+
+# Userdata / metadata (FBE with hardware inline encryption, Exynos 990)
+/dev/block/by-name/metadata  /metadata   ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic,sync    wait,formattable,check
+/dev/block/by-name/userdata  /data       f2fs    noatime,nosuid,nodev,discard,usrquota,grpquota,fsync_mode=nobarrier,reserve_root=32768,resgid=5678    latemount,wait,check,formattable,quota,reservedsize=128M,fileencryption=ice,checkpoint=fs,length=-20480
+
+# Boot partitions
+/dev/block/by-name/boot     /boot        emmc    defaults    defaults
+/dev/block/by-name/dtbo     /dtbo        emmc    defaults    defaults
+/dev/block/by-name/recovery /recovery    emmc    defaults    defaults
+/dev/block/by-name/misc     /misc        emmc    defaults    defaults
+
+# Samsung-specific partitions mountable from recovery
+/dev/block/by-name/efs      /efs         ext4    nosuid,nodev    wait
+/dev/block/by-name/cache    /cache       ext4    nosuid,nodev    wait

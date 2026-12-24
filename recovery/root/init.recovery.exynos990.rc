@@ -1,3 +1,7 @@
+# Samsung Galaxy S20 (x1s, Exynos 990) recovery init additions.
+# AERA's generic init.rc already starts servicemanager/hwservicemanager,
+# logd (TARGET_USES_LOGD + AERA_INCLUDE_LOGCAT) and the health HAL.
+
 on early-init
     mkdir /mnt/vendor/efs 0771 radio system
 
@@ -7,8 +11,8 @@ on late-init
     setprop sys.usb.config adb
 
 on fs
+    # Wait for the platform device directory (ro.boot.boot_devices is
+    # e.g. 13200000.dwc3 or 10f00000.ufshc on exynos990), then create the
+    # /dev/block/bootdevice symlink every fstab/twrp.flags path uses.
     wait /dev/block/platform/${ro.boot.boot_devices}
     symlink /dev/block/platform/${ro.boot.boot_devices} /dev/block/bootdevice
-
-on boot
-    start health-hal-2-1

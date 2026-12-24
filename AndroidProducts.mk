@@ -9,4 +9,6 @@ PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/twrp_x1s.mk
 
 COMMON_LUNCH_CHOICES := \
-    twrp_x1s-bp2a-eng
+    twrp_x1s-user \
+    twrp_x1s-userdebug \
+    twrp_x1s-eng

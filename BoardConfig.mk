@@ -4,8 +4,24 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 #
+# AERA Recovery (aera-16.0) board configuration for the Samsung Galaxy S20
+# (x1s, Exynos 990). Restructured to the AERA layout (marie/selene style):
+# all AERA_* device configuration lives in this file, the fstab lives at
+# recovery/root/system/etc/recovery.fstab and everything under recovery/root/
+# is staged into the ramdisk by AERA's build/make (no manual
+# PRODUCT_COPY_FILES rules needed).
+#
 
-# Architecture
+DEVICE_PATH := device/samsung/exynos990
+
+# Build compatibility (the AERA manifest strips many projects; see selene)
+ALLOW_MISSING_DEPENDENCIES := true
+BUILD_BROKEN_MISSING_REQUIRED_MODULES := true
+BUILD_BROKEN_DUP_RULES := true
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+BUILD_BROKEN_PLUGIN_VALIDATION := soong-libaosprecovery_defaults soong-libguitwrp_defaults soong-libminuitwrp_defaults soong-vold_defaults
+
+# Architecture (64-bit only, like the android-12.1 tree)
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-2a-dotprod
 TARGET_CPU_ABI := arm64-v8a
@@ -13,54 +29,43 @@ TARGET_CPU_ABI2 :=
 TARGET_CPU_VARIANT := generic
 TARGET_CPU_VARIANT_RUNTIME := cortex-a76
 
-# Bootloader
-TARGET_BOOTLOADER_BOARD_NAME := $(PRODUCT_PLATFORM)
+# Bootloader / platform
+TARGET_BOOTLOADER_BOARD_NAME := exynos990
 TARGET_NO_BOOTLOADER := true
+TARGET_BOARD_PLATFORM := exynos990
+TARGET_OTA_ASSERT_DEVICE := x1s
 
-# Platform
-TARGET_BOARD_PLATFORM := $(PRODUCT_PLATFORM)
-
-# Kernel
-TARGET_KERNEL_ARCH := $(TARGET_ARCH)
+# Kernel: prebuilt Image + separate dtb/dtbo (boot header v2, 4096 pagesize)
+TARGET_KERNEL_ARCH := arm64
 BOARD_KERNEL_IMAGE_NAME := Image
-TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/$(PRODUCT_DEVICE)/prebuilt/$(BOARD_KERNEL_IMAGE_NAME)
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/x1s/prebuilt/$(BOARD_KERNEL_IMAGE_NAME)
 BOARD_INCLUDE_RECOVERY_DTBO := true
-BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/$(PRODUCT_DEVICE)/prebuilt/dtbo.img
+BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/x1s/prebuilt/dtbo.img
 
 BOARD_KERNEL_CMDLINE := \
-    androidboot.hardware=$(PRODUCT_PLATFORM) \
+    androidboot.hardware=exynos990 \
     loop.max_part=7
 
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_MKBOOTIMG_ARGS := \
-    --dtb $(DEVICE_PATH)/$(PRODUCT_DEVICE)/prebuilt/dtb.img \
+    --dtb $(DEVICE_PATH)/x1s/prebuilt/dtb.img \
     --ramdisk_offset 0x01000000 \
     --dtb_offset 0 \
     --os_version 16.0.0 \
     --tags_offset 0x00000100 \
     --header_version 2
 
-BOARD_ROOT_EXTRA_FOLDERS := \
-    carrier \
-    data_mirror \
-    efs \
-    keydata \
-    keyrefuge \
-    omr \
-    optics \
-    prism \
-    spu
-
-# Non-A/B device with a separate recovery partition. Declared explicitly (the
-# TWRP-Test twrp-16.0 tree only adds update_engine_sideload when
-# AB_OTA_UPDATER is true).
+# Legacy NON-A/B device with a dedicated recovery partition. Declared
+# explicitly: AERA only adds update_engine_sideload to the ramdisk when
+# AB_OTA_UPDATER is true, and this device must not get it.
 AB_OTA_UPDATER := false
 BOARD_USES_RECOVERY_AS_BOOT := false
 
 # Android 16: the recovery binary links against the boot control client and
-# libandroidfw even on A-only devices. Ship the whole DT_NEEDED chain, not just
-# the top library, or the linker kills recovery at every start (found the hard
-# way on the F11 twrp-16.0 tree: init restarting 'recovery' every ~5 s).
+# libandroidfw even on A-only devices. Ship the whole DT_NEEDED chain, not
+# just the top library, or the linker kills recovery at every start (found
+# the hard way on the F11 twrp-16.0 tree: init restarting 'recovery' every
+# ~5 s).
 TARGET_RECOVERY_DEVICE_MODULES += \
     libboot_control_client \
     android.hardware.boot-V1-ndk \
@@ -83,11 +88,38 @@ BOARD_AVB_RECOVERY_ROLLBACK_INDEX_LOCATION := 1
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 4096
+BOARD_BOOTIMAGE_PARTITION_SIZE := 61865984
+BOARD_DTBOIMG_PARTITION_SIZE := 8388608
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 69009408
 
+# Dynamic partitions (super: system odm product vendor)
+BOARD_SUPER_PARTITION_SIZE := 9437184000
+BOARD_SUPER_PARTITION_GROUPS := group_basic
+BOARD_GROUP_BASIC_SIZE := 9432989696
+BOARD_GROUP_BASIC_PARTITION_LIST := system odm product vendor
+
+BOARD_PARTITION_LIST := $(call to-upper, $(BOARD_GROUP_BASIC_PARTITION_LIST))
+$(foreach p, $(BOARD_PARTITION_LIST), $(eval BOARD_$(p)IMAGE_FILE_SYSTEM_TYPE := ext4))
+$(foreach p, $(BOARD_PARTITION_LIST), $(eval TARGET_COPY_OUT_$(p) := $(call to-lower, $(p))))
+
+BOARD_ROOT_EXTRA_FOLDERS := \
+    carrier \
+    data_mirror \
+    efs \
+    keydata \
+    keyrefuge \
+    omr \
+    optics \
+    prism \
+    spu
+
+# Filesystems
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
+TARGET_USES_MKE2FS := true
 
-# Encryption
+# OS version / patch level (AERA convention: 99.87.36 mirrors the platform
+# the recovery is built against; the boot header advertises 16.0.0 above)
 PLATFORM_VERSION := 99.87.36
 PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
 PLATFORM_SECURITY_PATCH := 2099-12-31
@@ -95,27 +127,73 @@ BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 
 # Recovery
+# Common-tree staging: the board-config search resolves TARGET_DEVICE_DIR to
+# device/samsung/exynos990/x1s (the per-device BoardConfig), but recovery/root
+# lives at the tree root shared by all exynos990 devices. AERA's build/make
+# only auto-copies $(TARGET_DEVICE_DIR)/recovery/root, so point it at the
+# common tree directory explicitly (the android-12.1 tree instead used a
+# manual find-copy-subdir-files rule in device.mk, which is gone here).
+TARGET_RECOVERY_DEVICE_DIRS := device/samsung/exynos990
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
 TARGET_RECOVERY_PIXEL_FORMAT := ABGR_8888
-TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
 RECOVERY_SDCARD_ON_DATA := true
+AERA_SKIP_ADDITIONAL_FSTAB := true
 
-# Use mke2fs to create ext4 images
-TARGET_USES_MKE2FS := true
+# fastbootd is compiled into the recovery binary (librecovery_fastboot);
+# there is no separate fastbootd module in AERA 16.
+AERA_INCLUDE_FASTBOOTD := true
 
-# Device configuration (AERA_* names; raw TW_* only where AERA has no public name)
+# Ramdisk budget. The recovery partition holds 69,009,408 bytes and AVB plus
+# the image header shrink the usable budget to 68,939,776. With the plain
+# gzipped ramdisk the image came out at 70,201,344 bytes (first aera-16.0
+# build, ci-logs run 51415274079) - about 1.06 MB over. The 36 MB prebuilt
+# kernel cannot shrink, so the runtime is packed into aera-runtime.tar.xz
+# inside the ramdisk instead (AERA_USE_EXTREME_COMPRESSION; early init
+# unpacks it in RAM, the outer gzip compression the bootloader sees is
+# unchanged). This is the same mechanism that fitted the CPH1989 image.
+AERA_USE_EXTREME_COMPRESSION := 1
+
+# ---------------------------------------------------------------------------
+# Device configuration (AERA_* public names; every name below is verified
+# against bootable/recovery/aera_config.mk's translation map)
+# ---------------------------------------------------------------------------
+AERA_MAINTAINER := ILYESwsa
 AERA_DEVICE_VERSION := ArtisanROM_v3.5.0
+
+# UI: 1440x3200 AMOLED with a centered punch-hole camera (design metrics
+# follow the official infiniti/lighthouse trees: 1440-wide design space,
+# 141 px status bar, centered icons with side indents)
 AERA_THEME := portrait_hdpi
-AERA_BRIGHTNESS_PATH := "/sys/class/backlight/panel/brightness"
-AERA_CUSTOM_CPU_TEMP_PATH := "/sys/class/thermal/thermal_zone0/temp"
-TW_Y_OFFSET := 100
+AERA_UI_ADAPTIVE_RESOLUTION := true
+AERA_SCREEN_H := 3200
+AERA_STATUS_H := 141
+AERA_STATUS_ICONS_ALIGN := center
+AERA_STATUS_INDENT_LEFT := 90
+AERA_STATUS_INDENT_RIGHT := 90
+AERA_HIDE_NOTCH := 1
+AERA_OPTIONS_LIST_NUM := 6
+AERA_FRAMERATE := 60
+
+# Display offsets kept from the android-12.1 tree (Exynos panel)
+AERA_Y_OFFSET := 100
 AERA_H_OFFSET := -100
+
+# Backlight (Samsung panel node, range kept from android-12.1)
+AERA_BRIGHTNESS_PATH := "/sys/class/backlight/panel/brightness"
+AERA_MAX_BRIGHTNESS := 25500
+AERA_DEFAULT_BRIGHTNESS := 12800
+
+# Thermal
+AERA_CUSTOM_CPU_TEMP_PATH := "/sys/class/thermal/thermal_zone0/temp"
+
+# Samsung device behaviour (from the android-12.1 tree)
 AERA_NO_REBOOT_BOOTLOADER := true
 AERA_HAS_DOWNLOAD_MODE := true
 AERA_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
 AERA_BACKUP_EXCLUSIONS := /data/fonts/files
-AERA_EXTRA_LANGUAGES := true
-AERA_EXCLUDE_APEX := true
-AERA_EXCLUDE_DEFAULT_USB_INIT := true
+
+# Tools
+AERA_USE_TOOLBOX := true
 AERA_ENABLE_FS_COMPRESSION := true
 AERA_INCLUDE_NTFS_3G := true
 AERA_INCLUDE_LIBRESETPROP := true
@@ -123,5 +201,19 @@ AERA_INCLUDE_RESETPROP := true
 AERA_INCLUDE_REPACKTOOLS := true
 AERA_INCLUDE_LPDUMP := true
 AERA_INCLUDE_LPTOOLS := true
-AERA_INCLUDE_LOGCAT := true
+
+# Content
+AERA_EXTRA_LANGUAGES := true
+AERA_EXCLUDE_APEX := true
+# The tree ships its own recovery/root/init.recovery.usb.rc
+AERA_EXCLUDE_DEFAULT_USB_INIT := true
+AERA_FORCE_PREBUILT_KERNEL := 1
+
+# Logging for bring-up
 TARGET_USES_LOGD := true
+AERA_INCLUDE_LOGCAT := true
+
+# NOTE: all AERA_* device configuration must live in this file (BoardConfig.mk).
+# bootable/recovery/aera_config.mk runs from build/make/core/config.mk right
+# after the device BoardConfig, so values set only in product .mk files are
+# read too late and silently never apply. Same placement as marie/selene.

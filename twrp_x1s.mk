@@ -4,39 +4,35 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 #
+# AERA product for the Samsung Galaxy S20 (x1s, Exynos 990).
+# Lunch: twrp_x1s-bp2a-eng (the twrp_ prefix is only the build-system name,
+# like the official AERA reference trees).
 
-# Only the below variable(s) need to be changed!
-#
-# Define hardware platform
-PRODUCT_PLATFORM := exynos990
-
-# The below variables will be generated automatically
-#
-# Release name (automatically taken from this file's suffix)
-PRODUCT_RELEASE_NAME := $(lastword $(subst /, ,$(lastword $(subst _, ,$(firstword $(subst ., ,$(MAKEFILE_LIST)))))))
-
-# Custom vendor used in build tree (automatically taken from this file's prefix)
-CUSTOM_VENDOR := $(lastword $(subst /, ,$(firstword $(subst _, ,$(firstword $(MAKEFILE_LIST))))))
-
-# Inherit from common AOSP config
 $(call inherit-product, $(SRC_TARGET_DIR)/product/base.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
-# Inherit from our custom product configuration
-$(call inherit-product, vendor/$(CUSTOM_VENDOR)/config/common.mk)
+# Common recovery configuration
+$(call inherit-product, vendor/twrp/config/common.mk)
 
-# OEM Info (automatically taken from device tree path)
-BOARD_VENDOR := $(or $(word 2,$(subst /, ,$(firstword $(MAKEFILE_LIST)))),$(value 2))
+# x1s/device.mk forwards to the common-tree device.mk with a LITERAL path:
+# it is parsed during the product pass, where DEVICE_PATH (a BoardConfig
+# variable) is not defined yet. Attempt 1 accidentally worked because its
+# product file defined DEVICE_PATH itself; losing that definition made the
+# forwarder expand to /device.mk and killed lunch (ci-logs run 51456280088).
+# A defensive copy of the definition is kept for any other product-pass use.
+DEVICE_PATH := device/samsung/exynos990
+$(call inherit-product, device/samsung/exynos990/x1s/device.mk)
 
-## Device identifier. This must come after all inclusions
-PRODUCT_DEVICE := $(PRODUCT_RELEASE_NAME)
-PRODUCT_NAME := $(CUSTOM_VENDOR)_$(PRODUCT_DEVICE)
-PRODUCT_BRAND := $(BOARD_VENDOR)
-PRODUCT_MODEL := $(shell echo $(PRODUCT_BRAND) | tr  '[:lower:]' '[:upper:]')_$(PRODUCT_DEVICE)
-PRODUCT_MANUFACTURER := $(PRODUCT_BRAND)
+PRODUCT_DEVICE := x1s
+PRODUCT_NAME := twrp_x1s
+PRODUCT_BRAND := samsung
+PRODUCT_MODEL := SM-G981B
+PRODUCT_MANUFACTURER := samsung
+PRODUCT_PLATFORM := exynos990
 
-# Default device path for tree
-DEVICE_PATH := device/$(PRODUCT_BRAND)/$(PRODUCT_PLATFORM)
+# Stock firmware fingerprint (One UI 4, Android 12)
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    PRIVATE_BUILD_DESC="x1sxxx-user 12 SP1A.210812.016 G981BXXUFGVHK release-keys"
 
-# Inherit from hardware-specific part of the product configuration
-$(call inherit-product, device/$(PRODUCT_BRAND)/$(PRODUCT_PLATFORM)/$(PRODUCT_DEVICE)/device.mk)
+BUILD_FINGERPRINT := samsung/x1sxxx/x1s:12/SP1A.210812.016/G981BXXUFGVHK:user/release-keys

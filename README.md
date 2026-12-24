@@ -1,49 +1,79 @@
-# TWRP Device Tree for Samsung Galaxy devices with Exynos 990
+# AERA Recovery tree: Samsung Galaxy S20 (x1s, Exynos 990), branch `aera-16.0-v2`
 
-## Device specifications
+Android 16 (AERA) recovery tree for the Galaxy S20, restructured from the
+android-12.1 tree to the AERA layout (modeled on the official
+[AERA infiniti](https://github.com/AERA-Recovery/android_device_oneplus_infiniti-AERA)
+and
+[AERA lighthouse](https://github.com/AERA-Recovery/android_device_oppo_lighthouse-AERA)
+trees and the community selene/marie trees). This branch replaces the first
+`aera-16.0` attempt, which kept the android-12.1 tree structure and only
+renamed the build flags.
 
-| Branding Name                          | Model Number          | Internal Codename   |
-| :------------------------------------- | :-------------------- | :------------------ |
-| Samsung Galaxy S20 (4G/5G)             | SM-G980F / SM-G981B   | x1s                 |
-| Samsung Galaxy S20+ (4G/5G)            | SM-G985F / SM-G986B   | y2s                 |
-| Samsung Galaxy S20 Ultra (5G)          | SM-G988B              | z3s                 |
-| Samsung Galaxy S20 FE (4G)             | SM-G780F              | r8s                 |
-| Samsung Galaxy Note20 (4G/5G)          | SM-N980F / SM-N981B   | c1s                 |
-| Samsung Galaxy Note20 Ultra (4G/5G)    | SM-N985F / SM-N986B   | c2s                 |
+## What changed vs the first aera-16.0 attempt
 
-## Kernel source 
+- **Ramdisk budget fixed**: the first build (ci-logs run 51415274079)
+  produced a 70,201,344-byte recovery.img against the 68,939,776-byte
+  budget (recovery partition 69,009,408 bytes minus AVB/header overhead)
+  and failed at the size check. The 36 MB prebuilt kernel cannot shrink,
+  so `AERA_USE_EXTREME_COMPRESSION := 1` now packs the recovery runtime
+  into `aera-runtime.tar.xz` inside the ramdisk (early init unpacks it in
+  RAM; the outer gzip compression the bootloader sees is unchanged). Same
+  mechanism as the booted CPH1989 AERA image.
+- **fstab relocated** to `recovery/root/system/etc/recovery.fstab`
+  (AERA layout, installed as `/system/etc/recovery.fstab`); old root-level
+  fstab removed.
+- **BoardConfig.mk fully restructured**: all `AERA_*` device configuration
+  lives in BoardConfig.mk (verified against
+  `bootable/recovery/aera_config.mk`'s public name map), boot-control
+  relink closure added, `AERA_INCLUDE_FASTBOOTD`, status metrics for the
+  1440x3200 panel.
+- **device.mk**: product-side config only. The 12.1 manual
+  `find-copy-subdir-files` ramdisk copy is gone (AERA's build/make stages
+  `recovery/root/` itself); the 12.1 `fastbootd` +
+  `android.hardware.fastboot@1.0-impl-mock` packages are gone
+  (AERA compiles fastbootd into the recovery binary).
+- **twrp_x1s.mk**: explicit product identity (replaces the 12.1
+  auto-derived `CUSTOM_VENDOR`/`PRODUCT_RELEASE_NAME` variables).
+- **vendorsetup.sh**: settings root moved to `/cache/recovery` (readable
+  before /data decrypts), plus the standard AERA environment.
 
-Available at [https://github.com/ExtremeXT/990_upstream_v2/](https://github.com/ExtremeXT/990_upstream_v2)
+`local_manifests/aera-gpu.xml` (GPU PR pins) and the generic UI patch from
+the first attempt are intentionally **not** carried over, per the porting
+instructions.
 
-* Note: The kernel has been compiled with the --recovery flag set to y.
+## Device info
 
-## Bugs
+| | |
+|---|---|
+| SoC | Samsung Exynos 990 |
+| Panel | 1440x3200 AMOLED, punch-hole |
+| Kernel | prebuilt Image + dtb.img + dtbo.img (boot header v2) |
+| Partitions | non-A/B, dedicated recovery (69 MB), dynamic system/vendor/product/odm in super |
+| Encryption | FBE with metadata (`fileencryption=ice`), decryption not enabled yet (unchanged from android-12.1) |
 
-- /data decryption (no TW_INCLUDE_CRYPTO flags are set; unchanged from android-12.1)
-
-## How to build (AERA Recovery, Android 16, `aera-16.0` branch, x1s only)
-
-This branch keeps only the Galaxy S20 (x1s) and builds AERA Recovery
-(`AERA-Recovery/android_manifest`, branch `aera-16.0`). `local_manifests/aera-gpu.xml` pins
-`bootable/recovery` to the `ILYESwsa/android_bootable_recovery` `aera-16.0-gpu` branch (upstream tip
-plus the multi-vendor GPU renderer incl. ARM Mali, and the no-KGSL browser fallback); the GitHub Actions
-workflow does this on every push. The TWRP-Test build of the same tree is the `twrp-16.0` branch.
+## Build
 
 ```bash
-export AERA_BUILD_DEVICE=x1s        # BEFORE sourcing envsetup
 repo init -u https://github.com/AERA-Recovery/android_manifest.git -b aera-16.0 --depth=1
-git clone https://github.com/ILYESwsa/android_device_samsung_exynos990.git -b aera-16.0 device/samsung/exynos990
-mkdir -p .repo/local_manifests && cp device/samsung/exynos990/local_manifests/*.xml .repo/local_manifests/
-repo sync -c -j8 --no-tags
-. build/envsetup.sh
+repo sync -c -j8 --force-sync --no-clone-bundle --no-tags
+git clone -b aera-16.0-v2 https://github.com/ILYESwsa/android_device_samsung_exynos990 device/samsung/exynos990
+export AERA_BUILD_DEVICE=x1s
+source build/envsetup.sh
 lunch twrp_x1s-bp2a-eng
-mka recoveryimage
+mka adbd recoveryimage
 ```
 
-Device settings use AERA's public `AERA_*` names (raw `TW_*` only where AERA has none).
-`vendorsetup.sh` sets `AERA_DYNAMIC_SAMSUNG_FIX=1` (Exynos dynamic-partition workaround; needs a clean build).
+Note: `AERA_DYNAMIC_SAMSUNG_FIX=1` (vendorsetup.sh) removes bash/aapt from
+the ramdisk - do a clean build when switching to this branch.
 
-Status: bring-up, untested. `/data` decryption is not enabled (unchanged from android-12.1).
+Untested on hardware - treat the first images as bring-up builds.
+
+## Credits
+
+- ExtremeXT - exynos990 android-12.1 tree and kernel
+- Android-Artisan - android-12.1 tree maintenance
+- ILYESwsa - aera-16.0 port
+- AERA Recovery team, TWRP team, OrangeFox team
 
 ## Copyright
 
@@ -56,11 +86,5 @@ Status: bring-up, untested. `/data` decryption is not enabled (unchanged from an
 # You may obtain a copy of the License at
 #
 #      http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
 #
 ```
