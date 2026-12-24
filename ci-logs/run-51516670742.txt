@@ -1,258 +1,258 @@
-== Thu Dec 24 06:36:06 UTC 2026 run=51516670742 sha=1c1718ed30ef77aa2427873ede6c1e22e174a270
+== Thu Dec 24 06:38:08 UTC 2026 run=51516670742 sha=1c1718ed30ef77aa2427873ede6c1e22e174a270
                total        used        free      shared  buff/cache   available
-Mem:           15987        5466         408          31       10113       10143
+Mem:           15987        5534         600          31        9852       10075
 Swap:          28671         204       28467
-/dev/root       146G  115G   31G  79% /
+/dev/root       146G  115G   31G  80% /
 == oom/kill messages
 == last 250 lines of build.log
-[ 60% 14597/24027] //external/bc:bc clang src/args.c (priority: 12)
-[ 60% 14598/24027] //external/bc:bc clang src/bc.c (priority: 12)
-[ 60% 14599/24027] //external/bc:bc clang src/bc_lex.c (priority: 12)
-[ 60% 14600/24027] //external/bc:bc clang src/bc_parse.c (priority: 12)
-[ 60% 14601/24027] //external/bc:bc clang src/data.c (priority: 12)
-[ 60% 14602/24027] //external/bash:bash clang y.tab.c (priority: 12)
-/usr/local/src/chet/src/bash/src/parse.y:2924:28: warning: passing 'const char *' to parameter of type 'char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
- 2924 |       report_syntax_error (_("maximum here-document count exceeded"));
-      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-external/bash/bashintl.h:36:18: note: expanded from macro '_'
-   36 | #define _(msgid)        gettext(msgid)
-      |                         ^~~~~~~~~~~~~~
-external/bash/include/gettext.h:46:25: note: expanded from macro 'gettext'
-   46 | # define gettext(Msgid) ((const char *) (Msgid))
-      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
-/usr/local/src/chet/src/bash/src/parse.y:210:47: note: passing argument to parameter here
-  210 | static void report_syntax_error PARAMS((char *));
-      |                                               ^
-/usr/local/src/chet/src/bash/src/parse.y:4550:17: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
- 4550 |       if (etext = error_token_from_token (cond_token))
-      |           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/usr/local/src/chet/src/bash/src/parse.y:4550:17: note: place parentheses around the assignment to silence this warning
- 4550 |       if (etext = error_token_from_token (cond_token))
-      |                 ^                                    
-      |           (                                          )
-/usr/local/src/chet/src/bash/src/parse.y:4550:17: note: use '==' to turn this assignment into an equality comparison
- 4550 |       if (etext = error_token_from_token (cond_token))
-      |                 ^
-      |                 ==
-/usr/local/src/chet/src/bash/src/parse.y:4632:14: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
- 4632 |           if (etext = error_token_from_token (cond_token))
-      |               ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/usr/local/src/chet/src/bash/src/parse.y:4632:14: note: place parentheses around the assignment to silence this warning
- 4632 |           if (etext = error_token_from_token (cond_token))
-      |                     ^                                    
-      |               (                                          )
-/usr/local/src/chet/src/bash/src/parse.y:4632:14: note: use '==' to turn this assignment into an equality comparison
- 4632 |           if (etext = error_token_from_token (cond_token))
-      |                     ^
-      |                     ==
-/usr/local/src/chet/src/bash/src/parse.y:4664:14: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
- 4664 |           if (etext = error_token_from_token (tok))
-      |               ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/usr/local/src/chet/src/bash/src/parse.y:4664:14: note: place parentheses around the assignment to silence this warning
- 4664 |           if (etext = error_token_from_token (tok))
-      |                     ^                             
-      |               (                                   )
-/usr/local/src/chet/src/bash/src/parse.y:4664:14: note: use '==' to turn this assignment into an equality comparison
- 4664 |           if (etext = error_token_from_token (tok))
-      |                     ^
-      |                     ==
-/usr/local/src/chet/src/bash/src/parse.y:4715:14: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
- 4715 |           if (etext = error_token_from_token (tok))
-      |               ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/usr/local/src/chet/src/bash/src/parse.y:4715:14: note: place parentheses around the assignment to silence this warning
- 4715 |           if (etext = error_token_from_token (tok))
-      |                     ^                             
-      |               (                                   )
-/usr/local/src/chet/src/bash/src/parse.y:4715:14: note: use '==' to turn this assignment into an equality comparison
- 4715 |           if (etext = error_token_from_token (tok))
-      |                     ^
-      |                     ==
-/usr/local/src/chet/src/bash/src/parse.y:4742:14: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
- 4742 |           if (etext = error_token_from_token (tok))
-      |               ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/usr/local/src/chet/src/bash/src/parse.y:4742:14: note: place parentheses around the assignment to silence this warning
- 4742 |           if (etext = error_token_from_token (tok))
-      |                     ^                             
-      |               (                                   )
-/usr/local/src/chet/src/bash/src/parse.y:4742:14: note: use '==' to turn this assignment into an equality comparison
- 4742 |           if (etext = error_token_from_token (tok))
-      |                     ^
-      |                     ==
-/usr/local/src/chet/src/bash/src/parse.y:4760:22: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
- 4760 |       else if (etext = error_token_from_token (tok))
-      |                ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/usr/local/src/chet/src/bash/src/parse.y:4760:22: note: place parentheses around the assignment to silence this warning
- 4760 |       else if (etext = error_token_from_token (tok))
-      |                      ^                             
-      |                (                                   )
-/usr/local/src/chet/src/bash/src/parse.y:4760:22: note: use '==' to turn this assignment into an equality comparison
- 4760 |       else if (etext = error_token_from_token (tok))
-      |                      ^
-      |                      ==
-/usr/local/src/chet/src/bash/src/parse.y:5690:12: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
- 5690 |   while (c = *string++)
-      |          ~~^~~~~~~~~~~
-/usr/local/src/chet/src/bash/src/parse.y:5690:12: note: place parentheses around the assignment to silence this warning
- 5690 |   while (c = *string++)
-      |            ^          
-      |          (            )
-/usr/local/src/chet/src/bash/src/parse.y:5690:12: note: use '==' to turn this assignment into an equality comparison
- 5690 |   while (c = *string++)
-      |            ^
-      |            ==
-/usr/local/src/chet/src/bash/src/parse.y:6106:9: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
- 6106 |   if (t = find_token_in_alist (tok, word_token_alist, 0))
-      |       ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/usr/local/src/chet/src/bash/src/parse.y:6106:9: note: place parentheses around the assignment to silence this warning
- 6106 |   if (t = find_token_in_alist (tok, word_token_alist, 0))
-      |         ^                                               
-      |       (                                                 )
-/usr/local/src/chet/src/bash/src/parse.y:6106:9: note: use '==' to turn this assignment into an equality comparison
- 6106 |   if (t = find_token_in_alist (tok, word_token_alist, 0))
-      |         ^
-      |         ==
-/usr/local/src/chet/src/bash/src/parse.y:6109:9: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
- 6109 |   if (t = find_token_in_alist (tok, other_token_alist, 0))
-      |       ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/usr/local/src/chet/src/bash/src/parse.y:6109:9: note: place parentheses around the assignment to silence this warning
- 6109 |   if (t = find_token_in_alist (tok, other_token_alist, 0))
-      |         ^                                                
-      |       (                                                  )
-/usr/local/src/chet/src/bash/src/parse.y:6109:9: note: use '==' to turn this assignment into an equality comparison
- 6109 |   if (t = find_token_in_alist (tok, other_token_alist, 0))
-      |         ^
-      |         ==
-/usr/local/src/chet/src/bash/src/parse.y:6261:8: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
- 6261 |           msg = EOF_Reached ? _("syntax error: unexpected end of file") : _("syntax error");
-      |               ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/usr/local/src/chet/src/bash/src/parse.y:6385:10: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
- 6385 |   if (ea = expanding_alias ())
-      |       ~~~^~~~~~~~~~~~~~~~~~~~
-/usr/local/src/chet/src/bash/src/parse.y:6385:10: note: place parentheses around the assignment to silence this warning
- 6385 |   if (ea = expanding_alias ())
-      |          ^                   
-      |       (                      )
-/usr/local/src/chet/src/bash/src/parse.y:6385:10: note: use '==' to turn this assignment into an equality comparison
- 6385 |   if (ea = expanding_alias ())
-      |          ^
-      |          ==
-12 warnings generated.
-[ 60% 14603/24027] //external/bc:bc clang src/dc.c (priority: 12)
-[ 60% 14604/24027] //external/bc:bc clang src/dc_lex.c (priority: 12)
-[ 60% 14605/24027] //external/bc:bc clang src/dc_parse.c (priority: 12)
-[ 60% 14606/24027] //external/bc:bc clang src/history.c (priority: 12)
-[ 60% 14607/24027] //external/bc:bc clang src/file.c (priority: 12)
-[ 60% 14608/24027] //external/bc:bc clang src/lang.c (priority: 12)
-[ 60% 14609/24027] //external/bc:bc clang src/library.c (priority: 12)
-[ 60% 14610/24027] //external/bc:bc clang src/lex.c (priority: 12)
-[ 60% 14611/24027] //external/bc:bc clang src/main.c (priority: 12)
-[ 60% 14612/24027] //external/bc:bc clang src/opt.c (priority: 12)
-[ 60% 14613/24027] //external/bc:bc clang src/parse.c (priority: 12)
-[ 60% 14614/24027] //external/bc:bc clang src/num.c (priority: 12)
-[ 60% 14615/24027] //external/bc:bc clang src/rand.c (priority: 12)
-[ 60% 14616/24027] //external/bc:bc clang src/program.c (priority: 12)
-[ 60% 14617/24027] //external/bc:bc clang src/read.c (priority: 12)
-[ 60% 14618/24027] //external/bc:bc clang src/vector.c (priority: 12)
-[ 60% 14619/24027] //external/bc:bc clang gen/bc_help.c (priority: 12)
-[ 60% 14620/24027] //external/bc:bc clang gen/lib.c (priority: 12)
-[ 60% 14621/24027] //external/boringssl:bcm_object remove addrsig bcm_object.o [apex31] (priority: 12)
-[ 60% 14622/24027] //external/bc:bc clang src/vm.c (priority: 12)
-[ 60% 14623/24027] //system/extras/bootctl:bootctl clang++ bootctl.cpp (priority: 12)
-[ 60% 14624/24027] //system/core/healthd:charger clang++ charger.cpp (priority: 12)
-[ 60% 14625/24027] //build/make/tools:check_elf_file embedded python archive [linux_glibc] (priority: 12)
-[ 60% 14626/24027] //build/make/tools:check_radio_versions embedded python archive [linux_glibc] (priority: 12)
-[ 60% 14627/24027] //bionic/libc:crtbegin_static remove addrsig crtbegin_static.o (priority: 12)
-[ 60% 14628/24027] //bionic/libc:crtbegin_static remove addrsig crtbegin_static.o (priority: 12)
-[ 60% 14629/24027] cp /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/.intermediates/bionic/libc/crtend_android/android_ramdisk_arm64_armv8-2a-dotprod/crtend_android.o (priority: 12)
-[ 60% 14630/24027] //external/e2fsprogs/e2fsck:e2fsck clang e2fsck.c (priority: 12)
-[ 60% 14631/24027] //external/e2fsprogs/e2fsck:e2fsck clang super.c (priority: 12)
-[ 60% 14632/24027] //external/e2fsprogs/e2fsck:e2fsck clang pass1.c (priority: 12)
-[ 60% 14633/24027] //system/core/healthd:charger clang++ charger_utils.cpp (priority: 12)
-[ 60% 14634/24027] //external/e2fsprogs/e2fsck:e2fsck clang pass1b.c (priority: 12)
-[ 60% 14635/24027] //external/e2fsprogs/e2fsck:e2fsck clang pass2.c (priority: 12)
-[ 60% 14636/24027] //external/e2fsprogs/e2fsck:e2fsck clang pass3.c (priority: 12)
-[ 60% 14637/24027] //external/e2fsprogs/e2fsck:e2fsck clang pass4.c (priority: 12)
-[ 60% 14638/24027] //external/e2fsprogs/e2fsck:e2fsck clang pass5.c (priority: 12)
-[ 60% 14639/24027] //external/e2fsprogs/e2fsck:e2fsck clang logfile.c (priority: 12)
-[ 60% 14640/24027] //external/e2fsprogs/e2fsck:e2fsck clang recovery.c (priority: 12)
-[ 60% 14641/24027] //external/e2fsprogs/e2fsck:e2fsck clang journal.c (priority: 12)
-[ 60% 14642/24027] //external/e2fsprogs/e2fsck:e2fsck clang revoke.c (priority: 12)
-[ 60% 14643/24027] //external/e2fsprogs/e2fsck:e2fsck clang badblocks.c (priority: 12)
-[ 60% 14644/24027] //external/e2fsprogs/e2fsck:e2fsck clang util.c (priority: 12)
-[ 60% 14645/24027] //external/e2fsprogs/e2fsck:e2fsck clang dirinfo.c (priority: 12)
-[ 60% 14646/24027] //external/e2fsprogs/e2fsck:e2fsck clang unix.c (priority: 12)
-[ 60% 14647/24027] //external/e2fsprogs/e2fsck:e2fsck clang dx_dirinfo.c (priority: 12)
-[ 60% 14648/24027] //external/e2fsprogs/e2fsck:e2fsck clang ehandler.c (priority: 12)
-[ 60% 14649/24027] //external/e2fsprogs/e2fsck:e2fsck clang problem.c (priority: 12)
-[ 60% 14650/24027] //external/e2fsprogs/e2fsck:e2fsck clang message.c (priority: 12)
-[ 60% 14651/24027] //external/e2fsprogs/e2fsck:e2fsck clang ea_refcount.c (priority: 12)
-[ 60% 14652/24027] //external/e2fsprogs/e2fsck:e2fsck clang quota.c (priority: 12)
-[ 60% 14653/24027] //external/e2fsprogs/e2fsck:e2fsck clang region.c (priority: 12)
-[ 60% 14654/24027] //external/e2fsprogs/e2fsck:e2fsck clang sigcatcher.c (priority: 12)
-[ 60% 14655/24027] //external/e2fsprogs/e2fsck:e2fsck clang rehash.c (priority: 12)
-[ 60% 14656/24027] //external/e2fsprogs/e2fsck:e2fsck clang readahead.c (priority: 12)
-[ 61% 14657/24027] //external/e2fsprogs/e2fsck:e2fsck clang extents.c (priority: 12)
-[ 61% 14658/24027] //external/e2fsprogs/e2fsck:e2fsck clang encrypted_files.c (priority: 12)
-[ 61% 14659/24027] //system/core/fastboot:fastbootd clang++ device/aera_telemetry.cpp (priority: 12)
-[ 61% 14660/24027] //system/core/fastboot:fastbootd clang++ device/dual_client.cpp (priority: 12)
-[ 61% 14661/24027] //system/core/fastboot:fastbootd clang++ device/commands.cpp (priority: 12)
-[ 61% 14662/24027] //system/core/fastboot:fastbootd clang++ device/fastboot_device.cpp (priority: 12)
-[ 61% 14663/24027] //system/core/fastboot:fastbootd clang++ device/flashing.cpp (priority: 12)
-[ 61% 14664/24027] //system/core/fastboot:fastbootd clang++ device/main.cpp (priority: 12)
-[ 61% 14665/24027] //system/core/fastboot:fastbootd clang++ device/usb.cpp (priority: 12)
-[ 61% 14666/24027] //system/core/fastboot:fastbootd clang++ device/usb_iouring.cpp (priority: 12)
-[ 61% 14667/24027] //system/core/fastboot:fastbootd clang++ device/usb_client.cpp (priority: 12)
-[ 61% 14668/24027] //system/core/fastboot:fastbootd clang++ device/tcp_client.cpp (priority: 12)
-[ 61% 14669/24027] //system/core/fastboot:fastbootd clang++ device/utility.cpp (priority: 12)
-[ 61% 14670/24027] //system/core/fastboot:fastbootd clang++ device/variables.cpp (priority: 12)
-[ 61% 14671/24027] //system/sepolicy:file_contexts.concat.tmp generate file_contexts.concat.tmp (priority: 12)
-[ 61% 14672/24027] //system/sepolicy:file_contexts_bin_gen raw genrule.sbox.textproto (priority: 12)
-[ 61% 14673/24027] //system/core/fastboot:fastbootd clang++ socket.cpp (priority: 12)
-[ 61% 14674/24027] //external/f2fs-tools:fsck.f2fs link fsck.f2fs (priority: 12)
-[ 61% 14675/24027] //external/ntfs-3g:fsck.ntfs clang ntfsprogs/ntfsfix.c (priority: 12)
-[ 61% 14676/24027] //build/soong/scripts:gen_build_prop embedded python archive [linux_glibc] (priority: 12)
-[ 61% 14677/24027] //external/ntfs-3g:fsck.ntfs clang ntfsprogs/utils.c (priority: 12)
-[ 61% 14678/24027] //system/hwservicemanager:hwservicemanager clang++ service.cpp (priority: 12)
-[ 61% 14679/24027] //system/core/init:init_first_stage clang++ block_dev_initializer.cpp (priority: 12)
-[ 61% 14680/24027] //system/core/init:init_first_stage clang++ first_stage_console.cpp (priority: 12)
-[ 61% 14681/24027] //system/core/init:init_first_stage clang++ devices.cpp (priority: 12)
-[ 61% 14682/24027] //system/core/init:init_first_stage clang++ first_stage_main.cpp (priority: 12)
-[ 61% 14683/24027] //system/core/init:init_first_stage clang++ first_stage_init.cpp (priority: 12)
-[ 61% 14684/24027] //system/core/init:init_first_stage clang++ first_stage_mount.cpp (priority: 12)
-[ 61% 14685/24027] //system/core/init:init_first_stage clang++ reboot_utils.cpp (priority: 12)
-[ 61% 14686/24027] //system/core/init:init_first_stage clang++ selabel.cpp (priority: 12)
-[ 61% 14687/24027] //system/core/init:init_first_stage clang++ service_utils.cpp (priority: 12)
-[ 61% 14688/24027] //system/core/init:init_first_stage clang++ snapuserd_transition.cpp (priority: 12)
-[ 61% 14689/24027] //system/core/init:init_first_stage clang++ switch_root.cpp (priority: 12)
-[ 61% 14690/24027] //system/core/init:init_first_stage clang++ uevent_listener.cpp (priority: 12)
-system/core/init/uevent_listener.cpp:196:19: warning: ISO C++ requires field designators to be specified in declaration order; field 'events' will be initialized after field 'fd' [-Wreorder-init-list]
-  196 |             .fd = device_fd_.get(),
-      |             ~~~~~~^~~~~~~~~~~~~~~~
-system/core/init/uevent_listener.cpp:195:23: note: previous initialization for field 'events' is here
-  195 |             .events = POLLIN,
-      |                       ^~~~~~
-bionic/libc/kernel/uapi/asm-generic/poll.h:9:16: note: expanded from macro 'POLLIN'
-    9 | #define POLLIN 0x0001
-      |                ^~~~~~
+[ 62% 15126/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_set.cc [apex31] (priority: 12)
+[ 62% 15127/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_trs.cc [apex31] (priority: 12)
+[ 62% 15128/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_txt.cc [apex31] (priority: 12)
+[ 62% 15129/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_v3.cc [apex31] (priority: 12)
+[ 62% 15130/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_vfy.cc [apex31] (priority: 12)
+[ 62% 15131/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_vpm.cc [apex31] (priority: 12)
+[ 62% 15132/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x509cset.cc [apex31] (priority: 12)
+[ 62% 15133/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x509name.cc [apex31] (priority: 12)
+[ 62% 15134/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x509rset.cc [apex31] (priority: 12)
+[ 62% 15135/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x509spki.cc [apex31] (priority: 12)
+[ 62% 15136/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x_algor.cc [apex31] (priority: 12)
+[ 62% 15137/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x_all.cc [apex31] (priority: 12)
+[ 63% 15138/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x_attrib.cc [apex31] (priority: 12)
+[ 63% 15139/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x_crl.cc [apex31] (priority: 12)
+[ 63% 15140/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x_exten.cc [apex31] (priority: 12)
+[ 63% 15141/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x_name.cc [apex31] (priority: 12)
+[ 63% 15142/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x_pubkey.cc [apex31] (priority: 12)
+[ 63% 15143/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x_req.cc [apex31] (priority: 12)
+[ 63% 15144/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x_sig.cc [apex31] (priority: 12)
+[ 63% 15145/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x_spki.cc [apex31] (priority: 12)
+[ 63% 15146/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x_val.cc [apex31] (priority: 12)
+[ 63% 15147/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x_x509.cc [apex31] (priority: 12)
+[ 63% 15148/24027] //external/boringssl:libcrypto clang++ src/gen/crypto/err_data.cc [apex31] (priority: 12)
+[ 63% 15149/24027] //external/boringssl:libcrypto clang++ src/crypto/x509/x_x509a.cc [apex31] (priority: 12)
+[ 63% 15150/24027] //external/boringssl:libcrypto clang src/crypto/curve25519/asm/x25519-asm-arm.S [apex31] (priority: 12)
+[ 63% 15151/24027] //external/boringssl:libcrypto clang src/crypto/hrss/asm/poly_rq_mul.S [apex31] (priority: 12)
+[ 63% 15152/24027] //external/boringssl:libcrypto clang src/crypto/poly1305/poly1305_arm_asm.S [apex31] (priority: 12)
+[ 63% 15153/24027] //external/boringssl:libcrypto clang src/gen/bcm/aes-gcm-avx10-x86_64-apple.S [apex31] (priority: 12)
+[ 63% 15154/24027] //external/boringssl:libcrypto clang src/gen/bcm/aes-gcm-avx2-x86_64-apple.S [apex31] (priority: 12)
+[ 63% 15155/24027] //external/boringssl:libcrypto clang src/gen/bcm/aes-gcm-avx10-x86_64-linux.S [apex31] (priority: 12)
+[ 63% 15156/24027] //external/boringssl:libcrypto clang src/gen/bcm/aes-gcm-avx2-x86_64-linux.S [apex31] (priority: 12)
+[ 63% 15157/24027] //external/boringssl:libcrypto clang src/gen/bcm/aesni-gcm-x86_64-apple.S [apex31] (priority: 12)
+[ 63% 15158/24027] //external/boringssl:libcrypto clang src/gen/bcm/aesni-gcm-x86_64-linux.S [apex31] (priority: 12)
+[ 63% 15159/24027] //external/boringssl:libcrypto clang src/gen/bcm/aesni-x86-apple.S [apex31] (priority: 12)
+[ 63% 15160/24027] //external/boringssl:libcrypto clang src/gen/bcm/aesni-x86-linux.S [apex31] (priority: 12)
+[ 63% 15161/24027] //external/boringssl:libcrypto clang src/gen/bcm/aesni-x86_64-apple.S [apex31] (priority: 12)
+[ 63% 15162/24027] //external/boringssl:libcrypto clang src/gen/bcm/aesni-x86_64-linux.S [apex31] (priority: 12)
+[ 63% 15163/24027] //external/boringssl:libcrypto clang src/gen/bcm/aesv8-armv7-linux.S [apex31] (priority: 12)
+[ 63% 15164/24027] //external/boringssl:libcrypto clang src/gen/bcm/aesv8-armv8-apple.S [apex31] (priority: 12)
+[ 63% 15165/24027] //external/boringssl:libcrypto clang src/gen/bcm/aesv8-armv8-linux.S [apex31] (priority: 12)
+[ 63% 15166/24027] //external/boringssl:libcrypto clang src/gen/bcm/aesv8-armv8-win.S [apex31] (priority: 12)
+[ 63% 15167/24027] //external/boringssl:libcrypto clang src/gen/bcm/aesv8-gcm-armv8-apple.S [apex31] (priority: 12)
+[ 63% 15168/24027] //external/boringssl:libcrypto clang src/gen/bcm/aesv8-gcm-armv8-linux.S [apex31] (priority: 12)
+[ 63% 15169/24027] //external/boringssl:libcrypto clang src/gen/bcm/aesv8-gcm-armv8-win.S [apex31] (priority: 12)
+[ 63% 15170/24027] //external/boringssl:libcrypto clang src/gen/bcm/armv4-mont-linux.S [apex31] (priority: 12)
+[ 63% 15171/24027] //external/boringssl:libcrypto clang src/gen/bcm/armv8-mont-apple.S [apex31] (priority: 12)
+[ 63% 15172/24027] //external/boringssl:libcrypto clang src/gen/bcm/armv8-mont-linux.S [apex31] (priority: 12)
+[ 63% 15173/24027] //external/boringssl:libcrypto clang src/gen/bcm/armv8-mont-win.S [apex31] (priority: 12)
+[ 63% 15174/24027] //external/boringssl:libcrypto clang src/gen/bcm/bn-586-apple.S [apex31] (priority: 12)
+[ 63% 15175/24027] //external/boringssl:libcrypto clang src/gen/bcm/bn-586-linux.S [apex31] (priority: 12)
+[ 63% 15176/24027] //external/boringssl:libcrypto clang src/gen/bcm/bn-armv8-apple.S [apex31] (priority: 12)
+[ 63% 15177/24027] //external/boringssl:libcrypto clang src/gen/bcm/bn-armv8-linux.S [apex31] (priority: 12)
+[ 63% 15178/24027] //external/boringssl:libcrypto clang src/gen/bcm/bn-armv8-win.S [apex31] (priority: 12)
+[ 63% 15179/24027] //external/boringssl:libcrypto clang src/gen/bcm/bsaes-armv7-linux.S [apex31] (priority: 12)
+[ 63% 15180/24027] //external/boringssl:libcrypto clang src/gen/bcm/co-586-apple.S [apex31] (priority: 12)
+[ 63% 15181/24027] //external/boringssl:libcrypto clang src/gen/bcm/co-586-linux.S [apex31] (priority: 12)
+[ 63% 15182/24027] //external/boringssl:libcrypto clang src/gen/bcm/ghash-armv4-linux.S [apex31] (priority: 12)
+[ 63% 15183/24027] //external/boringssl:libcrypto clang src/gen/bcm/ghash-neon-armv8-apple.S [apex31] (priority: 12)
+[ 63% 15184/24027] //external/boringssl:libcrypto clang src/gen/bcm/ghash-neon-armv8-linux.S [apex31] (priority: 12)
+[ 63% 15185/24027] //external/boringssl:libcrypto clang src/gen/bcm/ghash-neon-armv8-win.S [apex31] (priority: 12)
+[ 63% 15186/24027] //external/boringssl:libcrypto clang src/gen/bcm/ghash-ssse3-x86-apple.S [apex31] (priority: 12)
+[ 63% 15187/24027] //external/boringssl:libcrypto clang src/gen/bcm/ghash-ssse3-x86-linux.S [apex31] (priority: 12)
+[ 63% 15188/24027] //external/boringssl:libcrypto clang src/gen/bcm/ghash-ssse3-x86_64-apple.S [apex31] (priority: 12)
+[ 63% 15189/24027] //external/boringssl:libcrypto clang src/gen/bcm/ghash-ssse3-x86_64-linux.S [apex31] (priority: 12)
+[ 63% 15190/24027] //external/boringssl:libcrypto clang src/gen/bcm/ghash-x86-apple.S [apex31] (priority: 12)
+[ 63% 15191/24027] //external/boringssl:libcrypto clang src/gen/bcm/ghash-x86-linux.S [apex31] (priority: 12)
+[ 63% 15192/24027] //external/boringssl:libcrypto clang src/gen/bcm/ghash-x86_64-apple.S [apex31] (priority: 12)
+[ 63% 15193/24027] //external/boringssl:libcrypto clang src/gen/bcm/ghash-x86_64-linux.S [apex31] (priority: 12)
+[ 63% 15194/24027] //external/boringssl:libcrypto clang src/gen/bcm/ghashv8-armv7-linux.S [apex31] (priority: 12)
+[ 63% 15195/24027] //external/boringssl:libcrypto clang src/gen/bcm/ghashv8-armv8-apple.S [apex31] (priority: 12)
+[ 63% 15196/24027] //external/boringssl:libcrypto clang src/gen/bcm/ghashv8-armv8-linux.S [apex31] (priority: 12)
+[ 63% 15197/24027] //external/boringssl:libcrypto clang src/gen/bcm/ghashv8-armv8-win.S [apex31] (priority: 12)
+[ 63% 15198/24027] //external/boringssl:libcrypto clang src/gen/bcm/p256-armv8-asm-apple.S [apex31] (priority: 12)
+[ 63% 15199/24027] //external/boringssl:libcrypto clang src/gen/bcm/p256-armv8-asm-linux.S [apex31] (priority: 12)
+[ 63% 15200/24027] //external/boringssl:libcrypto clang src/gen/bcm/p256-armv8-asm-win.S [apex31] (priority: 12)
+[ 63% 15201/24027] //external/boringssl:libcrypto clang src/gen/bcm/p256-x86_64-asm-apple.S [apex31] (priority: 12)
+[ 63% 15202/24027] //external/boringssl:libcrypto clang src/gen/bcm/p256-x86_64-asm-linux.S [apex31] (priority: 12)
+[ 63% 15203/24027] //external/boringssl:libcrypto clang src/gen/bcm/p256_beeu-armv8-asm-apple.S [apex31] (priority: 12)
+[ 63% 15204/24027] //external/boringssl:libcrypto clang src/gen/bcm/p256_beeu-armv8-asm-linux.S [apex31] (priority: 12)
+[ 63% 15205/24027] //external/boringssl:libcrypto clang src/gen/bcm/p256_beeu-armv8-asm-win.S [apex31] (priority: 12)
+[ 63% 15206/24027] //external/boringssl:libcrypto clang src/gen/bcm/p256_beeu-x86_64-asm-apple.S [apex31] (priority: 12)
+[ 63% 15207/24027] //external/boringssl:libcrypto clang src/gen/bcm/p256_beeu-x86_64-asm-linux.S [apex31] (priority: 12)
+[ 63% 15208/24027] //external/boringssl:libcrypto clang src/gen/bcm/rdrand-x86_64-apple.S [apex31] (priority: 12)
+[ 63% 15209/24027] //external/boringssl:libcrypto clang src/gen/bcm/rdrand-x86_64-linux.S [apex31] (priority: 12)
+[ 63% 15210/24027] //external/boringssl:libcrypto clang src/gen/bcm/rsaz-avx2-apple.S [apex31] (priority: 12)
+[ 63% 15211/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha1-586-apple.S [apex31] (priority: 12)
+[ 63% 15212/24027] //external/boringssl:libcrypto clang src/gen/bcm/rsaz-avx2-linux.S [apex31] (priority: 12)
+[ 63% 15213/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha1-586-linux.S [apex31] (priority: 12)
+[ 63% 15214/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha1-armv4-large-linux.S [apex31] (priority: 12)
+[ 63% 15215/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha1-armv8-apple.S [apex31] (priority: 12)
+[ 63% 15216/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha1-armv8-linux.S [apex31] (priority: 12)
+[ 63% 15217/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha1-armv8-win.S [apex31] (priority: 12)
+[ 63% 15218/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha1-x86_64-apple.S [apex31] (priority: 12)
+[ 63% 15219/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha1-x86_64-linux.S [apex31] (priority: 12)
+[ 63% 15220/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha256-586-apple.S [apex31] (priority: 12)
+[ 63% 15221/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha256-586-linux.S [apex31] (priority: 12)
+[ 63% 15222/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha256-armv4-linux.S [apex31] (priority: 12)
+[ 63% 15223/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha256-armv8-apple.S [apex31] (priority: 12)
+[ 63% 15224/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha256-armv8-linux.S [apex31] (priority: 12)
+[ 63% 15225/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha256-armv8-win.S [apex31] (priority: 12)
+[ 63% 15226/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha256-x86_64-apple.S [apex31] (priority: 12)
+[ 63% 15227/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha256-x86_64-linux.S [apex31] (priority: 12)
+[ 63% 15228/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha512-586-apple.S [apex31] (priority: 12)
+[ 63% 15229/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha512-586-linux.S [apex31] (priority: 12)
+[ 63% 15230/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha512-armv4-linux.S [apex31] (priority: 12)
+[ 63% 15231/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha512-armv8-apple.S [apex31] (priority: 12)
+[ 63% 15232/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha512-armv8-linux.S [apex31] (priority: 12)
+[ 63% 15233/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha512-armv8-win.S [apex31] (priority: 12)
+[ 63% 15234/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha512-x86_64-apple.S [apex31] (priority: 12)
+[ 63% 15235/24027] //external/boringssl:libcrypto clang src/gen/bcm/sha512-x86_64-linux.S [apex31] (priority: 12)
+[ 63% 15236/24027] //external/boringssl:libcrypto clang src/gen/bcm/vpaes-armv7-linux.S [apex31] (priority: 12)
+[ 63% 15237/24027] //external/boringssl:libcrypto clang src/gen/bcm/vpaes-armv8-apple.S [apex31] (priority: 12)
+[ 63% 15238/24027] //external/boringssl:libcrypto clang src/gen/bcm/vpaes-armv8-linux.S [apex31] (priority: 12)
+[ 63% 15239/24027] //external/boringssl:libcrypto clang src/gen/bcm/vpaes-armv8-win.S [apex31] (priority: 12)
+[ 63% 15240/24027] //external/boringssl:libcrypto clang src/gen/bcm/vpaes-x86-apple.S [apex31] (priority: 12)
+[ 63% 15241/24027] //external/boringssl:libcrypto clang src/gen/bcm/vpaes-x86-linux.S [apex31] (priority: 12)
+[ 63% 15242/24027] //external/boringssl:libcrypto clang src/gen/bcm/vpaes-x86_64-apple.S [apex31] (priority: 12)
+[ 63% 15243/24027] //external/boringssl:libcrypto clang src/gen/bcm/vpaes-x86_64-linux.S [apex31] (priority: 12)
+[ 63% 15244/24027] //external/boringssl:libcrypto clang src/gen/bcm/x86-mont-apple.S [apex31] (priority: 12)
+[ 63% 15245/24027] //external/boringssl:libcrypto clang src/gen/bcm/x86-mont-linux.S [apex31] (priority: 12)
+[ 63% 15246/24027] //external/boringssl:libcrypto clang src/gen/bcm/x86_64-mont-apple.S [apex31] (priority: 12)
+[ 63% 15247/24027] //external/boringssl:libcrypto clang src/gen/bcm/x86_64-mont-linux.S [apex31] (priority: 12)
+[ 63% 15248/24027] //external/boringssl:libcrypto clang src/gen/bcm/x86_64-mont5-apple.S [apex31] (priority: 12)
+[ 63% 15249/24027] //external/boringssl:libcrypto clang src/gen/bcm/x86_64-mont5-linux.S [apex31] (priority: 12)
+[ 63% 15250/24027] //external/boringssl:libcrypto clang src/gen/crypto/aes128gcmsiv-x86_64-apple.S [apex31] (priority: 12)
+[ 63% 15251/24027] //external/boringssl:libcrypto clang src/gen/crypto/aes128gcmsiv-x86_64-linux.S [apex31] (priority: 12)
+[ 63% 15252/24027] //external/boringssl:libcrypto clang src/gen/crypto/chacha-armv4-linux.S [apex31] (priority: 12)
+[ 63% 15253/24027] //external/boringssl:libcrypto clang src/gen/crypto/chacha-armv8-apple.S [apex31] (priority: 12)
+[ 63% 15254/24027] //external/boringssl:libcrypto clang src/gen/crypto/chacha-armv8-linux.S [apex31] (priority: 12)
+[ 63% 15255/24027] //external/boringssl:libcrypto clang src/gen/crypto/chacha-armv8-win.S [apex31] (priority: 12)
+[ 63% 15256/24027] //external/boringssl:libcrypto clang src/gen/crypto/chacha-x86-linux.S [apex31] (priority: 12)
+[ 63% 15257/24027] //external/boringssl:libcrypto clang src/gen/crypto/chacha-x86-apple.S [apex31] (priority: 12)
+[ 63% 15258/24027] //external/boringssl:libcrypto clang src/gen/crypto/chacha-x86_64-linux.S [apex31] (priority: 12)
+[ 63% 15259/24027] //external/boringssl:libcrypto clang src/gen/crypto/chacha-x86_64-apple.S [apex31] (priority: 12)
+[ 63% 15260/24027] //external/boringssl:libcrypto clang src/gen/crypto/chacha20_poly1305_armv8-apple.S [apex31] (priority: 12)
+[ 63% 15261/24027] //external/boringssl:libcrypto clang src/gen/crypto/chacha20_poly1305_armv8-linux.S [apex31] (priority: 12)
+[ 63% 15262/24027] //external/boringssl:libcrypto clang src/gen/crypto/chacha20_poly1305_armv8-win.S [apex31] (priority: 12)
+[ 63% 15263/24027] //external/boringssl:libcrypto clang src/gen/crypto/chacha20_poly1305_x86_64-apple.S [apex31] (priority: 12)
+[ 63% 15264/24027] //external/boringssl:libcrypto clang src/gen/crypto/chacha20_poly1305_x86_64-linux.S [apex31] (priority: 12)
+[ 63% 15265/24027] //external/boringssl:libcrypto clang src/gen/crypto/md5-586-apple.S [apex31] (priority: 12)
+[ 63% 15266/24027] //external/boringssl:libcrypto clang src/gen/crypto/md5-586-linux.S [apex31] (priority: 12)
+[ 63% 15267/24027] //external/boringssl:libcrypto clang src/gen/crypto/md5-x86_64-apple.S [apex31] (priority: 12)
+[ 63% 15268/24027] //external/boringssl:libcrypto clang src/gen/crypto/md5-x86_64-linux.S [apex31] (priority: 12)
+[ 63% 15269/24027] //external/boringssl:libcrypto clang src/gen/test_support/trampoline-armv4-linux.S [apex31] (priority: 12)
+[ 63% 15270/24027] //external/boringssl:libcrypto clang src/gen/test_support/trampoline-armv8-apple.S [apex31] (priority: 12)
+[ 63% 15271/24027] //external/boringssl:libcrypto clang src/gen/test_support/trampoline-armv8-linux.S [apex31] (priority: 12)
+[ 63% 15272/24027] //external/boringssl:libcrypto clang src/gen/test_support/trampoline-armv8-win.S [apex31] (priority: 12)
+[ 63% 15273/24027] //external/boringssl:libcrypto clang src/gen/test_support/trampoline-x86-apple.S [apex31] (priority: 12)
+[ 63% 15274/24027] //external/boringssl:libcrypto clang src/gen/test_support/trampoline-x86-linux.S [apex31] (priority: 12)
+[ 63% 15275/24027] //external/boringssl:libcrypto clang src/gen/test_support/trampoline-x86_64-apple.S [apex31] (priority: 12)
+[ 63% 15276/24027] //external/boringssl:libcrypto clang src/gen/test_support/trampoline-x86_64-linux.S [apex31] (priority: 12)
+[ 63% 15277/24027] //external/boringssl:libcrypto clang src/third_party/fiat/asm/fiat_curve25519_adx_mul.S [apex31] (priority: 12)
+[ 63% 15278/24027] //external/boringssl:libcrypto clang src/third_party/fiat/asm/fiat_curve25519_adx_square.S [apex31] (priority: 12)
+[ 63% 15279/24027] //external/boringssl:libcrypto clang src/third_party/fiat/asm/fiat_p256_adx_mul.S [apex31] (priority: 12)
+[ 63% 15280/24027] //external/boringssl:libcrypto clang src/third_party/fiat/asm/fiat_p256_adx_sqr.S [apex31] (priority: 12)
+[ 63% 15281/24027] //system/core/libcrypto_utils:libcrypto_utils static link libcrypto_utils.a (priority: 12)
+[ 63% 15282/24027] //system/core/libcrypto_utils:libcrypto_utils static link libcrypto_utils.a (priority: 12)
+[ 63% 15283/24027] //system/core/libcutils:libcutils static link libcutils.a (priority: 12)
+[ 63% 15284/24027] //external/boringssl:libcrypto_static static link libcrypto_static.a (priority: 12)
+[ 63% 15285/24027] //system/core/libcutils:libcutils_sockets strip libcutils_sockets.so (priority: 12)
+[ 63% 15286/24027] //art/libdexfile:libdexfile_support static link libdexfile_support.a (priority: 12)
+[ 63% 15287/24027] //system/core/diagnose_usb:libdiagnose_usb static link libdiagnose_usb.a (priority: 12)
+[ 63% 15288/24027] //bionic/libdl:libdl static link libdl.a (priority: 12)
+[ 63% 15289/24027] //external/e2fsprogs/lib/blkid:libext2_blkid static link libext2_blkid.a (priority: 12)
+[ 63% 15290/24027] //external/e2fsprogs/lib/support:libext2_profile clang prof_err.c (priority: 12)
+[ 63% 15291/24027] //external/e2fsprogs/lib/support:libext2_profile clang profile.c (priority: 12)
+[ 63% 15292/24027] //external/e2fsprogs/lib/uuid:libext2_uuid static link libext2_uuid.a (priority: 12)
+[ 63% 15293/24027] //external/f2fs-tools:libf2fs_fmt static link libf2fs_fmt.a (priority: 12)
+[ 63% 15294/24027] //hardware/interfaces/fastboot/aidl/fastbootshim:libfastbootshim static link libfastbootshim.a (priority: 12)
+[ 63% 15295/24027] //system/extras/libfec:libfec static link libfec.a (priority: 12)
+[ 63% 15296/24027] //external/fec:libfec_rs static link libfec_rs.a (priority: 12)
+[ 63% 15297/24027] //system/core/fs_mgr/libfs_avb:libfs_avb static link libfs_avb.a (priority: 12)
+[ 63% 15298/24027] //system/core/fs_mgr:libfs_mgr static link libfs_mgr.a (priority: 12)
+[ 63% 15299/24027] //external/ntfs-3g:libfuse-lite generate toc libfuse-lite.so (priority: 12)
+[ 63% 15300/24027] //bootable/recovery/fuse_sideload:libfusesideload static link libfusesideload.a (priority: 12)
+[ 63% 15301/24027] //external/gptfdisk:libgptf static link libgptf.a (priority: 12)
+[ 63% 15302/24027] //system/gsid:libgsi static link libgsi.a (priority: 12)
+[ 63% 15303/24027] //hardware/interfaces/health/utils/libhealth2impl:libhealth2impl static link libhealth2impl.a (priority: 12)
+[ 63% 15304/24027] //system/core/debuggerd:libdebuggerd_handler_fallback static link libdebuggerd_handler_fallback.a (priority: 12)
+[ 63% 15305/24027] //hardware/interfaces/health/utils/libhealth2impl:libhealth2impl clang++ HalHealthLoop.cpp (priority: 12)
+[ 63% 15306/24027] //hardware/interfaces/health/utils/libhealth2impl:libhealth2impl clang++ BinderHealth.cpp (priority: 12)
+[ 63% 15307/24027] //hardware/interfaces/health/utils/libhealth2impl:libhealth2impl static link libhealth2impl.a (priority: 12)
+[ 63% 15308/24027] //system/core/healthd:libhealthd_charger static link libhealthd_charger.a (priority: 12)
+[ 63% 15309/24027] //system/core/healthd:libhealthd_charger_nops static link libhealthd_charger_nops.a (priority: 12)
+[ 63% 15310/24027] //system/core/healthd:libhealthd_charger_ui static link libhealthd_charger_ui.a (priority: 12)
+[ 63% 15311/24027] //system/core/healthd:libhealthd_draw static link libhealthd_draw.a (priority: 12)
+[ 63% 15312/24027] //hardware/interfaces/health/utils/libhealth2impl:libhealth2impl clang++ Health.cpp (priority: 12)
+[ 63% 15313/24027] //hardware/interfaces/health/2.0/utils/libhealthhalutils:libhealthhalutils static link libhealthhalutils.a (priority: 12)
+[ 63% 15314/24027] //hardware/interfaces/health/utils/libhealthloop:libhealthloop static link libhealthloop.a (priority: 12)
+[ 63% 15315/24027] //hardware/interfaces/health/2.0/utils/libhealthhalutils:libhealthhalutils clang++ HealthHalUtils.cpp (priority: 12)
+[ 63% 15316/24027] //hardware/interfaces/health/utils/libhealthloop:libhealthloop clang++ utils.cpp (priority: 12)
+[ 63% 15317/24027] //hardware/interfaces/health/utils/libhealthloop:libhealthloop static link libhealthloop.a (priority: 12)
+[ 63% 15318/24027] //hardware/interfaces/health/utils/libhealthloop:libhealthloop clang++ HealthLoop.cpp (priority: 12)
+[ 63% 15319/24027] //hardware/interfaces/health/utils/libhealthshim:libhealthshim static link libhealthshim.a (priority: 12)
+[ 63% 15320/24027] //system/hwservicemanager:libhwservicemanager static link libhwservicemanager.a (priority: 12)
+[ 63% 15321/24027] //hardware/interfaces/health/utils/libhealthshim:libhealthshim clang++ shim.cpp (priority: 12)
+hardware/interfaces/health/utils/libhealthshim/shim.cpp:224:67: warning: parameter 'in_value' set but not used [-Wunused-but-set-parameter]
+  224 | ScopedAStatus HealthShim::setChargingPolicy(BatteryChargingPolicy in_value) {
+      |                                                                   ^
 1 warning generated.
-[ 61% 14691/24027] //system/core/init:init_first_stage rustc generated_rust_staticlib/librustlibs.rs (priority: 12)
-[ 61% 14692/24027] cp /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/.intermediates/bootable/recovery/init_recovery.rc/android_recovery_arm64_armv8-2a-dotprod/init.rc (priority: 12)
-[ 61% 14693/24027] //system/core/init:init_first_stage clang++ util.cpp (priority: 12)
-[ 61% 14694/24027] //system/security/keystore:keystore_cli_v2 clang++ keystore_cli_v2.cpp (priority: 12)
-system/security/keystore/keystore_cli_v2.cpp:704:9: warning: variable 'test_count' set but not used [-Wunused-but-set-variable]
-  704 |     int test_count = 0;
-      |         ^
-system/security/keystore/keystore_cli_v2.cpp:864:25: warning: 'listEntries' is deprecated: use listEntriesBatched instead. [-Wdeprecated-declarations]
-  864 |     auto rc = keystore->listEntries(ks2::Domain::APP, -1 /* nspace ignored */, &key_list);
-      |                         ^
-out/soong/.intermediates/system/hardware/interfaces/keystore2/aidl/android.system.keystore2-V5-ndk-source/gen/include/aidl/android/system/keystore2/IKeystoreService.h:66:210: note: 'listEntries' has been explicitly marked deprecated here
-   66 |   virtual ::ndk::ScopedAStatus listEntries(::aidl::android::system::keystore2::Domain in_domain, int64_t in_nspace, std::vector<::aidl::android::system::keystore2::KeyDescriptor>* _aidl_return) __attribute__((deprecated("use listEntriesBatched instead."))) = 0;
-      |                                                                                                                                                                                                                  ^
-system/security/keystore/keystore_cli_v2.cpp:1002:33: warning: 'AServiceManager_getService' is deprecated: this polls 5s, use AServiceManager_waitForService or AServiceManager_checkService [-Wdeprecated-declarations]
- 1002 |     ::ndk::SpAIBinder apcBinder(AServiceManager_getService("android.security.apc"));
-      |                                 ^
-frameworks/native/libs/binder/ndk/include_platform/android/binder_manager.h:107:3: note: 'AServiceManager_getService' has been explicitly marked deprecated here
-  107 | [[deprecated("this polls 5s, use AServiceManager_waitForService or AServiceManager_checkService")]]
+[ 63% 15322/24027] //external/icu/icu4c/source/i18n:libicui18n strip libicui18n.so (priority: 12)
+[ 63% 15323/24027] //system/core/init:libinit clang++ action_manager.cpp (priority: 12)
+[ 63% 15324/24027] //system/core/init:libinit clang++ action.cpp (priority: 12)
+[ 63% 15325/24027] //system/core/init:libinit clang++ capabilities.cpp (priority: 12)
+[ 63% 15326/24027] //system/core/init:libinit clang++ epoll.cpp (priority: 12)
+[ 63% 15327/24027] //system/core/init:libinit clang++ import_parser.cpp (priority: 12)
+[ 63% 15328/24027] //system/core/init:libinit clang++ interprocess_fifo.cpp (priority: 12)
+[ 63% 15329/24027] //system/core/init:libinit clang++ keychords.cpp (priority: 12)
+[ 63% 15330/24027] //system/core/init:libinit clang++ parser.cpp (priority: 12)
+[ 63% 15331/24027] //system/core/init:libinit clang++ property_type.cpp (priority: 12)
+[ 63% 15332/24027] //system/core/init:libinit clang++ rlimit_parser.cpp (priority: 12)
+[ 63% 15333/24027] //system/core/init:libinit clang++ action_parser.cpp (priority: 12)
+[ 63% 15334/24027] //system/core/init:libinit clang++ service_list.cpp (priority: 12)
+[ 63% 15335/24027] //system/core/init:libinit clang++ service.cpp (priority: 12)
+system/core/init/service.cpp:490:14: warning: 'setProcessGroupSwappiness' is deprecated: Unsupported in memcg v2 [-Wdeprecated-declarations]
+  490 |         if (!setProcessGroupSwappiness(uid(), pid_, swappiness_)) {
+      |              ^
+system/core/libprocessgroup/include/processgroup/processgroup.h:82:3: note: 'setProcessGroupSwappiness' has been explicitly marked deprecated here
+   82 | [[deprecated("Unsupported in memcg v2")]]
       |   ^
-3 warnings generated.
+1 warning generated.
+[ 63% 15336/24027] //system/core/init:libinit clang++ service_utils.cpp (priority: 12)
+[ 63% 15337/24027] //system/core/init:libinit clang++ subcontext.cpp (priority: 12)
+[ 63% 15338/24027] //system/core/init:libinit clang++ service_parser.cpp (priority: 12)
+[ 63% 15339/24027] //system/core/init:libinit clang++ tokenizer.cpp (priority: 12)
+[ 63% 15340/24027] //system/core/init:libinit clang++ util.cpp (priority: 12)
+[ 63% 15341/24027] //system/core/init:libinit clang++ proto/system/core/init/subcontext.pb.cc (priority: 12)
+[ 63% 15342/24027] //system/core/init:libinit clang++ block_dev_initializer.cpp (priority: 12)
+[ 63% 15343/24027] //system/core/init:libinit clang++ bootchart.cpp (priority: 12)
+[ 63% 15344/24027] //system/core/init:libinit clang++ apex_init_util.cpp (priority: 12)
+[ 63% 15345/24027] //system/core/init:libinit clang++ devices.cpp (priority: 12)
+[ 63% 15346/24027] //system/core/init:libinit clang++ firmware_handler.cpp (priority: 12)
+[ 63% 15347/24027] //system/core/init:libinit clang++ first_stage_console.cpp (priority: 12)
+[ 63% 15348/24027] //system/core/init:libinit clang++ builtins.cpp (priority: 12)
+[ 63% 15349/24027] //system/core/init:libinit clang++ first_stage_init.cpp (priority: 12)
+[ 63% 15350/24027] //system/core/init:libinit clang++ fscrypt_init_extensions.cpp (priority: 12)
+[ 63% 15351/24027] //system/core/init:libinit clang++ first_stage_mount.cpp (priority: 12)
+[ 63% 15352/24027] //system/core/init:libinit clang++ lmkd_service.cpp (priority: 12)
+[ 63% 15353/24027] //system/core/init:libinit clang++ modalias_handler.cpp (priority: 12)
+[ 63% 15354/24027] //system/core/init:libinit clang++ init.cpp (priority: 12)
+[ 63% 15355/24027] //system/core/init:libinit clang++ mount_handler.cpp (priority: 12)
+[ 63% 15356/24027] //system/core/init:libinit clang++ mount_namespace.cpp (priority: 12)
+[ 63% 15357/24027] //system/core/init:libinit clang++ proto/system/core/init/persistent_properties.pb.cc (priority: 12)
+[ 63% 15358/24027] //system/core/init:libinit clang++ persistent_properties.cpp (priority: 12)
+[ 63% 15359/24027] //system/core/init:libinit clang++ proto/system/core/init/property_service.pb.cc (priority: 12)
+[ 63% 15360/24027] //system/core/init:libinit clang++ property_service.cpp (priority: 12)
+[ 63% 15361/24027] //system/core/init:libinit clang++ reboot_utils.cpp (priority: 12)
+[ 63% 15362/24027] //system/core/init:libinit clang++ security.cpp (priority: 12)
+[ 63% 15363/24027] //system/core/init:libinit clang++ selabel.cpp (priority: 12)
+[ 63% 15364/24027] //system/core/init:libinit clang++ reboot.cpp (priority: 12)
 == out/error.log
