@@ -1,77 +1,10 @@
-== Fri Dec 25 20:20:44 UTC 2026 run=51835503666 sha=d22582527fb6b4f1a38d6ae754937f25a977efe5
+== Fri Dec 25 20:21:01 UTC 2026 run=51835503666 sha=d22582527fb6b4f1a38d6ae754937f25a977efe5
                total        used        free      shared  buff/cache   available
-Mem:           15988        5285         687          30       10016       10326
-Swap:          28671         191       28480
-/dev/root       146G  119G   28G  82% /
+Mem:           15988         597        5422          30        9968       15013
+Swap:          28671         181       28490
+/dev/root       146G  118G   28G  82% /
 == oom/kill messages
 == last 250 lines of build.log
-[ 99% 24498/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/dirname (priority: 6)
-[ 99% 24499/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/dmesg (priority: 6)
-[ 99% 24500/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/dos2unix (priority: 6)
-[ 99% 24501/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/du (priority: 6)
-[ 99% 24502/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/echo (priority: 6)
-[ 99% 24503/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/egrep (priority: 6)
-[ 99% 24504/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/env (priority: 6)
-[ 99% 24505/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/expand (priority: 6)
-[ 99% 24506/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/expr (priority: 6)
-[ 99% 24507/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/fallocate (priority: 6)
-[ 99% 24508/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/false (priority: 6)
-[ 99% 24509/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/fgrep (priority: 6)
-[ 99% 24510/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/file (priority: 6)
-[ 99% 24511/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/find (priority: 6)
-[ 99% 24512/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/flock (priority: 6)
-[ 99% 24513/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/fmt (priority: 6)
-[ 99% 24514/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/free (priority: 6)
-[ 99% 24515/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/fsync (priority: 6)
-[ 99% 24516/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/getconf (priority: 6)
-[ 99% 24517/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/getenforce (priority: 6)
-[ 99% 24518/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/getevent (priority: 6)
-[ 99% 24519/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/getfattr (priority: 6)
-[ 99% 24520/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/getopt (priority: 6)
-[ 99% 24521/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/getprop (priority: 6)
-[ 99% 24522/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/gpiodetect (priority: 6)
-[ 99% 24523/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/gpiofind (priority: 6)
-[ 99% 24524/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/gpioget (priority: 6)
-[ 99% 24525/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/gpioinfo (priority: 6)
-[ 99% 24526/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/gpioset (priority: 6)
-[ 99% 24527/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/grep (priority: 6)
-[ 99% 24528/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/groups (priority: 6)
-[ 99% 24529/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/gunzip (priority: 6)
-[ 99% 24530/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/gzip (priority: 6)
-[ 99% 24531/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/head (priority: 6)
-[ 99% 24532/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/hostname (priority: 6)
-[ 99% 24533/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/hwclock (priority: 6)
-[ 99% 24534/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/i2cdetect (priority: 6)
-[ 99% 24535/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/i2cdump (priority: 6)
-[ 99% 24536/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/i2cget (priority: 6)
-[ 99% 24537/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/i2cset (priority: 6)
-[ 99% 24538/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/i2ctransfer (priority: 6)
-[ 99% 24539/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/iconv (priority: 6)
-[ 99% 24540/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/id (priority: 6)
-[ 99% 24541/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/ifconfig (priority: 6)
-[ 99% 24542/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/inotifyd (priority: 6)
-[ 99% 24543/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/insmod (priority: 6)
-[ 99% 24544/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/install (priority: 6)
-[ 99% 24545/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/ionice (priority: 6)
-[ 99% 24546/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/iorenice (priority: 6)
-[ 99% 24547/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/kill (priority: 6)
-[ 99% 24548/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/killall (priority: 6)
-[ 99% 24549/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/linker_asan64 (priority: 6)
-[ 99% 24550/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/linker_hwasan64 (priority: 6)
-[ 99% 24551/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/ln (priority: 6)
-[ 99% 24552/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/load_policy (priority: 6)
-[ 99% 24553/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/log (priority: 6)
-[ 99% 24554/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/logger (priority: 6)
-[ 99% 24555/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/logname (priority: 6)
-[ 99% 24556/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/losetup (priority: 6)
-[ 99% 24557/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/ls (priority: 6)
-[ 99% 24558/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/lsattr (priority: 6)
-[ 99% 24559/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/lsmod (priority: 6)
-[ 99% 24560/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/lsof (priority: 6)
-[ 99% 24561/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/lspci (priority: 6)
-[ 99% 24562/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/lsusb (priority: 6)
-[ 99% 24563/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/md5sum (priority: 6)
-[ 99% 24564/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/memeater (priority: 6)
 [ 99% 24565/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/microcom (priority: 6)
 [ 99% 24566/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/mkdir (priority: 6)
 [ 99% 24567/24722] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/mkfifo (priority: 6)
@@ -255,4 +188,71 @@ fatal: not a git repository (or any of the parent directories): .git
 AERA runtime: 3042 files, 46.31 MB -> 11.69 MB XZ; bootstrap closure preserved
 [ 99% 24720/24722] ----- Making compressed recovery ramdisk ------ (priority: 3)
 [ 99% 24721/24722] build /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery.img (priority: 2)
+[100% 24722/24722] build recoveryimage (priority: 1)
+#########################################################################
+Variables exported from build/core/Makefile:
+AERA_ENABLE_MOBILE_DATA=0 AERA_SUPPORT_FINGERPRINT=0 AERA_FINGERPRINT_BACKEND=aidl AERA_ENABLE_ROOT_MANAGER=0 AERA_VENDOR_CMD=Fox_After_Recovery_Image AERA_MANIFEST_VER=16.0 BOARD_BOOT_HEADER_VERSION= TARGET_ARCH=arm64 TARGET_RECOVERY_ROOT_OUT=/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root TARGET_VENDOR_RAMDISK_OUT=/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/vendor_ramdisk MKBOOTIMG=/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/mkbootimg MKBOOTFS=/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/mkbootfs INTERNAL_RECOVERYIMAGE_ARGS="--ramdisk /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/ramdisk-recovery.img  --cmdline "androidboot.hardware=exynos990 loop.max_part=7" --pagesize 4096 --recovery_dtbo device/samsung/exynos990/x1s/prebuilt/dtbo.img" INTERNAL_MKBOOTIMG_VERSION_ARGS=--os_version 99.87.36 --os_patch_level 2099-12-31 BOARD_MKBOOTIMG_ARGS="--dtb device/samsung/exynos990/x1s/prebuilt/dtb.img --ramdisk_offset 0x01000000 --dtb_offset 0 --os_version 16.0.0 --tags_offset 0x00000100 --header_version 2" TARGET_OUT=/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/system COMPRESSION_COMMAND=prebuilts/build-tools/path/linux-x86/gzip INSTALLED_RECOVERYIMAGE_TARGET=/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery.img INSTALLED_BOOTIMAGE_TARGET=/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/boot.img BOARD_BOOTIMAGE_PARTITION_SIZE=61865984 BOARD_RECOVERYIMAGE_PARTITION_SIZE=69009408 BOARD_USES_RECOVERY_AS_BOOT=false INTERNAL_KERNEL_CMDLINE=androidboot.hardware=exynos990 loop.max_part=7 ORANGEFOX_CALLING_CARD=4.0 recovery_ramdisk=/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/ramdisk-recovery.img
+#########################################################################
+-- Setting up environment variables
+-- This is a system-as-root build ...
+-- Copying recovery: "/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery.img" --> "/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/AERA-R1.0-Alpha-Unofficial-x1s.img" 
+-- Creating Odin flashable recovery tar (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/AERA-R1.0-Alpha-Unofficial-x1s.img.tar) ... 
+-- Creating the AERA zip installer ...
+- Creating /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/AERA-R1.0-Alpha-Unofficial-x1s.zip for deployment ...
+-- This build will skip all AERA patches ... 
+-- This build will use /sdcard for its stuff ... 
+-- This build will use /cache/recovery for its settings ... 
+-- Deleting the initd addon ...
+-- Adding the alternative device codename(s): "x1s" 
+- Running ZIP command: zip --exclude=*.git* -r9 /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/AERA-R1.0-Alpha-Unofficial-x1s.zip .
+  adding: AERA-R1.0-Alpha-Unofficial-x1s.img.tar (deflated 34%)
+  adding: INSTALL.txt (deflated 41%)
+  adding: sdcard/ (stored 0%)
+  adding: sdcard/AERA/ (stored 0%)
+  adding: sdcard/AERA/Files/ (stored 0%)
+  adding: sdcard/AERA/aera.bashrc (deflated 47%)
+  adding: META-INF/ (stored 0%)
+  adding: META-INF/debug/ (stored 0%)
+  adding: META-INF/debug/default.prop (deflated 75%)
+  adding: META-INF/debug/fox_build_vars.txt (deflated 49%)
+  adding: META-INF/com/ (stored 0%)
+  adding: META-INF/com/google/ (stored 0%)
+  adding: META-INF/com/google/android/ (stored 0%)
+  adding: META-INF/com/google/android/update-binary (deflated 71%)
+  adding: META-INF/com/google/android/aera-installer (deflated 71%)
+  adding: META-INF/com/google/android/updater-script (stored 0%)
+  adding: recovery.img (deflated 34%)
+enter new zip file comment (end with .):
+- Running ZIP command: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/vendor/recovery/signature/sign_zip.sh -z /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/AERA-R1.0-Alpha-Unofficial-x1s.zip
+- Signing /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/AERA-R1.0-Alpha-Unofficial-x1s.zip ...
+-- Creating md5 for /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/AERA-R1.0-Alpha-Unofficial-x1s.zip
+- Finished:
+---------------------------------
+ -rw-r--r-- 1 nobody nogroup 90505546 Dec 25 20:21 /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/AERA-R1.0-Alpha-Unofficial-x1s.zip
+---------------------------------
+
+
+
+        █████╗ ███████╗██████╗  █████╗
+       ██╔══██╗██╔════╝██╔══██╗██╔══██╗
+       ███████║█████╗  ██████╔╝███████║
+       ██╔══██║██╔══╝  ██╔══██╗██╔══██║
+       ██║  ██║███████╗██║  ██║██║  ██║
+       ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+                 RECOVERY PROJECT R1.0
+
+
+=================Finished building AERA R1.0=================
+
+Recovery image: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/AERA-R1.0-Alpha-Unofficial-x1s.img
+          MD5: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/AERA-R1.0-Alpha-Unofficial-x1s.img.md5
+
+Recovery zip: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/AERA-R1.0-Alpha-Unofficial-x1s.zip
+          MD5: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/AERA-R1.0-Alpha-Unofficial-x1s.zip.md5
+
+==================================================================
+
+#### build completed successfully (38:45 (mm:ss)) ####
+
 == out/error.log
