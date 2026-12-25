@@ -2,7 +2,9 @@
 # AERA's generic init.rc already starts servicemanager/hwservicemanager,
 # logd (TARGET_USES_LOGD + AERA_INCLUDE_LOGCAT) and the health HAL.
 
-import /init.recovery.teegris.rc
+# Decryption is OFF: the Teegris TEE + keymaster/gatekeeper services are not started.
+# Re-enable together with AERA_INCLUDE_CRYPTO* in BoardConfig.mk:
+#import /init.recovery.teegris.rc
 
 on early-init
     mkdir /mnt/vendor/efs 0771 radio system

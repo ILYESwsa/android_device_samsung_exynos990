@@ -138,10 +138,14 @@ VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 # /metadata is a real, separately encrypted partition (fstab keydirectory=)
 BOARD_USES_METADATA_PARTITION := true
 
-# Pull keystore2/vold crypto modules into the ramdisk and relink recovery
-AERA_INCLUDE_CRYPTO := true
-AERA_INCLUDE_CRYPTO_FBE := true
-AERA_INCLUDE_FBE_METADATA_DECRYPT := true
+# DECRYPTION IS OFF. Nothing below was deleted: the blobs, the Teegris rc and the
+# keymaster settings are all still in the tree. To turn it back on, set these three
+# to true and re-enable the "import /init.recovery.teegris.rc" line in
+# recovery/root/init.recovery.exynos990.rc.
+# (true pulls keystore2/vold crypto modules into the ramdisk and relinks recovery)
+AERA_INCLUDE_CRYPTO := false
+AERA_INCLUDE_CRYPTO_FBE := false
+AERA_INCLUDE_FBE_METADATA_DECRYPT := false
 
 # The Teegris stack provides keymaster 4.0 (HIDL); keystore2's km_compat
 # layer wraps it as AIDL KeyMint for vold. FORCE requires a DEFAULT version
