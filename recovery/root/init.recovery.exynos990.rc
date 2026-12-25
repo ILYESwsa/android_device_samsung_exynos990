@@ -2,8 +2,17 @@
 # AERA's generic init.rc already starts servicemanager/hwservicemanager,
 # logd (TARGET_USES_LOGD + AERA_INCLUDE_LOGCAT) and the health HAL.
 
+import /init.recovery.teegris.rc
+
 on early-init
     mkdir /mnt/vendor/efs 0771 radio system
+    start extract_ta
+
+on init
+    # TEE bring-up: a hung trustlet or the tzdaemon property wait must not
+    # trip the kernel hung-task watchdog while the Teegris stack loads.
+    write /proc/sys/kernel/hung_task_timeout_secs 0
+    setprop sys.usb.configfs 1
 
 on late-init
     setprop service.adb.root 1
@@ -16,3 +25,22 @@ on fs
     # /dev/block/bootdevice symlink every fstab/twrp.flags path uses.
     wait /dev/block/platform/${ro.boot.boot_devices}
     symlink /dev/block/platform/${ro.boot.boot_devices} /dev/block/bootdevice
+
+# FBE / metadata-encryption props (from the ExtremeXT decryption branch;
+# AERA reads no device system.prop, so they are set here). ro.hardware.keystore
+# = mdfpp selects the Samsung keymaster routing and filenames_mode matches the
+# v2+inlinecrypt_optimized policies in the fstab.
+on init
+    setprop ro.security.keystore.keytype "sakv2,gak,sgak"
+    setprop ro.hardware.keystore "mdfpp"
+    setprop ro.hardware.keystore_desede true
+    setprop ro.crypto.volume.filenames_mode "aes-256-cts"
+    setprop ro.crypto.dm_default_key.options_format.version 2
+    setprop ro.crypto.metadata_init_delete_all_keys.enabled true
+
+service extract_ta /vendor/bin/extract_ta.sh
+    user root
+    group root
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0

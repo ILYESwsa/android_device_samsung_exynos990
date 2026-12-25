@@ -16,8 +16,12 @@ PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
 # Dynamic partitions (product variable - readonly if set in BoardConfig)
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
-# API / VNDK level of the installed vendor image (Android 10 launch)
-PRODUCT_SHIPPING_API_LEVEL := 29
+# API / VNDK level of the installed vendor image. Launched with Android 10
+# (API 29), but the blobs under recovery/root are from the One UI 4/5
+# firmware (Android 12/13, API 31) - same as the ExtremeXT decryption
+# branch, which raised this to 31 so vold's FBE code paths match the
+# vendor that issued the keys.
+PRODUCT_SHIPPING_API_LEVEL := 31
 PRODUCT_TARGET_VNDK_VERSION := 30
 
 # Soong namespace for the tree

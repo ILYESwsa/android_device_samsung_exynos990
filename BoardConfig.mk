@@ -126,6 +126,29 @@ PLATFORM_SECURITY_PATCH := 2099-12-31
 BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 
+# ---------------------------------------------------------------------------
+# FBE decryption (Teegris TEE + keymaster 4.0), ported from the ExtremeXT
+# x1s "decryption" branch - the recipe that decrypts AOSP-lineage data on
+# this device. The stock OneUI /data keys are Knox-wrapped and will NOT
+# decrypt in any third-party recovery (the trustlets reject the wrapped
+# key blobs); custom-ROM data with standard fscrypt v2 policies will.
+# Blobs live in recovery/root/vendor/{bin,lib64,tee}, services are wired in
+# recovery/root/init.recovery.teegris.rc.
+# ---------------------------------------------------------------------------
+# /metadata is a real, separately encrypted partition (fstab keydirectory=)
+BOARD_USES_METADATA_PARTITION := true
+
+# Pull keystore2/vold crypto modules into the ramdisk and relink recovery
+AERA_INCLUDE_CRYPTO := true
+AERA_INCLUDE_CRYPTO_FBE := true
+AERA_INCLUDE_FBE_METADATA_DECRYPT := true
+
+# The Teegris stack provides keymaster 4.0 (HIDL); keystore2's km_compat
+# layer wraps it as AIDL KeyMint for vold. FORCE requires a DEFAULT version
+# or aera_build.mk errors out ("...also requires OF_DEFAULT_KEYMASTER_VERSION").
+AERA_DEFAULT_KEYMASTER_VERSION := 4.0
+AERA_FORCE_KEYMASTER_VER := true
+
 # Recovery
 # Common-tree staging: the board-config search resolves TARGET_DEVICE_DIR to
 # device/samsung/exynos990/x1s (the per-device BoardConfig), but recovery/root

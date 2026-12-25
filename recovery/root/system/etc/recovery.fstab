@@ -9,9 +9,13 @@ vendor                   /vendor      ext4    ro        wait,logical,slotselect
 product                  /product     ext4    ro        wait,logical,slotselect
 odm                      /odm         ext4    ro        wait,logical,slotselect
 
-# Userdata / metadata (FBE with hardware inline encryption, Exynos 990)
-/dev/block/by-name/metadata  /metadata   ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic,sync    wait,formattable,check
-/dev/block/by-name/userdata  /data       f2fs    noatime,nosuid,nodev,discard,usrquota,grpquota,fsync_mode=nobarrier,reserve_root=32768,resgid=5678    latemount,wait,check,formattable,quota,reservedsize=128M,fileencryption=ice,checkpoint=fs,length=-20480
+# Userdata / metadata (FBE, Exynos 990). Policy line from the ExtremeXT
+# x1s "decryption" branch: v2 policies + inlinecrypt_optimized with a
+# separately encrypted /metadata keydirectory - the stock OneUI layout.
+# The old "fileencryption=ice" line made vold probe for the Samsung
+# inline-crypto engine, which without the stock TEE stack never resolves.
+/dev/block/by-name/metadata  /metadata   ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic,sync    wait,first_stage_mount,formattable,check
+/dev/block/by-name/userdata  /data       f2fs    noatime,nosuid,nodev,discard,usrquota,grpquota,fsync_mode=nobarrier,reserve_root=32768,resgid=5678,inlinecrypt    latemount,wait,check,formattable,quota,reservedsize=128M,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,metadata_encryption=aes-256-xts,keydirectory=/metadata/vold/metadata_encryption,checkpoint=fs,length=-20480
 
 # Boot partitions
 /dev/block/by-name/boot     /boot        emmc    defaults    defaults
@@ -19,6 +23,8 @@ odm                      /odm         ext4    ro        wait,logical,slotselect
 /dev/block/by-name/recovery /recovery    emmc    defaults    defaults
 /dev/block/by-name/misc     /misc        emmc    defaults    defaults
 
-# Samsung-specific partitions mountable from recovery
-/dev/block/by-name/efs      /efs         ext4    nosuid,nodev    wait
+# Samsung-specific partitions mountable from recovery.
+# /efs and /mnt/vendor/efs are NOT listed here: init.recovery.teegris.rc
+# mounts them itself (efs -> /mnt/vendor/efs, sec_efs -> /efs) before the
+# TEE starts, and a duplicate fstab mount point would collide with it.
 /dev/block/by-name/cache    /cache       ext4    nosuid,nodev    wait

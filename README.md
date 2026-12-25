@@ -49,7 +49,7 @@ instructions.
 | Panel | 1440x3200 AMOLED, punch-hole |
 | Kernel | prebuilt Image + dtb.img + dtbo.img (boot header v2) |
 | Partitions | non-A/B, dedicated recovery (69 MB), dynamic system/vendor/product/odm in super |
-| Encryption | FBE with metadata (`fileencryption=ice`), decryption not enabled yet (unchanged from android-12.1) |
+| Encryption | FBE, fscrypt v2 policies (`aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized` + /metadata keydirectory). Decryption **enabled** (Teegris TEE + keymaster 4.0 blobs in ramdisk, ported from the ExtremeXT decryption branch): decrypts custom-ROM data; stock OneUI data is Knox-wrapped and cannot decrypt in third-party recoveries |
 
 ## Build
 
