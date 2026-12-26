@@ -419,6 +419,25 @@ jobs:
           path: aera/out/target/product/x1s/recovery.img
           if-no-files-found: error
 
+      # Same image with ONLY androidboot.selinux=permissive appended to the kernel cmdline
+      # (AVB footer re-signed with the build's test key). After the main artifact is uploaded and
+      # non-fatal: a problem here must never cost the normal recovery.img.
+      - name: Permissive variant
+        if: success()
+        continue-on-error: true
+        shell: bash
+        run: |
+          bash "$GITHUB_WORKSPACE/aera/device/samsung/exynos990/.github/ci-variants.sh"
+
+      - name: Upload permissive image
+        if: success()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovery-permissive-x1s
+          path: variants/recovery_permissive.img
+          if-no-files-found: error
+
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4
