@@ -1,258 +1,258 @@
-== Sat Dec 26 10:25:25 UTC 2026 run=51926036117 sha=60a03b8b49c411b0b8482d45f8fc64d4ac5a70c8
+== Sat Dec 26 10:27:27 UTC 2026 run=51926036117 sha=60a03b8b49c411b0b8482d45f8fc64d4ac5a70c8
                total        used        free      shared  buff/cache   available
-Mem:           15988        5645        1621          19        8720        9976
-Swap:          28671         208       28463
-/dev/root       146G  114G   32G  79% /
+Mem:           15988        5194        1021          19        9772       10427
+Swap:          28671         207       28464
+/dev/root       146G  115G   31G  79% /
 == oom/kill messages
 == last 250 lines of build.log
-[ 35% 8767/24722] //system/apex/libs/libapexsupport:libapexsupport header-abi-diff libapexsupport.so.llndk202404.abidiff (priority: 18)
-[ 35% 8768/24722] //system/apex/libs/libapexsupport:libapexsupport header-abi-diff libapexsupport.so.llndk.abidiff (priority: 18)
-[ 35% 8769/24722] //system/apex/libs/libapexsupport:libapexsupport clang stub.c (priority: 18)
-[ 35% 8770/24722] //bionic/libc/async_safe:libasync_safe header-abi-dumper async_safe_log.cpp (priority: 18)
-[ 35% 8771/24722] //system/core/libasyncio:libasyncio clang++ AsyncIO.cpp (priority: 18)
-[ 35% 8772/24722] //system/libbase:libbase header-abi-dumper abi_compatibility.cpp (priority: 18)
-[ 35% 8773/24722] //system/sepolicy:plat_sepolicy.cil Building cil for plat_sepolicy.cil (priority: 19)
-[ 35% 8774/24722] //system/libbase:libbase header-abi-dumper chrono_utils.cpp (priority: 18)
-[ 35% 8775/24722] //system/libbase:libbase header-abi-dumper cmsg.cpp (priority: 18)
-[ 35% 8776/24722] //system/libbase:libbase header-abi-dumper file.cpp (priority: 18)
-[ 35% 8777/24722] //system/libbase:libbase header-abi-dumper hex.cpp (priority: 18)
-[ 35% 8778/24722] //system/libbase:libbase header-abi-dumper mapped_file.cpp (priority: 18)
-[ 35% 8779/24722] //system/libbase:libbase header-abi-dumper parsebool.cpp (priority: 18)
-[ 35% 8780/24722] //system/libbase:libbase header-abi-dumper logging.cpp (priority: 18)
-[ 35% 8781/24722] //system/libbase:libbase header-abi-dumper posix_strerror_r.cpp (priority: 18)
-[ 35% 8782/24722] //system/libbase:libbase header-abi-dumper process.cpp (priority: 18)
-[ 35% 8783/24722] //system/libbase:libbase header-abi-dumper parsenetaddress.cpp (priority: 18)
-[ 35% 8784/24722] //system/libbase:libbase header-abi-dumper properties.cpp (priority: 18)
-[ 35% 8785/24722] //system/libbase:libbase header-abi-dumper result.cpp (priority: 18)
-[ 35% 8786/24722] //system/libbase:libbase header-abi-dumper stringprintf.cpp (priority: 18)
-[ 35% 8787/24722] //system/libbase:libbase header-abi-dumper threads.cpp (priority: 18)
-[ 35% 8788/24722] //system/libbase:libbase header-abi-dumper strings.cpp (priority: 18)
-[ 35% 8789/24722] //system/libbase:libbase header-abi-dumper test_utils.cpp (priority: 18)
-[ 35% 8790/24722] //frameworks/native/libs/binder:libbinder gen aidl (priority: 18)
-[ 35% 8791/24722] //system/libbase:libbase header-abi-dumper errors_unix.cpp (priority: 18)
-[ 35% 8792/24722] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper libbinder.cpp (priority: 18)
-[ 35% 8793/24722] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper ibinder.cpp (priority: 18)
-[ 35% 8794/24722] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper stability.cpp (priority: 18)
-[ 35% 8795/24722] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper parcel.cpp (priority: 18)
-[ 35% 8796/24722] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper status.cpp (priority: 18)
-[ 35% 8797/24722] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper ibinder_jni.cpp (priority: 18)
-[ 35% 8798/24722] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper parcel_jni.cpp (priority: 18)
-[ 35% 8799/24722] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper persistable_bundle.cpp (priority: 18)
-[ 35% 8800/24722] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper process.cpp (priority: 18)
-[ 35% 8801/24722] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper service_manager.cpp (priority: 18)
-[ 35% 8802/24722] //frameworks/native/libs/binder/ndk:libbinder_ndk generate toc libbinder_ndk.so (priority: 18)
-[ 35% 8803/24722] //external/boringssl:libbssl_sys cp out (priority: 18)
-[ 35% 8804/24722] //external/boringssl:libbssl_sys_raw_staticfns static link libbssl_sys_raw_staticfns.a (priority: 18)
-[ 35% 8805/24722] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper binder_rpc.cpp (priority: 18)
-[ 35% 8806/24722] //system/incremental_delivery/sysprop:libcom.android.sysprop.incremental clang++ sysprop/IncrementalProperties.sysprop.cpp (priority: 18)
-[ 35% 8807/24722] //system/core/libcutils:libcutils header-abi-dumper config_utils.cpp (priority: 18)
-[ 35% 8808/24722] //system/core/libcutils:libcutils header-abi-dumper iosched_policy.cpp (priority: 18)
-[ 35% 8809/24722] //system/core/libcutils:libcutils header-abi-dumper load_file.cpp (priority: 18)
-[ 35% 8810/24722] //system/core/libcutils:libcutils header-abi-dumper native_handle.cpp (priority: 18)
-[ 35% 8811/24722] //system/core/libcutils:libcutils header-abi-dumper properties.cpp (priority: 18)
-[ 35% 8812/24722] //system/core/libcutils:libcutils header-abi-dumper record_stream.cpp (priority: 18)
-[ 35% 8813/24722] //system/core/libcutils:libcutils header-abi-dumper strlcpy.c (priority: 18)
-[ 35% 8814/24722] //system/core/libcutils:libcutils header-abi-dumper canned_fs_config.cpp (priority: 18)
-[ 35% 8815/24722] //external/rust/android-crates-io/crates/chrono:libchrono rustc src/lib.rs (priority: 18)
-[ 35% 8816/24722] //system/core/libcutils:libcutils header-abi-dumper fs.cpp (priority: 18)
-[ 35% 8817/24722] //system/core/libcutils:libcutils header-abi-dumper hashmap.cpp (priority: 18)
-[ 35% 8818/24722] //system/core/libcutils:libcutils header-abi-dumper multiuser.cpp (priority: 18)
-[ 35% 8819/24722] //system/core/libcutils:libcutils header-abi-dumper str_parms.cpp (priority: 18)
-[ 35% 8820/24722] //system/core/libcutils:libcutils header-abi-dumper fs_config.cpp (priority: 18)
-[ 35% 8821/24722] //system/core/libcutils:libcutils header-abi-dumper android_reboot.cpp (priority: 18)
-[ 35% 8822/24722] //system/core/libcutils:libcutils header-abi-dumper klog.cpp (priority: 18)
-[ 35% 8823/24722] //system/core/libcutils:libcutils header-abi-dumper partition_utils.cpp (priority: 18)
-[ 35% 8824/24722] //system/core/libcutils:libcutils header-abi-dumper trace-dev.cpp (priority: 18)
-[ 35% 8825/24722] //system/core/libcutils:libcutils header-abi-dumper uevent.cpp (priority: 18)
-[ 35% 8826/24722] //system/librustutils:libcutils_bindgen rustc bindings.rs (priority: 18)
-[ 35% 8827/24722] //system/core/libcutils:libcutils_sockets header-abi-dumper sockets.cpp (priority: 18)
-[ 35% 8828/24722] //system/core/libcutils:libcutils_sockets header-abi-dumper android_get_control_file.cpp (priority: 18)
-[ 35% 8829/24722] //system/core/libcutils:libcutils_sockets header-abi-dumper socket_inaddr_any_server_unix.cpp (priority: 18)
-[ 35% 8830/24722] //system/core/libcutils:libcutils_sockets header-abi-dumper socket_local_client_unix.cpp (priority: 18)
-[ 35% 8831/24722] //system/core/libcutils:libcutils header-abi-dumper ashmem-dev.cpp (priority: 18)
-[ 35% 8832/24722] //system/core/libcutils:libcutils_sockets header-abi-dumper socket_local_server_unix.cpp (priority: 18)
-[ 35% 8833/24722] //system/core/libcutils:libcutils_sockets header-abi-dumper socket_network_client_unix.cpp (priority: 18)
-[ 35% 8834/24722] //system/core/libcutils:libcutils_sockets clang++ sockets.cpp [linux_glibc] (priority: 18)
-[ 35% 8835/24722] //system/core/libcutils:libcutils_sockets clang++ socket_inaddr_any_server_unix.cpp [linux_glibc] (priority: 18)
-[ 35% 8836/24722] //system/core/libcutils:libcutils_sockets clang++ socket_local_client_unix.cpp [linux_glibc] (priority: 18)
-[ 35% 8837/24722] //system/core/libcutils:libcutils_sockets header-abi-dumper sockets_unix.cpp (priority: 18)
-[ 35% 8838/24722] //system/core/libcutils:libcutils_sockets clang++ socket_local_server_unix.cpp [linux_glibc] (priority: 18)
-[ 35% 8839/24722] //system/core/libcutils:libcutils_sockets clang++ socket_network_client_unix.cpp [linux_glibc] (priority: 18)
-[ 35% 8840/24722] //system/core/libcutils:libcutils_sockets clang++ sockets_unix.cpp [linux_glibc] (priority: 18)
-[ 35% 8841/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang encoding.c (priority: 18)
-[ 35% 8842/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang errcode.c (priority: 18)
-[ 35% 8843/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang feature.c (priority: 18)
-[ 35% 8844/24722] //bionic/libdl:libdl_android strip libdl_android.so (priority: 18)
-[ 35% 8845/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang fgetflags.c (priority: 18)
-[ 35% 8846/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang fsetflags.c (priority: 18)
-[ 35% 8847/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang fgetproject.c (priority: 18)
-[ 35% 8848/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang fsetproject.c (priority: 18)
-[ 35% 8849/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang fgetversion.c (priority: 18)
-[ 35% 8850/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang fsetversion.c (priority: 18)
-[ 35% 8851/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang getflags.c (priority: 18)
-[ 35% 8852/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang getversion.c (priority: 18)
-[ 35% 8853/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang hashstr.c (priority: 18)
-[ 35% 8854/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang iod.c (priority: 18)
-[ 35% 8855/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang ljs.c (priority: 18)
-[ 35% 8856/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang ls.c (priority: 18)
-[ 35% 8857/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang parse_num.c (priority: 18)
-[ 35% 8858/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang mntopts.c (priority: 18)
-[ 35% 8859/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang pe.c (priority: 18)
-[ 35% 8860/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang pf.c (priority: 18)
-[ 35% 8861/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang ps.c (priority: 18)
-[ 35% 8862/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang setflags.c (priority: 18)
-[ 35% 8863/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang setversion.c (priority: 18)
-[ 35% 8864/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang uuid.c (priority: 18)
-[ 35% 8865/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang percent.c (priority: 18)
-[ 35% 8866/24722] //external/e2fsprogs/lib/e2p:libext2_e2p clang ostype.c (priority: 18)
-[ 35% 8867/24722] //external/e2fsprogs/misc:libext2_misc clang create_inode.c (priority: 18)
-[ 35% 8868/24722] //external/e2fsprogs/lib/support:libext2_quota generate toc libext2_quota.so (priority: 18)
-[ 35% 8869/24722] //external/e2fsprogs/misc:libext2_misc strip libext2_misc.so (priority: 18)
-[ 35% 8870/24722] //system/extras/libfec:libfec link libfec.so (priority: 18)
-[ 35% 8871/24722] //external/rust/android-crates-io/crates/hashbrown:libhashbrown rustc src/lib.rs (priority: 18)
-[ 35% 8872/24722] //external/rust/android-crates-io/crates/icu_provider_baked:libicu_provider_baked rustc src/lib.rs (priority: 18)
-[ 35% 8873/24722] //external/icu/icu4c/source:libicuuc_stubdata clang++ stubdata/stubdata.cpp (priority: 18)
-[ 35% 8874/24722] //external/jsoncpp:libjsoncpp link libjsoncpp.so (priority: 18)
-[ 35% 8875/24722] //external/jsoncpp:libjsoncpp static link libjsoncpp.a (priority: 18)
-[ 35% 8876/24722] //system/security/keystore2/aaid:libkeystore2_aaid generate toc libkeystore2_aaid.so (priority: 18)
-[ 35% 8877/24722] //system/security/keystore2/aaid:libkeystore2_aaid_bindgen rustc bindings.rs (priority: 18)
-[ 35% 8878/24722] //system/security/keystore2/apc_compat:libkeystore2_apc_compat generate toc libkeystore2_apc_compat.so (priority: 18)
-[ 35% 8879/24722] //system/security/keystore2/apc_compat:libkeystore2_apc_compat_bindgen rustc bindings.rs (priority: 18)
-[ 35% 8880/24722] //system/security/keystore2/src/crypto:libkeystore2_crypto_bindgen rustc bindings.rs (priority: 18)
-[ 35% 8881/24722] //system/security/keystore2/src/hal_instance_names:libkeystore2_hal_names_cpp static link libkeystore2_hal_names_cpp.a (priority: 18)
-[ 35% 8882/24722] //system/security/keystore2/src/km_compat:libkm_compat_service generate toc libkm_compat_service.so (priority: 18)
-[ 35% 8883/24722] //external/rust/android-crates-io/crates/libsqlite3-sys:liblibsqlite3_sys cp out (priority: 18)
-[ 35% 8884/24722] //system/logging/rust:liblog_event_list rustc liblog_event_list.rs (priority: 18)
-[ 35% 8885/24722] //system/logging/rust:liblogger clippy logger.rs (priority: 18)
-[ 35% 8886/24722] //system/core/fs_mgr/liblp:liblp link liblp.so (priority: 18)
-[ 35% 8887/24722] //system/extras/partition_tools:liblpdump protoc dynamic_partitions_device_info.proto (priority: 18)
-[ 35% 8888/24722] //system/core/fs_mgr:libfs_mgr link libfs_mgr.so (priority: 18)
-[ 35% 8889/24722] AIDL cpp system/extras/partition_tools/aidl/android/lpdump/ILpdump.aidl (priority: 18)
-[ 35% 8890/24722] //system/security/keystore2/message_macro:libmessage_macro rustc src/lib.rs (priority: 18)
-[ 35% 8891/24722] //external/lzma:liblzma link liblzma.so (priority: 18)
-[ 35% 8892/24722] //bootable/recovery/otautil:libotautil clang++ asn1_decoder.cpp (priority: 18)
-[ 35% 8893/24722] //bootable/recovery/otautil:libotautil clang++ dirutil.cpp (priority: 18)
-[ 35% 8894/24722] //bootable/recovery/otautil:libotautil clang++ package.cpp (priority: 18)
-[ 35% 8895/24722] //bootable/recovery/otautil:libotautil clang++ paths.cpp (priority: 18)
-[ 35% 8896/24722] //bootable/recovery/otautil:libotautil clang++ rangeset.cpp (priority: 18)
-[ 35% 8897/24722] //bootable/recovery/otautil:libotautil clang++ sysutil.cpp (priority: 18)
-[ 35% 8898/24722] //bootable/recovery/otautil:libotautil clang++ verifier.cpp (priority: 18)
-[ 35% 8899/24722] //external/pcre:libpcre2 generate toc libpcre2.so [linux_glibc] (priority: 18)
-[ 36% 8900/24722] //external/libpng:libpng strip libpng.so (priority: 18)
-[ 36% 8901/24722] //external/rust/android-crates-io/crates/potential_utf:libpotential_utf rustc src/lib.rs (priority: 18)
-[ 36% 8902/24722] //external/rust/android-crates-io/crates/ppv-lite86:libppv_lite86 rustc src/lib.rs (priority: 18)
-[ 36% 8903/24722] //system/core/libprocessgroup:libprocessgroup clang++ cgroup_map.cpp (priority: 18)
-[ 36% 8904/24722] //system/core/libprocessgroup:libprocessgroup clang++ processgroup.cpp (priority: 18)
-[ 36% 8905/24722] //system/core/libprocessgroup:libprocessgroup clang++ sched_policy.cpp (priority: 18)
-[ 36% 8906/24722] //system/core/libprocessgroup:libprocessgroup clang++ task_profiles.cpp (priority: 18)
-[ 36% 8907/24722] //system/core/libprocessgroup/util:libprocessgroup_util static link libprocessgroup_util.a (priority: 18)
-[ 36% 8908/24722] //system/core/libprocessgroup/util:libprocessgroup_util clang++ cgroup_controller.cpp [linux_glibc] (priority: 18)
-[ 36% 8909/24722] //system/core/libprocessgroup/util:libprocessgroup_util clang++ cgroup_descriptor.cpp [linux_glibc] (priority: 18)
-[ 36% 8910/24722] //system/core/libprocessgroup/util:libprocessgroup_util clang++ util.cpp [linux_glibc] (priority: 18)
-[ 36% 8911/24722] //external/rust/android-crates-io/crates/nix:libnix rustc src/lib.rs (priority: 18)
-[ 36% 8912/24722] //external/protobuf:libprotobuf-cpp-lite strip libprotobuf-cpp-lite.so (priority: 18)
-[ 36% 8913/24722] //external/protobuf:libprotobuf-cpp-full link libprotobuf-cpp-full.so (priority: 18)
-[ 36% 8914/24722] //external/rust/android-crates-io/crates/rand_core:librand_core rustc src/lib.rs (priority: 18)
-[ 36% 8915/24722] //external/protobuf:libprotobuf-java-lite javac [linux_glibc common] (priority: 18)
-[ 36% 8916/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/android/android.c (priority: 18)
-[ 36% 8917/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/android/android_seapp.c (priority: 18)
-[ 36% 8918/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/avc.c (priority: 18)
-[ 36% 8919/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/avc_internal.c (priority: 18)
-[ 36% 8920/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/avc_sidtab.c (priority: 18)
-[ 36% 8921/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/booleans.c (priority: 18)
-[ 36% 8922/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/callbacks.c (priority: 18)
-[ 36% 8923/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/canonicalize_context.c (priority: 18)
-[ 36% 8924/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/checkAccess.c (priority: 18)
-[ 36% 8925/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/check_context.c (priority: 18)
-[ 36% 8926/24722] //external/rust/android-crates-io/crates/rustc-demangle:librustc_demangle rustc src/lib.rs (priority: 18)
-[ 36% 8927/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/compute_av.c (priority: 18)
-[ 36% 8928/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/compute_create.c (priority: 18)
-[ 36% 8929/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/context.c (priority: 18)
-[ 36% 8930/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/compute_member.c (priority: 18)
-[ 36% 8931/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/deny_unknown.c (priority: 18)
-[ 36% 8932/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/disable.c (priority: 18)
-[ 36% 8933/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/enabled.c (priority: 18)
-[ 36% 8934/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/fgetfilecon.c (priority: 18)
-[ 36% 8935/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/freecon.c (priority: 18)
-[ 36% 8936/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/fsetfilecon.c (priority: 18)
-[ 36% 8937/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/get_initial_context.c (priority: 18)
-[ 36% 8938/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/getenforce.c (priority: 18)
-[ 36% 8939/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/getfilecon.c (priority: 18)
-[ 36% 8940/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/getpeercon.c (priority: 18)
-[ 36% 8941/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/hashtab.c (priority: 18)
-[ 36% 8942/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/init.c (priority: 18)
-[ 36% 8943/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/label.c (priority: 18)
-[ 36% 8944/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/label_backends_android.c (priority: 18)
-[ 36% 8945/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/label_support.c (priority: 18)
-[ 36% 8946/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/label_file.c (priority: 18)
-[ 36% 8947/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/lgetfilecon.c (priority: 18)
-[ 36% 8948/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/load_policy.c (priority: 18)
-[ 36% 8949/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/lsetfilecon.c (priority: 18)
-[ 36% 8950/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/mapping.c (priority: 18)
-[ 36% 8951/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/matchpathcon.c (priority: 18)
-[ 36% 8952/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/policyvers.c (priority: 18)
-[ 36% 8953/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/procattr.c (priority: 18)
-[ 36% 8954/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/regex.c (priority: 18)
-[ 36% 8955/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/selinux_internal.c (priority: 18)
-[ 36% 8956/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/reject_unknown.c (priority: 18)
-[ 36% 8957/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/sestatus.c (priority: 18)
-[ 36% 8958/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/setenforce.c (priority: 18)
-[ 36% 8959/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/setfilecon.c (priority: 18)
-[ 36% 8960/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/setrans_client.c (priority: 18)
-[ 36% 8961/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/sha1.c (priority: 18)
-[ 36% 8962/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/stringrep.c (priority: 18)
-[ 36% 8963/24722] //external/selinux/libselinux:libselinux header-abi-dumper src/android/android_device.c (priority: 18)
-[ 36% 8964/24722] //external/selinux/libselinux:libselinux clang src/android/android.c [linux_glibc] (priority: 18)
-[ 36% 8965/24722] //external/selinux/libselinux:libselinux clang src/android/android_seapp.c [linux_glibc] (priority: 18)
-[ 36% 8966/24722] //external/selinux/libselinux:libselinux clang src/avc.c [linux_glibc] (priority: 18)
-[ 36% 8967/24722] //external/selinux/libselinux:libselinux clang src/avc_internal.c [linux_glibc] (priority: 18)
-[ 36% 8968/24722] //external/selinux/libselinux:libselinux clang src/avc_sidtab.c [linux_glibc] (priority: 18)
-[ 36% 8969/24722] //external/selinux/libselinux:libselinux clang src/booleans.c [linux_glibc] (priority: 18)
-[ 36% 8970/24722] //external/selinux/libselinux:libselinux clang src/callbacks.c [linux_glibc] (priority: 18)
-[ 36% 8971/24722] //external/selinux/libselinux:libselinux clang src/canonicalize_context.c [linux_glibc] (priority: 18)
-[ 36% 8972/24722] //external/selinux/libselinux:libselinux clang src/checkAccess.c [linux_glibc] (priority: 18)
-[ 36% 8973/24722] //external/selinux/libselinux:libselinux clang src/check_context.c [linux_glibc] (priority: 18)
-[ 36% 8974/24722] //external/selinux/libselinux:libselinux clang src/compute_av.c [linux_glibc] (priority: 18)
-[ 36% 8975/24722] //external/selinux/libselinux:libselinux clang src/compute_create.c [linux_glibc] (priority: 18)
-[ 36% 8976/24722] //external/selinux/libselinux:libselinux clang src/compute_member.c [linux_glibc] (priority: 18)
-[ 36% 8977/24722] //external/selinux/libselinux:libselinux clang src/context.c [linux_glibc] (priority: 18)
-[ 36% 8978/24722] //external/selinux/libselinux:libselinux clang src/deny_unknown.c [linux_glibc] (priority: 18)
-[ 36% 8979/24722] //external/selinux/libselinux:libselinux clang src/disable.c [linux_glibc] (priority: 18)
-[ 36% 8980/24722] //external/selinux/libselinux:libselinux clang src/enabled.c [linux_glibc] (priority: 18)
-[ 36% 8981/24722] //external/selinux/libselinux:libselinux clang src/fgetfilecon.c [linux_glibc] (priority: 18)
-[ 36% 8982/24722] //external/selinux/libselinux:libselinux clang src/freecon.c [linux_glibc] (priority: 18)
-[ 36% 8983/24722] //external/selinux/libselinux:libselinux clang src/fsetfilecon.c [linux_glibc] (priority: 18)
-[ 36% 8984/24722] //external/selinux/libselinux:libselinux clang src/get_initial_context.c [linux_glibc] (priority: 18)
-[ 36% 8985/24722] //external/selinux/libselinux:libselinux clang src/getenforce.c [linux_glibc] (priority: 18)
-[ 36% 8986/24722] //external/selinux/libselinux:libselinux clang src/getfilecon.c [linux_glibc] (priority: 18)
-[ 36% 8987/24722] //external/selinux/libselinux:libselinux clang src/getpeercon.c [linux_glibc] (priority: 18)
-[ 36% 8988/24722] //external/selinux/libselinux:libselinux clang src/hashtab.c [linux_glibc] (priority: 18)
-[ 36% 8989/24722] //external/selinux/libselinux:libselinux clang src/init.c [linux_glibc] (priority: 18)
-[ 36% 8990/24722] //external/selinux/libselinux:libselinux clang src/label.c [linux_glibc] (priority: 18)
-[ 36% 8991/24722] //external/selinux/libselinux:libselinux clang src/label_backends_android.c [linux_glibc] (priority: 18)
-[ 36% 8992/24722] //external/selinux/libselinux:libselinux clang src/label_file.c [linux_glibc] (priority: 18)
-[ 36% 8993/24722] //external/selinux/libselinux:libselinux clang src/label_support.c [linux_glibc] (priority: 18)
-[ 36% 8994/24722] //external/selinux/libselinux:libselinux clang src/lgetfilecon.c [linux_glibc] (priority: 18)
-[ 36% 8995/24722] //external/selinux/libselinux:libselinux clang src/load_policy.c [linux_glibc] (priority: 18)
-[ 36% 8996/24722] //external/selinux/libselinux:libselinux clang src/lsetfilecon.c [linux_glibc] (priority: 18)
-[ 36% 8997/24722] //external/selinux/libselinux:libselinux clang src/mapping.c [linux_glibc] (priority: 18)
-[ 36% 8998/24722] //external/selinux/libselinux:libselinux clang src/matchpathcon.c [linux_glibc] (priority: 18)
-[ 36% 8999/24722] //external/selinux/libselinux:libselinux clang src/policyvers.c [linux_glibc] (priority: 18)
-[ 36% 9000/24722] //external/selinux/libselinux:libselinux clang src/procattr.c [linux_glibc] (priority: 18)
-[ 36% 9001/24722] //external/selinux/libselinux:libselinux clang src/regex.c [linux_glibc] (priority: 18)
-[ 36% 9002/24722] //external/selinux/libselinux:libselinux clang src/reject_unknown.c [linux_glibc] (priority: 18)
-[ 36% 9003/24722] //external/selinux/libselinux:libselinux clang src/selinux_internal.c [linux_glibc] (priority: 18)
-[ 36% 9004/24722] //external/selinux/libselinux:libselinux clang src/sestatus.c [linux_glibc] (priority: 18)
-[ 36% 9005/24722] //external/selinux/libselinux:libselinux clang src/setenforce.c [linux_glibc] (priority: 18)
-[ 36% 9006/24722] //external/selinux/libselinux:libselinux clang src/setfilecon.c [linux_glibc] (priority: 18)
-[ 36% 9007/24722] //external/selinux/libselinux:libselinux clang src/setrans_client.c [linux_glibc] (priority: 18)
-[ 36% 9008/24722] //external/selinux/libselinux:libselinux clang src/sha1.c [linux_glibc] (priority: 18)
-[ 36% 9009/24722] //external/selinux/libselinux:libselinux clang src/stringrep.c [linux_glibc] (priority: 18)
-[ 36% 9010/24722] //external/selinux/libselinux:libselinux_bindgen rustc bindings.rs (priority: 18)
-[ 36% 9011/24722] //external/selinux/libselinux:libselinux link libselinux.so (priority: 18)
-[ 36% 9012/24722] //external/sqlite/dist:libsqlite generate toc libsqlite.so (priority: 18)
-[ 36% 9013/24722] //external/boringssl:libssl generate toc libssl.so (priority: 18)
-[ 36% 9014/24722] //system/librustutils:libsystem_properties_bindgen_sys rustc bindings.rs (priority: 18)
-[ 36% 9015/24722] //external/tinyxml2:libtinyxml2 clang++ tinyxml2.cpp (priority: 18)
-[ 36% 9016/24722] //external/tinyxml2:libtinyxml2 clang++ tinyxml2.cpp [linux_glibc] (priority: 18)
+      |                                                 ^
+2 warnings generated.
+[ 47% 11758/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ AssetsProvider.cpp (priority: 14)
+[ 47% 11759/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ AttributeResolution.cpp (priority: 14)
+In file included from frameworks/base/libs/androidfw/AttributeResolution.cpp:17:
+In file included from frameworks/base/libs/androidfw/include/androidfw/AttributeResolution.h:20:
+In file included from frameworks/base/libs/androidfw/include/androidfw/AssetManager2.h:36:
+In file included from frameworks/native/include/ftl/small_vector.h:20:
+frameworks/native/include/ftl/static_vector.h:371:8: warning: 'aligned_storage_t' is deprecated [-Wdeprecated-declarations]
+  371 |   std::aligned_storage_t<sizeof(value_type), alignof(value_type)> data_[N];
+      |        ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__type_traits/aligned_storage.h:102:25: note: 'aligned_storage_t' has been explicitly marked deprecated here
+  102 | using aligned_storage_t _LIBCPP_DEPRECATED_IN_CXX23 = typename aligned_storage<_Len, _Align>::type;
+      |                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:727:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX23'
+  727 | #    define _LIBCPP_DEPRECATED_IN_CXX23 _LIBCPP_DEPRECATED
+      |                                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:688:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  688 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+In file included from frameworks/base/libs/androidfw/AttributeResolution.cpp:17:
+In file included from frameworks/base/libs/androidfw/include/androidfw/AttributeResolution.h:20:
+In file included from frameworks/base/libs/androidfw/include/androidfw/AssetManager2.h:36:
+In file included from frameworks/native/include/ftl/small_vector.h:20:
+frameworks/native/include/ftl/static_vector.h:371:8: warning: 'aligned_storage_t' is deprecated [-Wdeprecated-declarations]
+  371 |   std::aligned_storage_t<sizeof(value_type), alignof(value_type)> data_[N];
+      |        ^
+frameworks/native/include/ftl/static_vector.h:371:8: note: in instantiation of template type alias 'aligned_storage_t' requested here
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__type_traits/is_constructible.h:33:38: note: in instantiation of template class 'android::ftl::StaticVector<android::ResTable_config, 1>' requested here
+   33 |     : public integral_constant<bool, __is_constructible(_Tp, __add_lvalue_reference_t<const _Tp>)> {};
+      |                                      ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__type_traits/is_constructible.h:37:49: note: in instantiation of template class 'std::is_copy_constructible<android::ftl::StaticVector<android::ResTable_config, 1>>' requested here
+   37 | inline constexpr bool is_copy_constructible_v = is_copy_constructible<_Tp>::value;
+      |                                                 ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/variant:1168:41: note: in instantiation of variable template specialization 'std::is_copy_constructible_v<android::ftl::StaticVector<android::ResTable_config, 1>>' requested here
+ 1168 |     : private __sfinae_ctor_base< __all<is_copy_constructible_v<_Types>...>::value,
+      |                                         ^
+frameworks/native/include/ftl/small_vector.h:285:33: note: in instantiation of template class 'std::variant<android::ftl::StaticVector<android::ResTable_config, 1>, android::ftl::SmallVector<android::ResTable_config, 0>>' requested here
+  285 |   std::variant<Static, Dynamic> vector_;
+      |                                 ^
+frameworks/base/libs/androidfw/include/androidfw/AssetManager2.h:492:40: note: in instantiation of template class 'android::ftl::SmallVector<android::ResTable_config, 1>' requested here
+  492 |   ftl::SmallVector<ResTable_config, 1> configurations_;
+      |                                        ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__type_traits/aligned_storage.h:102:25: note: 'aligned_storage_t' has been explicitly marked deprecated here
+  102 | using aligned_storage_t _LIBCPP_DEPRECATED_IN_CXX23 = typename aligned_storage<_Len, _Align>::type;
+      |                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:727:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX23'
+  727 | #    define _LIBCPP_DEPRECATED_IN_CXX23 _LIBCPP_DEPRECATED
+      |                                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:688:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  688 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+2 warnings generated.
+[ 47% 11760/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ BigBuffer.cpp (priority: 14)
+[ 47% 11761/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ BigBufferStream.cpp (priority: 14)
+[ 47% 11762/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ ChunkIterator.cpp (priority: 14)
+[ 47% 11763/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ ConfigDescription.cpp (priority: 14)
+[ 47% 11764/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ FileStream.cpp (priority: 14)
+[ 47% 11765/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ Idmap.cpp (priority: 14)
+[ 47% 11766/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ LoadedArsc.cpp (priority: 14)
+In file included from frameworks/base/libs/androidfw/LoadedArsc.cpp:38:
+In file included from frameworks/base/libs/androidfw/include/androidfw/ResourceUtils.h:20:
+In file included from frameworks/base/libs/androidfw/include/androidfw/AssetManager2.h:36:
+In file included from frameworks/native/include/ftl/small_vector.h:20:
+frameworks/native/include/ftl/static_vector.h:371:8: warning: 'aligned_storage_t' is deprecated [-Wdeprecated-declarations]
+  371 |   std::aligned_storage_t<sizeof(value_type), alignof(value_type)> data_[N];
+      |        ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__type_traits/aligned_storage.h:102:25: note: 'aligned_storage_t' has been explicitly marked deprecated here
+  102 | using aligned_storage_t _LIBCPP_DEPRECATED_IN_CXX23 = typename aligned_storage<_Len, _Align>::type;
+      |                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:727:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX23'
+  727 | #    define _LIBCPP_DEPRECATED_IN_CXX23 _LIBCPP_DEPRECATED
+      |                                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:688:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  688 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+In file included from frameworks/base/libs/androidfw/LoadedArsc.cpp:38:
+In file included from frameworks/base/libs/androidfw/include/androidfw/ResourceUtils.h:20:
+In file included from frameworks/base/libs/androidfw/include/androidfw/AssetManager2.h:36:
+In file included from frameworks/native/include/ftl/small_vector.h:20:
+frameworks/native/include/ftl/static_vector.h:371:8: warning: 'aligned_storage_t' is deprecated [-Wdeprecated-declarations]
+  371 |   std::aligned_storage_t<sizeof(value_type), alignof(value_type)> data_[N];
+      |        ^
+frameworks/native/include/ftl/static_vector.h:371:8: note: in instantiation of template type alias 'aligned_storage_t' requested here
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__type_traits/is_constructible.h:33:38: note: in instantiation of template class 'android::ftl::StaticVector<android::ResTable_config, 1>' requested here
+   33 |     : public integral_constant<bool, __is_constructible(_Tp, __add_lvalue_reference_t<const _Tp>)> {};
+      |                                      ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__type_traits/is_constructible.h:37:49: note: in instantiation of template class 'std::is_copy_constructible<android::ftl::StaticVector<android::ResTable_config, 1>>' requested here
+   37 | inline constexpr bool is_copy_constructible_v = is_copy_constructible<_Tp>::value;
+      |                                                 ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/variant:1168:41: note: in instantiation of variable template specialization 'std::is_copy_constructible_v<android::ftl::StaticVector<android::ResTable_config, 1>>' requested here
+ 1168 |     : private __sfinae_ctor_base< __all<is_copy_constructible_v<_Types>...>::value,
+      |                                         ^
+frameworks/native/include/ftl/small_vector.h:285:33: note: in instantiation of template class 'std::variant<android::ftl::StaticVector<android::ResTable_config, 1>, android::ftl::SmallVector<android::ResTable_config, 0>>' requested here
+  285 |   std::variant<Static, Dynamic> vector_;
+      |                                 ^
+frameworks/base/libs/androidfw/include/androidfw/AssetManager2.h:492:40: note: in instantiation of template class 'android::ftl::SmallVector<android::ResTable_config, 1>' requested here
+  492 |   ftl::SmallVector<ResTable_config, 1> configurations_;
+      |                                        ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__type_traits/aligned_storage.h:102:25: note: 'aligned_storage_t' has been explicitly marked deprecated here
+  102 | using aligned_storage_t _LIBCPP_DEPRECATED_IN_CXX23 = typename aligned_storage<_Len, _Align>::type;
+      |                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:727:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX23'
+  727 | #    define _LIBCPP_DEPRECATED_IN_CXX23 _LIBCPP_DEPRECATED
+      |                                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:688:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  688 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+2 warnings generated.
+[ 47% 11767/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ LocaleData.cpp (priority: 14)
+[ 47% 11768/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ Locale.cpp (priority: 14)
+[ 47% 11769/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ LocaleDataLookup.cpp (priority: 14)
+[ 47% 11770/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ misc.cpp (priority: 14)
+[ 47% 11771/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ NinePatch.cpp (priority: 14)
+[ 47% 11772/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ ObbFile.cpp (priority: 14)
+[ 47% 11773/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ PosixUtils.cpp (priority: 14)
+[ 47% 11774/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ Png.cpp (priority: 14)
+[ 47% 11775/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ PngChunkFilter.cpp (priority: 14)
+[ 47% 11776/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ PngCrunch.cpp (priority: 14)
+[ 47% 11777/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ ResourceTimer.cpp (priority: 14)
+[ 47% 11778/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ ResourceTypes.cpp (priority: 14)
+[ 47% 11779/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ ResourceUtils.cpp (priority: 14)
+In file included from frameworks/base/libs/androidfw/ResourceUtils.cpp:17:
+In file included from frameworks/base/libs/androidfw/include/androidfw/ResourceUtils.h:20:
+In file included from frameworks/base/libs/androidfw/include/androidfw/AssetManager2.h:36:
+In file included from frameworks/native/include/ftl/small_vector.h:20:
+frameworks/native/include/ftl/static_vector.h:371:8: warning: 'aligned_storage_t' is deprecated [-Wdeprecated-declarations]
+  371 |   std::aligned_storage_t<sizeof(value_type), alignof(value_type)> data_[N];
+      |        ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__type_traits/aligned_storage.h:102:25: note: 'aligned_storage_t' has been explicitly marked deprecated here
+  102 | using aligned_storage_t _LIBCPP_DEPRECATED_IN_CXX23 = typename aligned_storage<_Len, _Align>::type;
+      |                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:727:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX23'
+  727 | #    define _LIBCPP_DEPRECATED_IN_CXX23 _LIBCPP_DEPRECATED
+      |                                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:688:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  688 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+In file included from frameworks/base/libs/androidfw/ResourceUtils.cpp:17:
+In file included from frameworks/base/libs/androidfw/include/androidfw/ResourceUtils.h:20:
+In file included from frameworks/base/libs/androidfw/include/androidfw/AssetManager2.h:36:
+In file included from frameworks/native/include/ftl/small_vector.h:20:
+frameworks/native/include/ftl/static_vector.h:371:8: warning: 'aligned_storage_t' is deprecated [-Wdeprecated-declarations]
+  371 |   std::aligned_storage_t<sizeof(value_type), alignof(value_type)> data_[N];
+      |        ^
+frameworks/native/include/ftl/static_vector.h:371:8: note: in instantiation of template type alias 'aligned_storage_t' requested here
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__type_traits/is_constructible.h:33:38: note: in instantiation of template class 'android::ftl::StaticVector<android::ResTable_config, 1>' requested here
+   33 |     : public integral_constant<bool, __is_constructible(_Tp, __add_lvalue_reference_t<const _Tp>)> {};
+      |                                      ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__type_traits/is_constructible.h:37:49: note: in instantiation of template class 'std::is_copy_constructible<android::ftl::StaticVector<android::ResTable_config, 1>>' requested here
+   37 | inline constexpr bool is_copy_constructible_v = is_copy_constructible<_Tp>::value;
+      |                                                 ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/variant:1168:41: note: in instantiation of variable template specialization 'std::is_copy_constructible_v<android::ftl::StaticVector<android::ResTable_config, 1>>' requested here
+ 1168 |     : private __sfinae_ctor_base< __all<is_copy_constructible_v<_Types>...>::value,
+      |                                         ^
+frameworks/native/include/ftl/small_vector.h:285:33: note: in instantiation of template class 'std::variant<android::ftl::StaticVector<android::ResTable_config, 1>, android::ftl::SmallVector<android::ResTable_config, 0>>' requested here
+  285 |   std::variant<Static, Dynamic> vector_;
+      |                                 ^
+frameworks/base/libs/androidfw/include/androidfw/AssetManager2.h:492:40: note: in instantiation of template class 'android::ftl::SmallVector<android::ResTable_config, 1>' requested here
+  492 |   ftl::SmallVector<ResTable_config, 1> configurations_;
+      |                                        ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__type_traits/aligned_storage.h:102:25: note: 'aligned_storage_t' has been explicitly marked deprecated here
+  102 | using aligned_storage_t _LIBCPP_DEPRECATED_IN_CXX23 = typename aligned_storage<_Len, _Align>::type;
+      |                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:727:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX23'
+  727 | #    define _LIBCPP_DEPRECATED_IN_CXX23 _LIBCPP_DEPRECATED
+      |                                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:688:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  688 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+2 warnings generated.
+[ 47% 11780/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ StreamingZipInflater.cpp (priority: 14)
+[ 47% 11781/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ StringPool.cpp (priority: 14)
+[ 47% 11782/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ TypeWrappers.cpp (priority: 14)
+[ 47% 11783/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ Util.cpp (priority: 14)
+[ 47% 11784/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ ZipFileRO.cpp (priority: 14)
+[ 47% 11785/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ ZipUtils.cpp (priority: 14)
+[ 47% 11786/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ BackupData.cpp (priority: 14)
+[ 47% 11787/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ BackupHelpers.cpp (priority: 14)
+[ 47% 11788/24722] //frameworks/base/libs/androidfw:libandroidfw_pathutils static link libandroidfw_pathutils.a (priority: 14)
+[ 47% 11789/24722] //frameworks/base/libs/androidfw:libandroidfw clang++ CursorWindow.cpp (priority: 14)
+[ 47% 11790/24722] //bootable/recovery:libaosprecovery clang++ install/adb_install.cpp (priority: 14)
+[ 47% 11791/24722] //bootable/recovery:libaosprecovery clang++ install/get_args.cpp (priority: 14)
+[ 47% 11792/24722] //bootable/recovery:libaosprecovery clang++ install/spl_check.cpp (priority: 14)
+[ 47% 11793/24722] //bootable/recovery:libaosprecovery clang++ install/install.cpp (priority: 14)
+[ 47% 11794/24722] //bootable/recovery:libaosprecovery clang++ install/wipe_data.cpp (priority: 14)
+[ 47% 11795/24722] //bootable/recovery:libaosprecovery clang++ install/wipe_device.cpp (priority: 14)
+[ 47% 11796/24722] //bootable/recovery:libaosprecovery clang++ install/ZipUtil.cpp (priority: 14)
+[ 47% 11797/24722] //bootable/recovery:libaosprecovery clang++ install/set_metadata.cpp (priority: 14)
+bootable/recovery/install/set_metadata.cpp:40:8: warning: 'security_context_t' is deprecated [-Wdeprecated-declarations]
+   40 | static security_context_t selinux_context;
+      |        ^
+external/selinux/libselinux/include/selinux/selinux.h:19:17: note: 'security_context_t' has been explicitly marked deprecated here
+   19 | __attribute__ ((deprecated))
+      |                 ^
+1 warning generated.
+[ 47% 11798/24722] //packages/modules/adb/proto:libapp_processes_protos_lite static link libapp_processes_protos_lite.a (priority: 14)
+[ 47% 11799/24722] //system/libvintf:libassemblevintf static link libassemblevintf.a [linux_glibc] (priority: 14)
+[ 47% 11800/24722] //system/libbase:libbase clang++ abi_compatibility.cpp [apex31] (priority: 14)
+[ 47% 11801/24722] //system/core/libasyncio:libasyncio link libasyncio.so (priority: 14)
+[ 47% 11802/24722] //system/libbase:libbase clang++ chrono_utils.cpp [apex31] (priority: 14)
+[ 47% 11803/24722] //system/libbase:libbase clang++ cmsg.cpp [apex31] (priority: 14)
+[ 47% 11804/24722] //system/libbase:libbase clang++ file.cpp [apex31] (priority: 14)
+[ 47% 11805/24722] //system/libbase:libbase clang++ hex.cpp [apex31] (priority: 14)
+[ 47% 11806/24722] //system/libbase:libbase clang++ logging.cpp [apex31] (priority: 14)
+[ 47% 11807/24722] //system/libbase:libbase clang++ mapped_file.cpp [apex31] (priority: 14)
+[ 47% 11808/24722] //system/libbase:libbase clang++ parsebool.cpp [apex31] (priority: 14)
+[ 47% 11809/24722] //system/libbase:libbase clang++ parsenetaddress.cpp [apex31] (priority: 14)
+[ 47% 11810/24722] //system/libbase:libbase clang++ posix_strerror_r.cpp [apex31] (priority: 14)
+[ 47% 11811/24722] //system/libbase:libbase clang++ process.cpp [apex31] (priority: 14)
+[ 47% 11812/24722] //system/libbase:libbase clang++ properties.cpp [apex31] (priority: 14)
+[ 47% 11813/24722] //system/libbase:libbase clang++ stringprintf.cpp [apex31] (priority: 14)
+[ 47% 11814/24722] //system/libbase:libbase clang++ result.cpp [apex31] (priority: 14)
+[ 47% 11815/24722] //system/libbase:libbase clang++ threads.cpp [apex31] (priority: 14)
+[ 47% 11816/24722] //system/libbase:libbase clang++ strings.cpp [apex31] (priority: 14)
+[ 47% 11817/24722] //system/libbase:libbase clang++ test_utils.cpp [apex31] (priority: 14)
+[ 47% 11818/24722] //system/libbase:libbase clang++ errors_unix.cpp [apex31] (priority: 14)
+[ 47% 11819/24722] //frameworks/native/libs/binder:libbinder strip libbinder.so (priority: 14)
+[ 47% 11820/24722] //bootable/recovery/bootloader_message:libbootloader_message generate toc libbootloader_message.so (priority: 14)
+[ 47% 11821/24722] //hardware/interfaces/boot/aidl/client:libboot_control_client link libboot_control_client.so (priority: 14)
+[ 47% 11822/24722] //external/brotli:libbrotli clang c/common/constants.c (priority: 14)
+[ 47% 11823/24722] //external/brotli:libbrotli clang c/common/context.c (priority: 14)
+[ 47% 11824/24722] //external/brotli:libbrotli clang c/common/dictionary.c (priority: 14)
+[ 47% 11825/24722] //external/brotli:libbrotli clang c/common/platform.c (priority: 14)
+[ 47% 11826/24722] //external/brotli:libbrotli clang c/common/transform.c (priority: 14)
+[ 47% 11827/24722] //external/brotli:libbrotli clang c/dec/bit_reader.c (priority: 14)
+[ 47% 11828/24722] //external/brotli:libbrotli clang c/dec/decode.c (priority: 14)
+[ 47% 11829/24722] //external/brotli:libbrotli clang c/dec/huffman.c (priority: 14)
+[ 47% 11830/24722] //external/brotli:libbrotli clang c/dec/state.c (priority: 14)
+[ 47% 11831/24722] //external/brotli:libbrotli clang c/enc/backward_references.c (priority: 14)
+[ 47% 11832/24722] //external/brotli:libbrotli clang c/enc/backward_references_hq.c (priority: 14)
+[ 47% 11833/24722] //external/brotli:libbrotli clang c/enc/bit_cost.c (priority: 14)
+[ 47% 11834/24722] //external/brotli:libbrotli clang c/enc/block_splitter.c (priority: 14)
+[ 47% 11835/24722] //external/brotli:libbrotli clang c/enc/brotli_bit_stream.c (priority: 14)
+[ 47% 11836/24722] //external/brotli:libbrotli clang c/enc/cluster.c (priority: 14)
+[ 47% 11837/24722] //external/brotli:libbrotli clang c/enc/command.c (priority: 14)
+[ 47% 11838/24722] //external/brotli:libbrotli clang c/enc/compress_fragment.c (priority: 14)
+[ 47% 11839/24722] //external/brotli:libbrotli clang c/enc/compress_fragment_two_pass.c (priority: 14)
+[ 47% 11840/24722] //external/brotli:libbrotli clang c/enc/dictionary_hash.c (priority: 14)
+[ 47% 11841/24722] //external/brotli:libbrotli clang c/enc/encode.c (priority: 14)
+[ 47% 11842/24722] //external/brotli:libbrotli clang c/enc/encoder_dict.c (priority: 14)
+[ 47% 11843/24722] //external/brotli:libbrotli clang c/enc/entropy_encode.c (priority: 14)
+[ 47% 11844/24722] //external/brotli:libbrotli clang c/enc/fast_log.c (priority: 14)
+[ 47% 11845/24722] //external/brotli:libbrotli clang c/enc/histogram.c (priority: 14)
+[ 47% 11846/24722] //external/brotli:libbrotli clang c/enc/literal_cost.c (priority: 14)
+[ 47% 11847/24722] //external/brotli:libbrotli clang c/enc/memory.c (priority: 14)
+[ 47% 11848/24722] //external/brotli:libbrotli clang c/enc/metablock.c (priority: 14)
+[ 47% 11849/24722] //external/brotli:libbrotli clang c/enc/static_dict.c (priority: 14)
+[ 47% 11850/24722] //external/brotli:libbrotli clang c/enc/utf8_util.c (priority: 14)
+[ 47% 11851/24722] //prebuilts/clang/host/linux-x86:libc++ generate toc libc++.so [apex31] (priority: 14)
 == out/error.log
