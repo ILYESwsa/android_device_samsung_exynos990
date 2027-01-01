@@ -1,0 +1,21 @@
+== Fri Jan  1 12:52:35 UTC 2027 run=53138592679 sha=9fef087433e5e9dd8439d2b6ae81b26429444d33
+               total        used        free      shared  buff/cache   available
+Mem:           15988         679         164          51       15144       14890
+Swap:              0           0           0
+/dev/root       146G  100G   47G  69% /
+== oom/kill messages
+== last 250 lines of build.log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       146G  100G   47G  69% /
+tmpfs           7.9G  172K  7.9G   1% /dev/shm
+tmpfs           3.2G 1012K  3.2G   1% /run
+tmpfs           5.0M     0  5.0M   0% /run/lock
+efivarfs        128M   34K  128M   1% /sys/firmware/efi/efivars
+/dev/sda15      105M  6.1M   99M   6% /boot/efi
+tmpfs           1.6G   12K  1.6G   1% /run/user/1001
+               total        used        free      shared  buff/cache   available
+Mem:           15988         664         252          50       15071       14926
+Swap:              0           0           0
+18G	/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/.repo
+59G	/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera
+== out/error.log
