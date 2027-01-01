@@ -58,17 +58,16 @@ log "firmware: $FW"
 log "nvram:    $NVRAM"
 
 # --- driver ------------------------------------------------------------------
-# The Broadcom driver (Samsung "dhd") travels as a module and MUST match
-# the prebuilt recovery kernel (x1s/prebuilt/Image). It is looked up in
-# this order:
+# The prebuilt kernel (stock universal9830 4.19.87) builds the Broadcom
+# BCM4375 driver ("dhd", bcmdhd_101_16) built in (=y): wlan0 exists from
+# boot and the firmware downloads when the interface is brought up, so
+# normally nothing has to be insmod'ed at all. The module lookup below is
+# kept as a fallback for a future -m kernel and checks, in order:
 #   1. /system/lib/modules   - staged into the ramdisk by this tree
 #      (recovery/root/system/lib/modules: drop dhd.ko here)
 #   2. /vendor_dlkm/lib/modules and /vendor/lib/modules - the ROM's own
-#      modules, useful when the ROM runs the same yet_another_990_upstream
-#      build as the recovery kernel (same vermagic)
+#      modules (only loadable with matching vermagic)
 #   3. /lib/modules
-# If the module is built into the kernel (=y) the insmod below is simply
-# skipped (/sys/module/dhd already exists).
 DHD=""
 for d in /system/lib/modules /vendor_dlkm/lib/modules /vendor/lib/modules /lib/modules; do
     for k in dhd.ko bcmdhd.ko; do

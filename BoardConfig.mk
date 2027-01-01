@@ -44,7 +44,8 @@ BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/x1s/prebuilt/dtbo.img
 
 BOARD_KERNEL_CMDLINE := \
     androidboot.hardware=exynos990 \
-    loop.max_part=7
+    loop.max_part=7 \
+    firmware_class.path=/vendor/etc/wifi
 
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_MKBOOTIMG_ARGS := \
@@ -233,9 +234,13 @@ AERA_INCLUDE_LPTOOLS := true
 # wpa_supplicant, wpa_cli, dhcptool, aera-netfs and the supplicant NDK
 # libraries into the recovery ramdisk. Requires external/wpa_supplicant_8
 # cloned at -b android16-s2-release in the AERA environment (aera_build.mk
-# errors out otherwise). Device bring-up lives in
-# recovery/root/init.recovery.wifi.rc (Broadcom bcmdhd: dhd.ko + firmware
-# from the mounted /vendor, see recovery/root/system/lib/modules/README.md).
+# errors out otherwise; CI clones it after the repo sync). Device bring-up
+# lives in recovery/root/init.recovery.wifi.rc: the prebuilt kernel is the
+# stock universal9830 4.19.87 (exynos990-KernelSU-Next-SuSFS "stock" branch)
+# with the Broadcom BCM4375 bcmdhd driver built in (=y), so no modules are
+# staged - firmware_class.path above + ueventd's firmware_directories make
+# request_firmware() resolve bcmdhd_sta.bin / nvram_net.txt_m from the
+# mounted /vendor.
 AERA_ENABLE_WLAN := 1
 
 # Content

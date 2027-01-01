@@ -46,9 +46,9 @@ instructions.
 | | |
 |---|---|
 | SoC | Samsung Exynos 990 |
+| Kernel | stock universal9830 4.19.87 (`stock` branch of exynos990-KernelSU-Next-SuSFS), BCM4375 `dhd` built in; prebuilt Image + dtb.img + dtbo.img (boot header v2) |
 | WLAN | Broadcom BCM4375, Samsung `bcmdhd` driver (DTS node `samsung,brcm-wlan`), fw/nvram in `/vendor/etc/wifi` |
 | Panel | 1440x3200 AMOLED, punch-hole |
-| Kernel | prebuilt Image + dtb.img + dtbo.img (boot header v2) |
 | Partitions | non-A/B, dedicated recovery (69 MB), dynamic system/vendor/product/odm in super |
 | Encryption | FBE, fscrypt v2 policies (`aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized` + /metadata keydirectory). Decryption **enabled** (Teegris TEE + keymaster 4.0 blobs in ramdisk, ported from the ExtremeXT decryption branch): decrypts custom-ROM data; stock OneUI data is Knox-wrapped and cannot decrypt in third-party recoveries |
 
@@ -97,14 +97,16 @@ Wired up in this tree:
   wlan.cpp config check)
 - `ueventd.rc`: `firmware_directories` includes `/vendor/etc/wifi`
 
-Still needed (kernel side, see
-`recovery/root/system/lib/modules/README.md`): the 5.15 tree ships no
-bcmdhd driver yet - port it (e.g. from a 5.15-era Samsung OSRC such as
-SM-S911B, or the SM-G980F 4.19 original) with `CONFIG_BCMDHD=m`, and drop
-the built `dhd.ko` (+ `cfg80211.ko` if `=m`) into
-`recovery/root/system/lib/modules/`, built against the same commit that
-produced `x1s/prebuilt/Image`. The DTS node (`samsung,brcm-wlan`,
-WLAN_EN gpb0-4) is already in place.
+Kernel side: done — the prebuilt Image/dtb.img/dtbo.img now come from the
+**stock universal9830 4.19.87** source (`stock` branch of
+ILYESwsa/exynos990-KernelSU-Next-SuSFS: the pristine Samsung import plus
+build enablers, no BakaSU/KSU code), whose stock
+`exynos9830-x1slte_defconfig` builds the BCM4375 `dhd` driver built in
+(=y, `bcmdhd_101_16`). No module staging is needed;
+`recovery/root/system/lib/modules/` is kept only as a fallback slot (see
+its README.md). The `firmware_class.path=/vendor/etc/wifi` kernel-cmdline
+entry plus `ueventd.rc`'s `firmware_directories` make `request_firmware()`
+resolve `bcmdhd_sta.bin` / `nvram_net.txt_m` from the mounted `/vendor`.
 
 Manual test from adb:
 

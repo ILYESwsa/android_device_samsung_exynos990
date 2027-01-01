@@ -258,6 +258,22 @@ jobs:
           path: aera-src-cache.tar.zst
           key: aera-src-aera16-${{ github.run_id }}
 
+      - name: Clone external/wpa_supplicant_8 (AERA_ENABLE_WLAN)
+        # AERA_ENABLE_WLAN := 1 in BoardConfig.mk makes
+        # bootable/recovery/aera_build.mk error out when the supplicant
+        # sources are missing ("wpa_supplicant_8 sources not present;
+        # exiting"); the AERA manifest does not carry the project, so
+        # fetch it exactly like the README build steps do.
+        shell: bash
+        run: |
+          cd "$GITHUB_WORKSPACE/aera"
+          if [ -f external/wpa_supplicant_8/Android.bp ]; then
+            echo "external/wpa_supplicant_8 already present"
+            exit 0
+          fi
+          git clone --depth=1 https://android.googlesource.com/platform/external/wpa_supplicant_8 \
+            -b android16-s2-release external/wpa_supplicant_8
+
       - name: Prepare ci-logs branch
         shell: bash
         env:
