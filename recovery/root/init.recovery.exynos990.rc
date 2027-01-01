@@ -2,6 +2,11 @@
 # AERA's generic init.rc already starts servicemanager/hwservicemanager,
 # logd (TARGET_USES_LOGD + AERA_INCLUDE_LOGCAT) and the health HAL.
 
+# WLAN bring-up (Broadcom bcmdhd + wpa_supplicant): the sys.aera.wlan.up
+# trigger and the exynos_wifi_init / wpa_supplicant_wrapper services.
+# They stay disabled until AERA's Wi-Fi scene fires the property.
+import /init.recovery.wifi.rc
+
 # Decryption is OFF: the Teegris TEE + keymaster/gatekeeper services are not started.
 # Re-enable together with AERA_INCLUDE_CRYPTO* in BoardConfig.mk:
 #import /init.recovery.teegris.rc

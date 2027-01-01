@@ -1,3 +1,9 @@
+# Firmware search paths. Samsung's bcmdhd firmware/nvram live in
+# /vendor/etc/wifi (bcmdhd_sta.bin, nvram_net.txt_m, bcmdhd_clm.blob), so
+# request_firmware() from the dhd module resolves against the mounted
+# /vendor (Exynos 990 WLAN, see init.recovery.wifi.rc).
+firmware_directories /vendor/etc/wifi/ /vendor/firmware/ /system/etc/firmware/
+
 /dev/mali0                0666   system     system
 /dev/ion                  0666   system     system
 /dev/ump                  0666   system     graphics

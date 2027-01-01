@@ -1,0 +1,42 @@
+# WLAN bring-up for the Samsung Galaxy S20 (x1s, Exynos 990, Broadcom
+# BCM4375 "dhd"/bcmdhd). Ported from the AERA pipa Wi-Fi bring-up
+# (https://github.com/Adithy4n/pipa/commit/51e46ef5e5eba7a9c72e87d8ec4bd18e5318f669)
+# but adapted for Exynos instead of Qualcomm: no CNSS/QRTR remoteproc
+# userspace (cnss-daemon, pd-mapper, qrtr-ns, pm-service, rmt_storage,
+# tftp_server) is needed here - the Broadcom driver is a plain kernel
+# module and its firmware/nvram live on the mounted /vendor partition.
+#
+# Imported by init.recovery.exynos990.rc. The services stay disabled until
+# AERA's Wi-Fi scene (or adb) fires the trigger property.
+#
+# Manual start from adb:  setprop sys.aera.wlan.up 1
+
+on fs
+    # wpa_supplicant control sockets (AERA wlan.cpp default ctrl dir).
+    # wlan.cpp re-creates these too (MkdirRecursive) before every start.
+    mkdir /tmp/recovery 0775 root root
+    mkdir /tmp/recovery/sockets 0777 wifi wifi
+
+on property:sys.aera.wlan.up=1
+    write /dev/kmsg "aera-wifi: sys.aera.wlan.up=1 received"
+    setprop sys.aera.wlan.up 0
+    start vendor.exynos-wifi-sh
+    start wpa_supplicant
+
+on property:sys.powerctl=*
+    stop wpa_supplicant
+
+service vendor.exynos-wifi-sh /system/bin/exynos_wifi_init
+    class late_start
+    user root
+    group root system
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0
+
+service wpa_supplicant /system/bin/wpa_supplicant_wrapper
+    user root
+    group root wifi
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0

@@ -229,6 +229,15 @@ AERA_INCLUDE_REPACKTOOLS := true
 AERA_INCLUDE_LPDUMP := true
 AERA_INCLUDE_LPTOOLS := true
 
+# WLAN: enables the AERA Wi-Fi UI (OF_ENABLE_WLAN) and builds/relinks
+# wpa_supplicant, wpa_cli, dhcptool, aera-netfs and the supplicant NDK
+# libraries into the recovery ramdisk. Requires external/wpa_supplicant_8
+# cloned at -b android16-s2-release in the AERA environment (aera_build.mk
+# errors out otherwise). Device bring-up lives in
+# recovery/root/init.recovery.wifi.rc (Broadcom bcmdhd: dhd.ko + firmware
+# from the mounted /vendor, see recovery/root/system/lib/modules/README.md).
+AERA_ENABLE_WLAN := 1
+
 # Content
 AERA_EXTRA_LANGUAGES := true
 AERA_EXCLUDE_APEX := true

@@ -46,6 +46,7 @@ instructions.
 | | |
 |---|---|
 | SoC | Samsung Exynos 990 |
+| WLAN | Broadcom BCM4375, Samsung `bcmdhd` driver (DTS node `samsung,brcm-wlan`), fw/nvram in `/vendor/etc/wifi` |
 | Panel | 1440x3200 AMOLED, punch-hole |
 | Kernel | prebuilt Image + dtb.img + dtbo.img (boot header v2) |
 | Partitions | non-A/B, dedicated recovery (69 MB), dynamic system/vendor/product/odm in super |
@@ -57,6 +58,8 @@ instructions.
 repo init -u https://github.com/AERA-Recovery/android_manifest.git -b aera-16.0 --depth=1
 repo sync -c -j8 --force-sync --no-clone-bundle --no-tags
 git clone -b aera-16.0-v2 https://github.com/ILYESwsa/android_device_samsung_exynos990 device/samsung/exynos990
+# required by AERA_ENABLE_WLAN (bootable/recovery/aera_build.mk errors out without it)
+git clone --depth=1 https://android.googlesource.com/platform/external/wpa_supplicant_8 -b android16-s2-release external/wpa_supplicant_8
 export AERA_BUILD_DEVICE=x1s
 source build/envsetup.sh
 lunch twrp_x1s-bp2a-eng
@@ -67,6 +70,50 @@ Note: `AERA_DYNAMIC_SAMSUNG_FIX=1` (vendorsetup.sh) removes bash/aapt from
 the ramdisk - do a clean build when switching to this branch.
 
 Untested on hardware - treat the first images as bring-up builds.
+
+## WLAN
+
+Wi-Fi in recovery (AERA Wi-Fi scene), ported from the AERA pipa WLAN
+bring-up but Exynos instead of Qualcomm: no CNSS/QRTR remoteproc
+userspace - the x1s WLAN is a **Broadcom BCM4375** driven by Samsung's
+`bcmdhd` ("dhd") kernel module, and firmware/nvram come from the mounted
+`/vendor` (`/vendor/etc/wifi`: `bcmdhd_sta.bin`, `bcmdhd_apsta.bin`,
+`bcmdhd_clm.blob`, `nvram_net.txt_m`).
+
+Wired up in this tree:
+
+- `BoardConfig.mk`: `AERA_ENABLE_WLAN := 1` (AERA Wi-Fi UI + relinked
+  `wpa_supplicant`/`wpa_cli`/`dhcptool` from `external/wpa_supplicant_8`,
+  which must be cloned at `-b android16-s2-release`)
+- `recovery/root/init.recovery.wifi.rc`: `sys.aera.wlan.up=1` trigger,
+  `vendor.exynos-wifi-sh` (driver bring-up) and `wpa_supplicant` services
+- `recovery/root/system/bin/exynos_wifi_init`: mounts `/vendor` if needed,
+  finds fw/nvram, insmods `cfg80211.ko` + `dhd.ko` (with explicit
+  `firmware_path`/`nvram_path` params), waits for `wlan0`
+- `recovery/root/system/bin/wpa_supplicant_wrapper`: waits for `wlan0`,
+  then `wpa_supplicant -Dnl80211 -iwlan0 -O/tmp/recovery/sockets`
+- `recovery/root/system/etc/wifi/wpa_supplicant.conf` (+ a ramdisk
+  fallback staged at `recovery/root/vendor/etc/wifi/` for AERA's
+  wlan.cpp config check)
+- `ueventd.rc`: `firmware_directories` includes `/vendor/etc/wifi`
+
+Still needed (kernel side, see
+`recovery/root/system/lib/modules/README.md`): the 5.15 tree ships no
+bcmdhd driver yet - port it (e.g. from a 5.15-era Samsung OSRC such as
+SM-S911B, or the SM-G980F 4.19 original) with `CONFIG_BCMDHD=m`, and drop
+the built `dhd.ko` (+ `cfg80211.ko` if `=m`) into
+`recovery/root/system/lib/modules/`, built against the same commit that
+produced `x1s/prebuilt/Image`. The DTS node (`samsung,brcm-wlan`,
+WLAN_EN gpb0-4) is already in place.
+
+Manual test from adb:
+
+```sh
+setprop sys.aera.wlan.up 1          # driver + supplicant come up
+getprop init.svc.wpa_supplicant     # running
+wpa_cli -p /tmp/recovery/sockets -i wlan0 scan
+wpa_cli -p /tmp/recovery/sockets -i wlan0 scan_results
+```
 
 ## Credits
 
