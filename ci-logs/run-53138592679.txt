@@ -1,8 +1,8 @@
-== Fri Jan  1 13:05:59 UTC 2027 run=53138592679 sha=9fef087433e5e9dd8439d2b6ae81b26429444d33
+== Fri Jan  1 13:08:01 UTC 2027 run=53138592679 sha=9fef087433e5e9dd8439d2b6ae81b26429444d33
                total        used        free      shared  buff/cache   available
-Mem:           15988       15557         171           9         259         123
-Swap:          28671       14336       14335
-/dev/root       146G  106G   40G  73% /
+Mem:           15988       12609        3013          10         366        3022
+Swap:          28671       11931       16740
+/dev/root       146G  109G   37G  75% /
 == oom/kill messages
 == last 250 lines of build.log
 fatal: not a git repository (or any of the parent directories): .git
@@ -163,4 +163,14 @@ Running globs...
 [ 97% 128/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong_build/obj/soong_build.a
 [ 98% 129/131] link /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong_build/obj/soong_build
 [ 99% 130/131] cp /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/soong_build
+[100% 131/131] analyzing Android.bp files and generating ninja file at /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/build.twrp_x1s.ninja
+Warning: Module 'CameraExtensionsProxy' depends on non-existing optional_uses_libs 'androidx.camera.extensions.impl'
+Warning: Module 'androidx.test.uiautomator_uiautomator' depends on non-existing optional_uses_libs 'com.android.extensions.xr'
+Warning: Module 'androidx.wear.compose_compose-foundation' depends on non-existing optional_uses_libs 'wear-sdk'
+Warning: Module 'androidx.wear_wear' depends on non-existing optional_uses_libs 'wear-sdk'
+Warning: Module 'androidx.wear.watchface_watchface-complications-data' depends on non-existing optional_uses_libs 'wear-sdk'
+Warning: Module 'androidx.wear.watchface_watchface-complications-data-source' depends on non-existing optional_uses_libs 'wear-sdk'
+Warning: Module 'androidx.wear.watchface_watchface' depends on non-existing optional_uses_libs 'wear-sdk'
+/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/build-twrp_x1s-cleanspec.ninja is missing, regenerating...
+fatal: not a git repository (or any of the parent directories): .git
 == out/error.log
