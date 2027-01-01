@@ -1,258 +1,258 @@
-== Fri Jan  1 09:39:09 UTC 2027 run=53116788628 sha=7771a8c6bdc962bdad2f4f50250b79fb049b44bb
+== Fri Jan  1 09:41:10 UTC 2027 run=53116788628 sha=7771a8c6bdc962bdad2f4f50250b79fb049b44bb
                total        used        free      shared  buff/cache   available
-Mem:           15988        8964        5460          12        1562        6664
-Swap:          28671         248       28423
-/dev/root       146G  110G   37G  76% /
+Mem:           15988        5878        2649          15        7460        9748
+Swap:          28671         229       28442
+/dev/root       146G  112G   34G  77% /
 == oom/kill messages
 == last 250 lines of build.log
-[ 38% 51/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong/pkg/android/soong.a
-[ 39% 52/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-android-allowlists/pkg/android/soong/android/allowlists.a
-[ 40% 53/131] write /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-cc/pkg/android/soong/cc.a.embedcfg
-[ 41% 54/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-remoteexec/pkg/android/soong/remoteexec.a
-[ 41% 55/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-response/pkg/android/soong/response.a
-[ 42% 56/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-shared/pkg/android/soong/shared.a
-[ 43% 57/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-starlark-format/pkg/android/soong/starlark_fmt.a
-[ 44% 58/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-android-soongconfig/pkg/android/soong/android/soongconfig.a
-[ 45% 59/131] create /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong_build/gen/plugin.go
-[ 45% 60/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-impl/pkg/google.golang.org/protobuf/internal/impl.a
-[ 46% 61/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-internal-filetype/pkg/google.golang.org/protobuf/internal/filetype.a
-[ 47% 62/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/golang-protobuf-runtime-protoimpl/pkg/google.golang.org/protobuf/runtime/protoimpl.a
-[ 48% 63/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-android_team_proto/pkg/android/soong/android/team_proto.a
-[ 48% 64/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/sbox_proto/pkg/android/soong/cmd/sbox/sbox_proto.a
-[ 49% 65/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-ui-metrics_proto/pkg/android/soong/ui/metrics/metrics_proto.a
-[ 50% 66/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-android/pkg/android/soong/android.a
-[ 51% 67/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/kernel-config-soong-rules/pkg/android/soong/kernel/configs.a
-[ 51% 68/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-aconfig/pkg/android/soong/aconfig.a
-[ 52% 69/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-aconfig-build_flags/pkg/android/soong/aconfig/build_flags.a
-[ 53% 70/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-aidl-library/pkg/android/soong/aidl_library.a
-[ 54% 71/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-bloaty/pkg/android/soong/bloaty.a
-[ 54% 72/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-cc-config/pkg/android/soong/cc/config.a
-[ 55% 73/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-ci-tests/pkg/android/soong/ci_tests.a
-[ 56% 74/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-compliance/pkg/android/soong/compliance.a
-[ 57% 75/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-dexpreopt/pkg/android/soong/dexpreopt.a
-[ 58% 76/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-etc/pkg/android/soong/etc.a
-[ 58% 77/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-fuzz/pkg/android/soong/fuzz.a
-[ 59% 78/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-golang/pkg/android/soong/golang.a
-[ 60% 79/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-genrule/pkg/android/soong/genrule.a
-[ 61% 80/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-icu/pkg/android/soong/icu.a
-[ 61% 81/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-fs_config/pkg/android/soong/fs_config.a
-[ 62% 82/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-java-config/pkg/android/soong/java/config.a
-[ 63% 83/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-java-config-error_prone/pkg/android/soong/java/config/error_prone.a
-[ 64% 84/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-libchrome/pkg/android/soong/external/libchrome.a
-[ 64% 85/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-phony/pkg/android/soong/phony.a
-[ 65% 86/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-provenance/pkg/android/soong/provenance.a
-[ 66% 87/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-rust-config/pkg/android/soong/rust/config.a
-[ 67% 88/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-snapshot/pkg/android/soong/snapshot.a
-[ 67% 89/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-tradefed/pkg/android/soong/tradefed.a
-[ 68% 90/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-twrp-generator/pkg/twrp/soong/generator.a
-[ 69% 91/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-xml/pkg/android/soong/xml.a
-[ 70% 92/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-cc/pkg/android/soong/cc.a
-[ 70% 93/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-aera_host_defaults/pkg/bootable/recovery/aeraui/build.a
-[ 71% 94/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-android-sdk/pkg/android/soong/android_sdk.a
-[ 72% 95/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-bpf/pkg/android/soong/bpf.a
-[ 73% 96/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-clang/pkg/android/soong/external/clang.a
-[ 74% 97/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-kernel/pkg/android/soong/kernel.a
-[ 74% 98/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-clang-prebuilts/pkg/android/soong/prebuilts/clang/host/linux-x86/clangprebuilts.a
-[ 75% 99/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-libaosprecovery_defaults/pkg/bootable/recovery/libaosprecovery.a
-[ 76% 100/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-libbpf/pkg/android/soong/bpf/libbpf.a
-[ 77% 101/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-libminuitwrp_defaults/pkg/bootable/recovery/minuitwrp.a
-[ 77% 102/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-linkerconfig/pkg/android/soong/linkerconfig.a
-[ 78% 103/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-llvm/pkg/android/soong/external/llvm.a
-[ 79% 104/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-noto-fonts/pkg/android/soong/external/noto-fonts.a
-[ 80% 105/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-python/pkg/android/soong/python.a
-[ 80% 106/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-rust/pkg/android/soong/rust.a
-[ 81% 107/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-rust-prebuilts/pkg/android/soong/prebuilts/rust/rustprebuilts.a
-[ 82% 108/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-vold_defaults/pkg/system/vold.a
-[ 83% 109/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-java/pkg/android/soong/java.a
-[ 83% 110/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/hidl-soong-rules/pkg/android/soong/hidl.a
-[ 84% 111/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/aidl-soong-rules/pkg/android/soong/aidl.a
-[ 85% 112/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-aconfig-codegen/pkg/android/soong/aconfig/codegen.a
-[ 86% 113/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-api/pkg/android/soong/api.a
-[ 87% 114/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-csuite/pkg/android/soong/csuite.a
-[ 87% 115/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-sh/pkg/android/soong/sh.a
-[ 88% 116/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-filesystem/pkg/android/soong/filesystem.a
-[ 89% 117/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-suite-harness/pkg/android/soong/tradefed/suite_harness.a
-[ 90% 118/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-fsgen/pkg/android/soong/fsgen.a
-[ 90% 119/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-sysprop/pkg/android/soong/sysprop.a
-[ 91% 120/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-apex/pkg/android/soong/apex.a
-[ 92% 121/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-art/pkg/android/soong/art.a
-[ 93% 122/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-selinux/pkg/android/soong/selinux.a
-[ 93% 123/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-systemfeatures/pkg/android/soong/systemfeatures.a
-[ 94% 124/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-sdk/pkg/android/soong/sdk.a
-[ 95% 125/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong-tradefed-modules/pkg/android/soong/tradefed_modules.a
-[ 96% 126/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/vintf-compatibility-matrix-soong-rules/pkg/android/soong/vintf-compatibility-matrix.a
-[ 96% 127/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/xsdc-soong-rules/pkg/android/soong/xsdc.a
-[ 97% 128/131] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong_build/obj/soong_build.a
-[ 98% 129/131] link /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/soong_build/obj/soong_build
-[ 99% 130/131] cp /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/soong_build
-[100% 131/131] analyzing Android.bp files and generating ninja file at /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/build.twrp_x1s.ninja
-Warning: Module 'CameraExtensionsProxy' depends on non-existing optional_uses_libs 'androidx.camera.extensions.impl'
-Warning: Module 'androidx.test.uiautomator_uiautomator' depends on non-existing optional_uses_libs 'com.android.extensions.xr'
-Warning: Module 'androidx.wear_wear' depends on non-existing optional_uses_libs 'wear-sdk'
-Warning: Module 'androidx.wear.compose_compose-foundation' depends on non-existing optional_uses_libs 'wear-sdk'
-Warning: Module 'androidx.wear.watchface_watchface-complications-data' depends on non-existing optional_uses_libs 'wear-sdk'
-Warning: Module 'androidx.wear.watchface_watchface' depends on non-existing optional_uses_libs 'wear-sdk'
-Warning: Module 'androidx.wear.watchface_watchface-complications-data-source' depends on non-existing optional_uses_libs 'wear-sdk'
-/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/build-twrp_x1s-cleanspec.ninja is missing, regenerating...
-fatal: not a git repository (or any of the parent directories): .git
-/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/build-twrp_x1s.ninja is missing, regenerating...
-[100% 132/132] initializing legacy Make module parser ...
-fatal: not a git repository (or any of the parent directories): .git
-[ 91% 133/145] including /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/installs-twrp_x1s.mk ...
-[ 92% 134/145] including /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/Android-twrp_x1s.mk ...
-[ 93% 135/145] including build/make/target/board/android-info.mk ...
-[ 93% 136/145] including art/Android.mk ...
-[ 94% 137/145] including bootable/recovery/Android.mk ...
-bootable/recovery/aera_build.mk:687: warning: "OF_MISCELLANEOUS_ROOT_DIRECTORY" is used. This is EXPERIMENTAL. Ensure that "/sdcard" will ALWAYS be accessible on the device
-bootable/recovery/aera_build.mk:782: warning: 'BOARD_BOOT_HEADER_VERSION' is not set. Defaulting to v1
-warning: Not a git repository. Use --no-index to compare two paths outside a working tree
-usage: git diff --no-index [<options>] <path> <path> [<pathspec>...]
-
-Diff output format options
-    -p, --patch           generate patch
-    -s, --no-patch        suppress diff output
-    -u                    generate patch
-    -U, --unified[=<n>]   generate diffs with <n> lines context
-    -W, --[no-]function-context
-                          generate diffs with <n> lines context
-    --raw                 generate the diff in raw format
-    --patch-with-raw      synonym for '-p --raw'
-    --patch-with-stat     synonym for '-p --stat'
-    --numstat             machine friendly --stat
-    --shortstat           output only the last line of --stat
-    -X, --dirstat[=<param1>,<param2>...]
-                          output the distribution of relative amount of changes for each sub-directory
-    --cumulative          synonym for --dirstat=cumulative
-    --dirstat-by-file[=<param1>,<param2>...]
-                          synonym for --dirstat=files,<param1>,<param2>...
-    --check               warn if changes introduce conflict markers or whitespace errors
-    --summary             condensed summary such as creations, renames and mode changes
-    --name-only           show only names of changed files
-    --name-status         show only names and status of changed files
-    --stat[=<width>[,<name-width>[,<count>]]]
-                          generate diffstat
-    --stat-width <width>  generate diffstat with a given width
-    --stat-name-width <width>
-                          generate diffstat with a given name width
-    --stat-graph-width <width>
-                          generate diffstat with a given graph width
-    --stat-count <count>  generate diffstat with limited lines
-    --[no-]compact-summary
-                          generate compact summary in diffstat
-    --binary              output a binary diff that can be applied
-    --[no-]full-index     show full pre- and post-image object names on the "index" lines
-    --[no-]color[=<when>] show colored diff
-    --ws-error-highlight <kind>
-                          highlight whitespace errors in the 'context', 'old' or 'new' lines in the diff
-    -z                    do not munge pathnames and use NULs as output field terminators in --raw or --numstat
-    --[no-]abbrev[=<n>]   use <n> digits to display object names
-    --src-prefix <prefix> show the given source prefix instead of "a/"
-    --dst-prefix <prefix> show the given destination prefix instead of "b/"
-    --line-prefix <prefix>
-                          prepend an additional prefix to every line of output
-    --no-prefix           do not show any source or destination prefix
-    --default-prefix      use default prefixes a/ and b/
-    --inter-hunk-context <n>
-                          show context between diff hunks up to the specified number of lines
-    --output-indicator-new <char>
-                          specify the character to indicate a new line instead of '+'
-    --output-indicator-old <char>
-                          specify the character to indicate an old line instead of '-'
-    --output-indicator-context <char>
-                          specify the character to indicate a context instead of ' '
-
-Diff rename options
-    -B, --break-rewrites[=<n>[/<m>]]
-                          break complete rewrite changes into pairs of delete and create
-    -M, --find-renames[=<n>]
-                          detect renames
-    -D, --irreversible-delete
-                          omit the preimage for deletes
-    -C, --find-copies[=<n>]
-                          detect copies
-    --[no-]find-copies-harder
-                          use unmodified files as source to find copies
-    --no-renames          disable rename detection
-    --[no-]rename-empty   use empty blobs as rename source
-    --[no-]follow         continue listing the history of a file beyond renames
-    -l <n>                limit to cheap rename/copy detection if the number of rename/copy targets exceeds this value
-
-Diff algorithm options
-    --minimal             produce the smallest possible diff
-    -w, --ignore-all-space
-                          ignore whitespace when comparing lines
-    -b, --ignore-space-change
-                          ignore changes in amount of whitespace
-    --ignore-space-at-eol ignore changes in whitespace at EOL
-    --ignore-cr-at-eol    ignore carrier-return at the end of line
-    --ignore-blank-lines  ignore changes whose lines are all blank
-    -I, --[no-]ignore-matching-lines <regex>
-                          ignore changes whose all lines match <regex>
-    --[no-]indent-heuristic
-                          heuristic to shift diff hunk boundaries for easy reading
-    --patience            generate diff using the "patience diff" algorithm
-    --histogram           generate diff using the "histogram diff" algorithm
-    --diff-algorithm <algorithm>
-                          choose a diff algorithm
-    --anchored <text>     generate diff using the "anchored diff" algorithm
-    --word-diff[=<mode>]  show word diff, using <mode> to delimit changed words
-    --word-diff-regex <regex>
-                          use <regex> to decide what a word is
-    --color-words[=<regex>]
-                          equivalent to --word-diff=color --word-diff-regex=<regex>
-    --[no-]color-moved[=<mode>]
-                          moved lines of code are colored differently
-    --[no-]color-moved-ws <mode>
-                          how white spaces are ignored in --color-moved
-
-Other diff options
-    --[no-]relative[=<prefix>]
-                          when run from subdir, exclude changes outside and show relative paths
-    -a, --[no-]text       treat all files as text
-    -R                    swap two inputs, reverse the diff
-    --[no-]exit-code      exit with 1 if there were differences, 0 otherwise
-    --[no-]quiet          disable all output of the program
-    --[no-]ext-diff       allow an external diff helper to be executed
-    --[no-]textconv       run external text conversion filters when comparing binary files
-    --ignore-submodules[=<when>]
-                          ignore changes to submodules in the diff generation
-    --submodule[=<format>]
-                          specify how differences in submodules are shown
-    --ita-invisible-in-index
-                          hide 'git add -N' entries from the index
-    --ita-visible-in-index
-                          treat 'git add -N' entries as real in the index
-    -S <string>           look for differences that change the number of occurrences of the specified string
-    -G <regex>            look for differences that change the number of occurrences of the specified regex
-    --pickaxe-all         show all changes in the changeset with -S or -G
-    --pickaxe-regex       treat <string> in -S as extended POSIX regular expression
-    -O <file>             control the order in which files appear in the output
-    --rotate-to <path>    show the change in the specified path first
-    --skip-to <path>      skip the output to the specified path
-    --find-object <object-id>
-                          look for differences that change the number of occurrences of the specified object
-    --diff-filter [(A|C|D|M|R|T|U|X|B)...[*]]
-                          select files by diff type
-    --max-depth <depth>   maximum tree depth to recurse
-    --output <file>       output to a specific file
-
-bootable/recovery/prebuilt/Android.mk:486: warning: vendor_hw:  bootable/recovery/prebuilt/relink.sh /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/vendor/bin/hw 
-bootable/recovery/orscmd/../aera_build.mk:687: warning: "OF_MISCELLANEOUS_ROOT_DIRECTORY" is used. This is EXPERIMENTAL. Ensure that "/sdcard" will ALWAYS be accessible on the device
-bootable/recovery/orscmd/../aera_build.mk:782: warning: 'BOARD_BOOT_HEADER_VERSION' is not set. Defaulting to v1
-[ 95% 138/145] including device/qcom/twrp-common/Android.mk ...
-[ 95% 139/145] including device/samsung/exynos990/Android.mk ...
-[ 96% 140/145] including external/magisk-prebuilt/Android.mk ...
-[ 97% 141/145] including hardware/qcom/wlan/Android.mk ...
-[ 97% 142/145] including vendor/twrp/Android.mk ...
-[ 98% 143/145] including /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/late-twrp_x1s.mk ...
-[ 99% 144/145] finishing legacy Make module parsing ...
-build/make/core/tasks/tools/compatibility.mk:75: warning: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/framework/catbox-tradefed.jar has no license metadata
-build/make/core/tasks/tools/compatibility.mk:75: warning: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/framework/catbox-tradefed-tests.jar has no license metadata
-build/make/core/tasks/tools/compatibility.mk:75: warning: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/catbox-tradefed has no license metadata
-build/make/core/tasks/tools/compatibility.mk:75: warning: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/test-utils-script has no license metadata
-build/make/core/tasks/tools/compatibility.mk:75: warning: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/framework/catbox-report-lib.jar has no license metadata
-build/make/core/tasks/tools/compatibility.mk:75: warning: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/test-utils-script has no license metadata
-build/make/core/tasks/tools/compatibility.mk:75: warning: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/test-utils-script has no license metadata
-build/make/core/tasks/tools/compatibility.mk:75: warning: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/test-utils-script has no license metadata
-build/make/core/tasks/tools/compatibility.mk:75: warning: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/test-utils-script has no license metadata
+[  4% 1004/24722] //system/libbase:libbase clang++ parsenetaddress.cpp (priority: 51)
+[  4% 1005/24722] //system/libbase:libbase clang++ posix_strerror_r.cpp (priority: 51)
+[  4% 1006/24722] //system/libbase:libbase clang++ process.cpp (priority: 51)
+[  4% 1007/24722] //system/libbase:libbase clang++ properties.cpp (priority: 51)
+[  4% 1008/24722] //system/libbase:libbase clang++ result.cpp (priority: 51)
+[  4% 1009/24722] //system/libbase:libbase clang++ stringprintf.cpp (priority: 51)
+[  4% 1010/24722] //system/libbase:libbase clang++ strings.cpp (priority: 51)
+[  4% 1011/24722] //system/libbase:libbase clang++ threads.cpp (priority: 51)
+[  4% 1012/24722] //system/libbase:libbase clang++ test_utils.cpp (priority: 51)
+[  4% 1013/24722] //system/libbase:libbase clang++ errors_unix.cpp (priority: 51)
+[  4% 1014/24722] //bionic/libdl:libdl_android generate stubs libdl_android.map.txt (priority: 51)
+[  4% 1015/24722] //system/logging/liblog:liblog generate toc liblog.so (priority: 51)
+[  4% 1016/24722] //external/rust/android-crates-io/crates/serde:libserde rustc src/lib.rs (priority: 51)
+[  4% 1017/24722] //external/rust/android-crates-io/crates/thiserror:libthiserror rustc src/lib.rs (priority: 51)
+[  4% 1018/24722] Install: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/dep_fixer (priority: 50)
+[  4% 1019/24722] Install: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/aprotoc (priority: 50)
+[  4% 1020/24722] //system/tools/aidl:libaidl-common lex aidl_language_l.ll [linux_glibc] (priority: 50)
+[  4% 1021/24722] //system/libbase:libbase link libbase.so (priority: 50)
+[  4% 1022/24722] //external/rust/android-crates-io/crates/bytes:libbytes rustc src/lib.rs (priority: 50)
+[  4% 1023/24722] //bionic/libdl:libdl_android clang stub.c (priority: 50)
+[  4% 1024/24722] //external/rust/android-crates-io/crates/once_cell:libonce_cell rustc src/lib.rs (priority: 50)
+[  4% 1025/24722] //external/rust/android-crates-io/crates/protobuf:libprotobuf cp out (priority: 50)
+[  4% 1026/24722] //external/rust/android-crates-io/crates/protobuf-support:libprotobuf_support rustc src/lib.rs (priority: 50)
+[  4% 1027/24722] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/bssl_ar/linux_glibc_x86_64/pkg/boringssl.googlesource.com/boringssl/util/ar.a (priority: 49)
+[  4% 1028/24722] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/bssl_fipscommon/linux_glibc_x86_64/pkg/boringssl.googlesource.com/boringssl/util/fipstools/fipscommon.a (priority: 49)
+[  4% 1029/24722] //external/fmtlib:fmtlib clang++ src/format.cc [linux_glibc] (priority: 49)
+[  4% 1030/24722] //system/tools/aidl:libaidl-common clang++ aidl_checkapi.cpp [linux_glibc] (priority: 49)
+[  4% 1031/24722] //system/tools/aidl:libaidl-common clang++ aidl_const_expressions.cpp [linux_glibc] (priority: 49)
+[  4% 1032/24722] //system/tools/aidl:libaidl-common clang++ aidl_dumpapi.cpp [linux_glibc] (priority: 49)
+[  4% 1033/24722] //system/tools/aidl:libaidl-common clang++ lex/system/tools/aidl/aidl_language_l.cpp [linux_glibc] (priority: 49)
+[  4% 1034/24722] //system/tools/aidl:libaidl-common clang++ yacc/system/tools/aidl/aidl_language_y.cpp [linux_glibc] (priority: 49)
+[  4% 1035/24722] //system/tools/aidl:libaidl-common clang++ aidl_language.cpp [linux_glibc] (priority: 49)
+[  4% 1036/24722] //system/tools/aidl:libaidl-common clang++ aidl_to_common.cpp [linux_glibc] (priority: 49)
+[  4% 1037/24722] //system/tools/aidl:libaidl-common clang++ aidl_to_cpp_common.cpp [linux_glibc] (priority: 49)
+[  4% 1038/24722] //system/tools/aidl:libaidl-common clang++ aidl_to_cpp.cpp [linux_glibc] (priority: 49)
+[  4% 1039/24722] //system/tools/aidl:libaidl-common clang++ aidl_to_java.cpp [linux_glibc] (priority: 49)
+[  4% 1040/24722] //system/tools/aidl:libaidl-common clang++ aidl_to_ndk.cpp [linux_glibc] (priority: 49)
+[  4% 1041/24722] //system/tools/aidl:libaidl-common clang++ aidl_to_rust.cpp [linux_glibc] (priority: 49)
+[  4% 1042/24722] //system/tools/aidl:libaidl-common clang++ aidl_typenames.cpp [linux_glibc] (priority: 49)
+[  4% 1043/24722] //system/tools/aidl:libaidl-common clang++ aidl.cpp [linux_glibc] (priority: 49)
+[  4% 1044/24722] //system/tools/aidl:libaidl-common clang++ ast_java.cpp [linux_glibc] (priority: 49)
+[  4% 1045/24722] //system/tools/aidl:libaidl-common clang++ check_valid.cpp [linux_glibc] (priority: 49)
+[  4% 1046/24722] //system/tools/aidl:libaidl-common clang++ code_writer.cpp [linux_glibc] (priority: 49)
+[  4% 1047/24722] //system/tools/aidl:libaidl-common clang++ comments.cpp [linux_glibc] (priority: 49)
+[  4% 1048/24722] //system/tools/aidl:libaidl-common clang++ diagnostics.cpp [linux_glibc] (priority: 49)
+[  4% 1049/24722] //system/tools/aidl:libaidl-common clang++ generate_aidl_mappings.cpp [linux_glibc] (priority: 49)
+[  4% 1050/24722] //system/tools/aidl:libaidl-common clang++ generate_cpp.cpp [linux_glibc] (priority: 49)
+[  4% 1051/24722] //system/tools/aidl:libaidl-common clang++ generate_cpp_analyzer.cpp [linux_glibc] (priority: 49)
+[  4% 1052/24722] //system/tools/aidl:libaidl-common clang++ generate_java_binder.cpp [linux_glibc] (priority: 49)
+[  4% 1053/24722] //system/tools/aidl:libaidl-common clang++ generate_java.cpp [linux_glibc] (priority: 49)
+[  4% 1054/24722] //system/tools/aidl:libaidl-common clang++ generate_ndk.cpp [linux_glibc] (priority: 49)
+[  4% 1055/24722] //system/tools/aidl:libaidl-common clang++ generate_rust.cpp [linux_glibc] (priority: 49)
+[  4% 1056/24722] //system/tools/aidl:libaidl-common clang++ import_resolver.cpp [linux_glibc] (priority: 49)
+[  4% 1057/24722] //system/tools/aidl:libaidl-common clang++ io_delegate.cpp [linux_glibc] (priority: 49)
+[  4% 1058/24722] //system/tools/aidl:libaidl-common clang++ location.cpp [linux_glibc] (priority: 49)
+[  4% 1059/24722] //system/tools/aidl:libaidl-common clang++ logging.cpp [linux_glibc] (priority: 49)
+[  4% 1060/24722] //system/tools/aidl:libaidl-common clang++ options.cpp [linux_glibc] (priority: 49)
+[  4% 1061/24722] //system/tools/aidl:libaidl-common clang++ parser.cpp [linux_glibc] (priority: 49)
+[  4% 1062/24722] //system/tools/aidl:libaidl-common clang++ permission.cpp [linux_glibc] (priority: 49)
+[  4% 1063/24722] //system/tools/aidl:libaidl-common clang++ preprocess.cpp [linux_glibc] (priority: 49)
+[  4% 1064/24722] //system/apex/proto:libapex_manifest_rs raw mod_apex_manifest.rs (priority: 49)
+[  4% 1065/24722] //bionic/libc/async_safe:libasync_safe clang++ async_safe_log.cpp (priority: 49)
+[  4% 1066/24722] //system/libbase:libbase strip libbase.so (priority: 49)
+[  4% 1067/24722] //system/libbase:libbase clang++ abi_compatibility.cpp [linux_glibc] (priority: 49)
+[  4% 1068/24722] //system/libbase:libbase clang++ chrono_utils.cpp [linux_glibc] (priority: 49)
+[  4% 1069/24722] //system/libbase:libbase clang++ cmsg.cpp [linux_glibc] (priority: 49)
+[  4% 1070/24722] //system/libbase:libbase clang++ file.cpp [linux_glibc] (priority: 49)
+[  4% 1071/24722] //system/libbase:libbase clang++ hex.cpp [linux_glibc] (priority: 49)
+[  4% 1072/24722] //system/libbase:libbase clang++ logging.cpp [linux_glibc] (priority: 49)
+[  4% 1073/24722] //system/libbase:libbase clang++ mapped_file.cpp [linux_glibc] (priority: 49)
+[  4% 1074/24722] //system/libbase:libbase clang++ parsebool.cpp [linux_glibc] (priority: 49)
+[  4% 1075/24722] //system/libbase:libbase clang++ parsenetaddress.cpp [linux_glibc] (priority: 49)
+[  4% 1076/24722] //system/libbase:libbase clang++ posix_strerror_r.cpp [linux_glibc] (priority: 49)
+[  4% 1077/24722] //system/libbase:libbase clang++ process.cpp [linux_glibc] (priority: 49)
+[  4% 1078/24722] //system/libbase:libbase clang++ properties.cpp [linux_glibc] (priority: 49)
+[  4% 1079/24722] //system/libbase:libbase clang++ result.cpp [linux_glibc] (priority: 49)
+[  4% 1080/24722] //system/libbase:libbase clang++ stringprintf.cpp [linux_glibc] (priority: 49)
+[  4% 1081/24722] //system/libbase:libbase clang++ strings.cpp [linux_glibc] (priority: 49)
+[  4% 1082/24722] //system/libbase:libbase clang++ threads.cpp [linux_glibc] (priority: 49)
+[  4% 1083/24722] //system/libbase:libbase clang++ test_utils.cpp [linux_glibc] (priority: 49)
+[  4% 1084/24722] //system/libbase:libbase clang++ errors_unix.cpp [linux_glibc] (priority: 49)
+[  4% 1085/24722] //system/core/libcutils:libcutils_sockets clang++ sockets.cpp (priority: 49)
+[  4% 1086/24722] //system/core/libcutils:libcutils_sockets clang++ android_get_control_file.cpp (priority: 49)
+[  4% 1087/24722] //system/core/libcutils:libcutils_sockets clang++ socket_inaddr_any_server_unix.cpp (priority: 49)
+[  4% 1088/24722] //system/core/libcutils:libcutils_sockets clang++ socket_local_client_unix.cpp (priority: 49)
+[  4% 1089/24722] //system/core/libcutils:libcutils_sockets clang++ socket_local_server_unix.cpp (priority: 49)
+[  4% 1090/24722] //system/core/libcutils:libcutils_sockets clang++ socket_network_client_unix.cpp (priority: 49)
+[  4% 1091/24722] //system/core/libcutils:libcutils_sockets clang++ sockets_unix.cpp (priority: 49)
+[  4% 1092/24722] //bionic/libdl:libdl_android link libdl_android.so (priority: 49)
+[  4% 1093/24722] //external/googletest/googletest:libgtest clang++ src/gtest-all.cc [linux_glibc] (priority: 49)
+[  4% 1094/24722] //system/tools/hidl:libhidl-gen-ast raw yacc.sbox.textproto [linux_glibc] (priority: 49)
+[  4% 1095/24722] //external/rust/android-crates-io/crates/protobuf:libprotobuf rustc src/lib.rs [linux_glibc] (priority: 55)
+[  4% 1096/24722] //external/rust/android-crates-io/crates/protobuf-parse:libprotobuf_parse rustc src/lib.rs [linux_glibc] (priority: 54)
+[  4% 1097/24722] //external/rust/android-crates-io/crates/protobuf:libprotobuf rustc src/lib.rs (priority: 49)
+[  4% 1098/24722] //system/tools/aidl:aidl-cpp clang++ main.cpp [linux_glibc] (priority: 48)
+[  4% 1099/24722] //external/boringssl:bcm_object clang++ src/crypto/fipsmodule/bcm.cc (priority: 48)
+[  4% 1100/24722] compile /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/bssl_inject_hash/linux_glibc_x86_64/obj/bssl_inject_hash.a (priority: 48)
+[  4% 1101/24722] //system/tools/aidl:libaidl-common static link libaidl-common.a [linux_glibc] (priority: 48)
+[  4% 1102/24722] //bionic/libc/async_safe:libasync_safe static link libasync_safe.a (priority: 48)
+[  4% 1103/24722] //system/libbase:libbase generate toc libbase.so (priority: 48)
+[  4% 1104/24722] //system/libbase:libbase static link libbase.a [linux_glibc] (priority: 48)
+[  4% 1105/24722] //system/core/libcutils:libcutils clang++ config_utils.cpp (priority: 48)
+[  4% 1106/24722] //system/core/libcutils:libcutils clang++ iosched_policy.cpp (priority: 48)
+[  4% 1107/24722] //system/core/libcutils:libcutils clang++ load_file.cpp (priority: 48)
+[  4% 1108/24722] //system/core/libcutils:libcutils clang++ native_handle.cpp (priority: 48)
+[  4% 1109/24722] //system/core/libcutils:libcutils clang++ properties.cpp (priority: 48)
+[  4% 1110/24722] //system/core/libcutils:libcutils clang++ record_stream.cpp (priority: 48)
+[  4% 1111/24722] //system/core/libcutils:libcutils clang strlcpy.c (priority: 48)
+[  4% 1112/24722] //system/core/libcutils:libcutils clang++ canned_fs_config.cpp (priority: 48)
+[  4% 1113/24722] //system/core/libcutils:libcutils clang++ fs_config.cpp (priority: 48)
+[  4% 1114/24722] //system/core/libcutils:libcutils clang++ fs.cpp (priority: 48)
+[  4% 1115/24722] //system/core/libcutils:libcutils clang++ hashmap.cpp (priority: 48)
+[  4% 1116/24722] //system/core/libcutils:libcutils clang++ multiuser.cpp (priority: 48)
+[  4% 1117/24722] //system/core/libcutils:libcutils clang++ str_parms.cpp (priority: 48)
+[  4% 1118/24722] //system/core/libcutils:libcutils clang++ android_reboot.cpp (priority: 48)
+[  4% 1119/24722] //system/core/libcutils:libcutils clang++ ashmem-dev.cpp (priority: 48)
+[  4% 1120/24722] //system/core/libcutils:libcutils clang++ klog.cpp (priority: 48)
+[  4% 1121/24722] //system/core/libcutils:libcutils clang++ partition_utils.cpp (priority: 48)
+[  4% 1122/24722] //system/core/libcutils:libcutils clang++ qtaguid.cpp (priority: 48)
+[  4% 1123/24722] //system/core/libcutils:libcutils clang++ trace-dev.cpp (priority: 48)
+[  4% 1124/24722] //system/core/libcutils:libcutils clang++ uevent.cpp (priority: 48)
+[  4% 1125/24722] //system/core/libcutils:libcutils clang arch-arm64/android_memset.S (priority: 48)
+[  4% 1126/24722] //system/core/libcutils:libcutils_sockets static link libcutils_sockets.a (priority: 48)
+[  4% 1127/24722] //bionic/libdl:libdl_android generate toc libdl_android.so (priority: 48)
+[  4% 1128/24722] //external/googletest/googletest:libgtest static link libgtest.a [linux_glibc] (priority: 48)
+[  4% 1129/24722] //system/tools/hidl:libhidl-gen-ast gen yacc [linux_glibc] (priority: 48)
+[  4% 1130/24722] //system/core/libvndksupport:libvndksupport clang++ linker.cpp (priority: 48)
+[  4% 1131/24722] //system/tools/aidl:aidl-cpp link aidl-cpp [linux_glibc] (priority: 47)
+[  4% 1132/24722] //external/boringssl:bcm_object link bcm_object.o (priority: 47)
+[  4% 1133/24722] //external/boringssl:bcm_object clang++ src/crypto/fipsmodule/bcm.cc [linux_glibc] (priority: 47)
+[  4% 1134/24722] link /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/bssl_inject_hash/linux_glibc_x86_64/obj/bssl_inject_hash (priority: 47)
+[  4% 1135/24722] //system/core/libcutils:libcutils link libcutils.so (priority: 47)
+[  4% 1136/24722] //system/tools/hidl:libhidl-gen-ast lex hidl-gen_l.ll [linux_glibc] (priority: 47)
+[  4% 1137/24722] //system/core/libvndksupport:libvndksupport link libvndksupport.so (priority: 47)
+[  4% 1138/24722] host Prebuilt: bssl_inject_hash (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/obj/EXECUTABLES/bssl_inject_hash_intermediates/bssl_inject_hash) (priority: 46)
+[  4% 1139/24722] host Prebuilt: aidl-cpp (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/obj/EXECUTABLES/aidl-cpp_intermediates/aidl-cpp) (priority: 46)
+[  4% 1140/24722] //external/boringssl:bcm_object remove addrsig bcm_object.o (priority: 46)
+[  4% 1141/24722] cp /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/.intermediates/external/boringssl/bcm_object/linux_glibc_x86_64/bcm_object.o (priority: 46)
+[  4% 1142/24722] //system/apex/libs/libapexsupport:libapexsupport raw librustlibs.rs (priority: 46)
+[  4% 1143/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_bitstr.cc (priority: 46)
+[  4% 1144/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_bool.cc (priority: 46)
+[  4% 1145/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_d2i_fp.cc (priority: 46)
+[  4% 1146/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_dup.cc (priority: 46)
+[  4% 1147/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_gentm.cc (priority: 46)
+[  4% 1148/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_i2d_fp.cc (priority: 46)
+[  4% 1149/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_int.cc (priority: 46)
+[  4% 1150/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_mbstr.cc (priority: 46)
+[  4% 1151/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_object.cc (priority: 46)
+[  4% 1152/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_octet.cc (priority: 46)
+[  4% 1153/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_strex.cc (priority: 46)
+[  4% 1154/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_strnid.cc (priority: 46)
+[  4% 1155/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_time.cc (priority: 46)
+[  4% 1156/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_type.cc (priority: 46)
+[  4% 1157/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_utctm.cc (priority: 46)
+[  4% 1158/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/asn1_lib.cc (priority: 46)
+[  4% 1159/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/asn1_par.cc (priority: 46)
+[  4% 1160/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/asn_pack.cc (priority: 46)
+[  4% 1161/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/f_int.cc (priority: 46)
+[  4% 1162/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/f_string.cc (priority: 46)
+[  4% 1163/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/posix_time.cc (priority: 46)
+[  4% 1164/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/tasn_dec.cc (priority: 46)
+[  4% 1165/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/tasn_enc.cc (priority: 46)
+[  4% 1166/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/tasn_fre.cc (priority: 46)
+[  4% 1167/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/tasn_new.cc (priority: 46)
+[  4% 1168/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/tasn_typ.cc (priority: 46)
+[  4% 1169/24722] //external/boringssl:libcrypto clang++ src/crypto/asn1/tasn_utl.cc (priority: 46)
+[  4% 1170/24722] //external/boringssl:libcrypto clang++ src/crypto/base64/base64.cc (priority: 46)
+[  4% 1171/24722] //external/boringssl:libcrypto clang++ src/crypto/bio/bio.cc (priority: 46)
+[  4% 1172/24722] //external/boringssl:libcrypto clang++ src/crypto/bio/bio_mem.cc (priority: 46)
+[  4% 1173/24722] //external/boringssl:libcrypto clang++ src/crypto/bio/connect.cc (priority: 46)
+[  4% 1174/24722] //external/boringssl:libcrypto clang++ src/crypto/bio/errno.cc (priority: 46)
+[  4% 1175/24722] //external/boringssl:libcrypto clang++ src/crypto/bio/fd.cc (priority: 46)
+[  4% 1176/24722] //external/boringssl:libcrypto clang++ src/crypto/bio/file.cc (priority: 46)
+[  4% 1177/24722] //external/boringssl:libcrypto clang++ src/crypto/bio/hexdump.cc (priority: 46)
+[  4% 1178/24722] //external/boringssl:libcrypto clang++ src/crypto/bio/pair.cc (priority: 46)
+[  4% 1179/24722] //external/boringssl:libcrypto clang++ src/crypto/bio/printf.cc (priority: 46)
+[  4% 1180/24722] //external/boringssl:libcrypto clang++ src/crypto/bio/socket.cc (priority: 46)
+[  4% 1181/24722] //external/boringssl:libcrypto clang++ src/crypto/bio/socket_helper.cc (priority: 46)
+[  4% 1182/24722] //external/boringssl:libcrypto clang++ src/crypto/blake2/blake2.cc (priority: 46)
+[  4% 1183/24722] //external/boringssl:libcrypto clang++ src/crypto/bn_extra/bn_asn1.cc (priority: 46)
+[  4% 1184/24722] //external/boringssl:libcrypto clang++ src/crypto/bn_extra/convert.cc (priority: 46)
+[  4% 1185/24722] //external/boringssl:libcrypto clang++ src/crypto/buf/buf.cc (priority: 46)
+[  4% 1186/24722] //external/boringssl:libcrypto clang++ src/crypto/bytestring/asn1_compat.cc (priority: 46)
+[  4% 1187/24722] //external/boringssl:libcrypto clang++ src/crypto/bytestring/ber.cc (priority: 46)
+[  4% 1188/24722] //external/boringssl:libcrypto clang++ src/crypto/bytestring/cbb.cc (priority: 46)
+[  4% 1189/24722] //external/boringssl:libcrypto clang++ src/crypto/bytestring/cbs.cc (priority: 46)
+[  4% 1190/24722] //external/boringssl:libcrypto clang++ src/crypto/bytestring/unicode.cc (priority: 46)
+[  4% 1191/24722] //external/boringssl:libcrypto clang++ src/crypto/chacha/chacha.cc (priority: 46)
+[  4% 1192/24722] //external/boringssl:libcrypto clang++ src/crypto/cipher_extra/cipher_extra.cc (priority: 46)
+[  4% 1193/24722] //external/boringssl:libcrypto clang++ src/crypto/cipher_extra/derive_key.cc (priority: 46)
+[  4% 1194/24722] //external/boringssl:libcrypto clang++ src/crypto/cipher_extra/e_aesctrhmac.cc (priority: 46)
+[  4% 1195/24722] //external/boringssl:libcrypto clang++ src/crypto/cipher_extra/e_aesgcmsiv.cc (priority: 46)
+[  4% 1196/24722] //external/boringssl:libcrypto clang++ src/crypto/cipher_extra/e_chacha20poly1305.cc (priority: 46)
+[  4% 1197/24722] //external/boringssl:libcrypto clang++ src/crypto/cipher_extra/e_des.cc (priority: 46)
+[  4% 1198/24722] //external/boringssl:libcrypto clang++ src/crypto/cipher_extra/e_null.cc (priority: 46)
+[  4% 1199/24722] //external/boringssl:libcrypto clang++ src/crypto/cipher_extra/e_rc2.cc (priority: 46)
+[  4% 1200/24722] //external/boringssl:libcrypto clang++ src/crypto/cipher_extra/e_rc4.cc (priority: 46)
+[  4% 1201/24722] //external/boringssl:libcrypto clang++ src/crypto/cipher_extra/e_tls.cc (priority: 46)
+[  4% 1202/24722] //external/boringssl:libcrypto clang++ src/crypto/cipher_extra/tls_cbc.cc (priority: 46)
+[  4% 1203/24722] //external/boringssl:libcrypto clang++ src/crypto/conf/conf.cc (priority: 46)
+[  4% 1204/24722] //external/boringssl:libcrypto clang++ src/crypto/cpu_aarch64_apple.cc (priority: 46)
+[  4% 1205/24722] //external/boringssl:libcrypto clang++ src/crypto/cpu_aarch64_fuchsia.cc (priority: 46)
+[  4% 1206/24722] //external/boringssl:libcrypto clang++ src/crypto/cpu_aarch64_linux.cc (priority: 46)
+[  4% 1207/24722] //external/boringssl:libcrypto clang++ src/crypto/cpu_aarch64_openbsd.cc (priority: 46)
+[  4% 1208/24722] //external/boringssl:libcrypto clang++ src/crypto/cpu_aarch64_sysreg.cc (priority: 46)
+[  4% 1209/24722] //external/boringssl:libcrypto clang++ src/crypto/cpu_aarch64_win.cc (priority: 46)
+[  4% 1210/24722] //external/boringssl:libcrypto clang++ src/crypto/cpu_arm_freebsd.cc (priority: 46)
+[  4% 1211/24722] //external/boringssl:libcrypto clang++ src/crypto/cpu_arm_linux.cc (priority: 46)
+[  4% 1212/24722] //external/boringssl:libcrypto clang++ src/crypto/cpu_intel.cc (priority: 46)
+[  4% 1213/24722] //external/boringssl:libcrypto clang++ src/crypto/crypto.cc (priority: 46)
+[  4% 1214/24722] //external/boringssl:libcrypto clang++ src/crypto/curve25519/curve25519.cc (priority: 46)
+[  4% 1215/24722] //external/boringssl:libcrypto clang++ src/crypto/curve25519/curve25519_64_adx.cc (priority: 46)
+[  4% 1216/24722] //external/boringssl:libcrypto clang++ src/crypto/curve25519/spake25519.cc (priority: 46)
+[  4% 1217/24722] //external/boringssl:libcrypto clang++ src/crypto/des/des.cc (priority: 46)
+[  4% 1218/24722] //external/boringssl:libcrypto clang++ src/crypto/dh_extra/dh_asn1.cc (priority: 46)
+[  4% 1219/24722] //external/boringssl:libcrypto clang++ src/crypto/dh_extra/params.cc (priority: 46)
+[  4% 1220/24722] //external/boringssl:libcrypto clang++ src/crypto/digest_extra/digest_extra.cc (priority: 46)
+[  4% 1221/24722] //external/boringssl:libcrypto clang++ src/crypto/dsa/dsa.cc (priority: 46)
+[  4% 1222/24722] //external/boringssl:libcrypto clang++ src/crypto/dsa/dsa_asn1.cc (priority: 46)
+[  4% 1223/24722] //external/boringssl:libcrypto clang++ src/crypto/ec_extra/ec_asn1.cc (priority: 46)
+[  4% 1224/24722] //external/boringssl:libcrypto clang++ src/crypto/ec_extra/ec_derive.cc (priority: 46)
+[  4% 1225/24722] //external/boringssl:libcrypto clang++ src/crypto/ec_extra/hash_to_curve.cc (priority: 46)
+[  4% 1226/24722] //external/boringssl:libcrypto clang++ src/crypto/ecdh_extra/ecdh_extra.cc (priority: 46)
+[  4% 1227/24722] //external/boringssl:libcrypto clang++ src/crypto/ecdsa_extra/ecdsa_asn1.cc (priority: 46)
+[  4% 1228/24722] //external/boringssl:libcrypto clang++ src/crypto/engine/engine.cc (priority: 46)
+[  4% 1229/24722] //external/boringssl:libcrypto clang++ src/crypto/err/err.cc (priority: 46)
+[  4% 1230/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/evp.cc (priority: 46)
+[  4% 1231/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/evp_asn1.cc (priority: 46)
+[  4% 1232/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/evp_ctx.cc (priority: 46)
+[  4% 1233/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/p_dh.cc (priority: 46)
+[  4% 1234/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/p_dh_asn1.cc (priority: 46)
+[  4% 1235/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/p_dsa_asn1.cc (priority: 46)
+[  4% 1236/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/p_ec.cc (priority: 46)
+[  5% 1237/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/p_ec_asn1.cc (priority: 46)
+[  5% 1238/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/p_ed25519.cc (priority: 46)
+[  5% 1239/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/p_ed25519_asn1.cc (priority: 46)
+[  5% 1240/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/p_hkdf.cc (priority: 46)
+[  5% 1241/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/p_rsa.cc (priority: 46)
+[  5% 1242/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/p_rsa_asn1.cc (priority: 46)
+[  5% 1243/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/p_x25519.cc (priority: 46)
+[  5% 1244/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/p_x25519_asn1.cc (priority: 46)
+[  5% 1245/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/pbkdf.cc (priority: 46)
+[  5% 1246/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/print.cc (priority: 46)
+[  5% 1247/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/scrypt.cc (priority: 46)
+[  5% 1248/24722] //external/boringssl:libcrypto clang++ src/crypto/evp/sign.cc (priority: 46)
+[  5% 1249/24722] //external/boringssl:libcrypto clang++ src/crypto/ex_data.cc (priority: 46)
+[  5% 1250/24722] //external/boringssl:libcrypto clang++ src/crypto/fipsmodule/fips_shared_support.cc (priority: 46)
+[  5% 1251/24722] //external/boringssl:libcrypto clang++ src/crypto/hpke/hpke.cc (priority: 46)
+[  5% 1252/24722] //external/boringssl:libcrypto clang++ src/crypto/hrss/hrss.cc (priority: 46)
+[  5% 1253/24722] //external/boringssl:libcrypto clang++ src/crypto/kyber/kyber.cc (priority: 46)
 == out/error.log
