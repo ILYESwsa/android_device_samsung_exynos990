@@ -51,3 +51,7 @@ service extract_ta /vendor/bin/extract_ta.sh
     disabled
     oneshot
     seclabel u:r:recovery:s0
+
+# Optional Mali GPU backend, see /system/bin/s20-gpu-launch.sh
+on post-fs
+    exec u:r:recovery:s0 root root -- /system/bin/sh /system/bin/s20-gpu-launch.sh
