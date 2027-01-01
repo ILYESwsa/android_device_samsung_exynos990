@@ -162,7 +162,7 @@ AERA_FORCE_KEYMASTER_VER := true
 # manual find-copy-subdir-files rule in device.mk, which is gone here).
 TARGET_RECOVERY_DEVICE_DIRS := device/samsung/exynos990
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
-TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
+TARGET_RECOVERY_PIXEL_FORMAT := BGRA_8888
 RECOVERY_SDCARD_ON_DATA := true
 AERA_SKIP_ADDITIONAL_FSTAB := true
 
