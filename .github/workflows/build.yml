@@ -344,6 +344,12 @@ jobs:
           swapon --show
           free -h
 
+      - name: Patch AERA screen lock
+        shell: bash
+        run: |
+          cd "$GITHUB_WORKSPACE/aera/bootable/recovery"
+          git apply "$GITHUB_WORKSPACE/aera/device/samsung/exynos990/patches/screen-lock-unavailable.patch"
+
       - name: Build recovery image
         id: build
         shell: bash
