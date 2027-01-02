@@ -1,34 +1,49 @@
 #!/system/bin/sh
 # Copyright (C) 2026 AERA Recovery Project contributors
 # SPDX-License-Identifier: Apache-2.0
-# Brings up the Broadcom BCM4375 WLAN (Samsung bcmdhd_101_16, module "dhd")
-# on the Galaxy S20 (x1s, Exynos 990) for AERA recovery. Exynos counterpart
-# of the Qualcomm qcom_wifi_init from the AERA pipa tree: no CNSS/QRTR
-# userspace, the firmware/nvram come from the phone's own /vendor.
+# Brings up the Broadcom BCM4375 WLAN (Samsung bcmdhd_101_16, module "dhd") of
+# the Galaxy S20 (x1s / x1slte, Exynos 990) for AERA recovery.
 #
-# How dhd works (verified against the driver source and the first boot on
-# hardware): the recovery kernel builds the driver in (=y). At boot it
-# registers wlan0/p2p0/swlan0 and then POWERS THE CHIP OFF
-# ("wl_android_wifi_off ... force_off=1"). Firmware only downloads when
-# userspace
-#   (a) writes the firmware and nvram paths into the dhd module parameters
-#       (/sys/module/dhd/parameters/{firmware_path,nvram_path,clm_path}) -
-#       dhd_update_fw_nv_path() copies them and clears them again, so this
-#       has to happen before EVERY wifi-on - and then
-#   (b) brings wlan0 up: dhd_open() -> wl_android_wifi_on() downloads the
-#       firmware synchronously; a failed download makes the "ip link set
-#       wlan0 up" fail, so IFF_UP means "firmware loaded".
-# That is exactly what Samsung's vendor Wi-Fi HAL does on the ROM.
+# How the stock driver wants to be driven (universal9830 source, bcmdhd_101_16):
 #
-# dhd is built with DHD_USE_SINGLE_NVRAM_FILE: a nvram path such as
-# nvram_net.txt is rewritten to nvram.txt in the same directory before it
-# is opened, so a plain nvram.txt is preferred and nvram_net.txt is staged
-# as /tmp/wifi/nvram.txt when that is all the vendor image has.
+#  * dhd is built in. At boot it registers wlan0 and POWERS THE CHIP OFF
+#    ("wl_android_wifi_off g_wifi_on=1 force_off=1"). Nothing is downloaded
+#    until userspace opens wlan0.
+#
+#  * Userspace only writes the BASE names into the dhd module parameters:
+#        firmware_path=bcmdhd_sta.bin  nvram_path=nvram.txt  clm_path=bcmdhd_clm.blob
+#    The driver itself appends the hardware-specific suffixes: it reads the WiFi
+#    module's CIS from the chip OTP (dhd_custom_cis.c, bcm4375_naming_table) and
+#    opens e.g. bcmdhd_sta.bin_b1 + nvram.txt_CS01_semco_b1 (dhd_pcie.c,
+#    concate_revision_from_cisinfo). A suffixed name here would get doubled.
+#
+#  * The kernel is built with DHD_LINUX_STD_FW_API, so the files are read
+#    through request_firmware(): the names must stay bare, and the kernel
+#    firmware loader finds them in firmware_class.path (writable at runtime),
+#    /lib/firmware, or through the ueventd fallback (firmware_directories).
+#    On the phone they live in /vendor/firmware; this ramdisk ships a fallback
+#    copy of the same blobs in /lib/firmware.
+#
+#  * "ip link set wlan0 up" runs dhd_open() -> wl_android_wifi_on(), which
+#    downloads the firmware synchronously. A failed download makes that
+#    command fail, so IFF_UP on wlan0 means "firmware loaded".
+#
+# Nothing here writes to efs, /data or the vendor partition: the only writes
+# are sysfs attributes (RAM), /lib/firmware symlinks in the ramdisk and logs.
 
 export PATH=/system/bin:/sbin:/vendor/bin
 export LD_LIBRARY_PATH=/system/lib64:/vendor/lib64
 
-log() { echo "exynos_wifi_init: $*" > /dev/kmsg 2>/dev/null; }
+LOGFILE=/tmp/recovery/aera-wifi.log
+
+log() {
+    echo "exynos_wifi_init: $*" > /dev/kmsg 2>/dev/null
+    mkdir -p /tmp/recovery 2>/dev/null
+    echo "[wifi] $*" >> "$LOGFILE" 2>/dev/null
+    # also append to the recovery log, so a log export carries the trace
+    echo "[wifi] $*" >> /tmp/recovery/log 2>/dev/null
+    return 0
+}
 
 ip_link() {
     /sbin/busybox ip link set wlan0 "$1" 2>/dev/null || ip link set wlan0 "$1" 2>/dev/null
@@ -40,6 +55,8 @@ iface_ready() {
     f=$(cat /sys/class/net/wlan0/flags 2>/dev/null)
     [ -n "$f" ] && [ $((f & 0x1)) -eq 1 ]
 }
+
+log "start"
 
 # --- driver ------------------------------------------------------------------
 # dhd is built in; the module path below is only a fallback for a future
@@ -71,6 +88,7 @@ if [ ! -d /sys/class/net/wlan0 ]; then
     log "wlan0 not present: the dhd driver did not probe"
     exit 1
 fi
+[ -d /sys/module/dhd/parameters ] || { log "/sys/module/dhd/parameters missing"; exit 1; }
 
 # already up with the firmware loaded -> nothing to do
 if iface_ready; then
@@ -78,94 +96,110 @@ if iface_ready; then
     exit 0
 fi
 
-# --- vendor partition / firmware files ---------------------------------------
+# --- locate the firmware ------------------------------------------------------
 # AERA mounts /vendor on boot; re-mount it here if the ramdisk is still
 # showing (same trick the pipa script uses for its modem firmware mount).
-if [ ! -d /vendor/etc/wifi ] && [ ! -d /vendor/firmware ]; then
+if [ ! -d /vendor/firmware ] && [ ! -d /vendor/etc/wifi ]; then
     mount -t ext4 -o ro /dev/block/bootdevice/by-name/vendor /vendor 2>/dev/null
     i=0
-    while [ ! -d /vendor/etc/wifi ] && [ ! -d /vendor/firmware ] && [ $i -lt 100 ]; do
+    while [ ! -d /vendor/firmware ] && [ ! -d /vendor/etc/wifi ] && [ $i -lt 100 ]; do
         sleep 0.1
         i=$((i + 1))
     done
 fi
 
-FW=""
-for d in /vendor/etc/wifi /vendor/firmware/wifi /vendor/firmware /odm/etc/wifi /system/etc/wifi /etc/wifi; do
-    for f in bcmdhd_sta.bin fw_bcmdhd.bin bcmdhd.bin; do
-        if [ -f "$d/$f" ]; then
-            FW="$d/$f"
-            break 2
+# Samsung ships the BCM4375 blobs in /vendor/firmware with the suffixes
+# already in their names (bcmdhd_sta.bin_b1, nvram.txt_<module>,
+# bcmdhd_clm.blob). Some devices keep them in /vendor/etc/wifi instead. The
+# ramdisk copy in /lib/firmware is the last resort.
+FWDIR=""
+for d in /vendor/firmware /vendor/etc/wifi /odm/firmware /odm/etc/wifi /system/etc/wifi /lib/firmware; do
+    [ -d "$d" ] || continue
+    for f in "$d"/bcmdhd_sta.bin*; do
+        if [ -f "$f" ]; then
+            FWDIR="$d"
+            break
         fi
     done
+    [ -n "$FWDIR" ] && break
 done
 
-NV=""
-for d in /vendor/etc/wifi /odm/etc/wifi /system/etc/wifi /etc/wifi; do
-    if [ -f "$d/nvram.txt" ]; then
-        NV="$d/nvram.txt"
-        break
-    fi
-done
-if [ -z "$NV" ]; then
-    for d in /vendor/etc/wifi /odm/etc/wifi /system/etc/wifi /etc/wifi; do
-        for f in nvram_net.txt nvram_mfg.txt nvram.txt_m; do
-            if [ -f "$d/$f" ]; then
-                mkdir -p /tmp/wifi
-                cp "$d/$f" /tmp/wifi/nvram.txt && NV=/tmp/wifi/nvram.txt
-                break 2
-            fi
-        done
-    done
-fi
-
-CLM=""
-for d in /vendor/etc/wifi /odm/etc/wifi /system/etc/wifi; do
-    if [ -f "$d/bcmdhd_clm.blob" ]; then
-        CLM="$d/bcmdhd_clm.blob"
-        break
-    fi
-done
-
-if [ -z "$FW" ] || [ -z "$NV" ]; then
-    log "firmware ('$FW') / nvram ('$NV') not found; /vendor/etc/wifi contains:"
-    ls -l /vendor/etc/wifi > /dev/kmsg 2>/dev/null
+if [ -z "$FWDIR" ]; then
+    log "no bcmdhd_sta.bin* found in /vendor/firmware, /vendor/etc/wifi, /odm, /system/etc/wifi or /lib/firmware"
+    ls /vendor/firmware /vendor/etc/wifi 2>/dev/null | head -40 | while read -r l; do log "  $l"; done
     exit 1
 fi
-log "firmware: $FW"
-log "nvram:    $NV"
-[ -n "$CLM" ] && log "clm:       $CLM"
+log "firmware directory: $FWDIR"
 
-# --- hand the paths to the driver, then bring wlan0 up -----------------------
+NV=""
+for f in "$FWDIR"/nvram.txt*; do
+    [ -f "$f" ] && { NV=1; break; }
+done
+if [ -z "$NV" ]; then
+    log "no nvram.txt* next to the firmware in $FWDIR"
+    exit 1
+fi
+CLM=""
+[ -f "$FWDIR/bcmdhd_clm.blob" ] && CLM=1
+
+# list what is there, so a log shows which module files the ROM carries
+for f in "$FWDIR"/bcmdhd_sta.bin* "$FWDIR"/bcmdhd_clm.blob* "$FWDIR"/nvram.txt*; do
+    [ -f "$f" ] && log "  ${f##*/}"
+done
+
+# --- make the kernel firmware loader see that directory ----------------------
+# request_firmware() searches firmware_class.path first (writable at runtime).
+if [ -w /sys/module/firmware_class/parameters/path ]; then
+    echo "$FWDIR" > /sys/module/firmware_class/parameters/path && log "firmware_class.path -> $FWDIR"
+fi
+# /lib/firmware is one of the loader's default directories: mirror the files
+# there with symlinks in case the parameter is not writable. When the ROM has
+# nothing at all, the bundled copy already sits in /lib/firmware.
+if [ "$FWDIR" != /lib/firmware ]; then
+    mkdir -p /lib/firmware 2>/dev/null
+    for f in "$FWDIR"/bcmdhd_sta.bin* "$FWDIR"/nvram.txt* "$FWDIR"/bcmdhd_clm.blob*; do
+        [ -f "$f" ] && ln -sf "$f" "/lib/firmware/${f##*/}" 2>/dev/null
+    done
+fi
+# A missing file must fail fast instead of waiting for the 60 s ueventd fallback.
+[ -w /sys/class/firmware/timeout ] && echo 10 > /sys/class/firmware/timeout 2>/dev/null
+
+# --- hand the base names to the driver, then bring wlan0 up -------------------
 if [ ! -w /sys/module/dhd/parameters/firmware_path ]; then
     log "/sys/module/dhd/parameters/firmware_path is not writable"
     exit 1
 fi
 
-# A failed attempt leaves the interface down; retry a few times (the
-# firmware download runs synchronously inside "ip link set wlan0 up").
+# A failed attempt leaves the interface down; retry a few times (the firmware
+# download runs synchronously inside "ip link set wlan0 up").
 try=0
 while [ "$try" -lt 3 ]; do
-    echo "$FW" > /sys/module/dhd/parameters/firmware_path
-    echo "$NV" > /sys/module/dhd/parameters/nvram_path
+    echo "bcmdhd_sta.bin" > /sys/module/dhd/parameters/firmware_path
+    echo "nvram.txt" > /sys/module/dhd/parameters/nvram_path
     if [ -n "$CLM" ] && [ -w /sys/module/dhd/parameters/clm_path ]; then
-        echo "$CLM" > /sys/module/dhd/parameters/clm_path
+        echo "bcmdhd_clm.blob" > /sys/module/dhd/parameters/clm_path
     fi
 
     ip_link down
     ip_link up
     i=0
-    while ! iface_ready && [ $i -lt 20 ]; do
+    while ! iface_ready && [ $i -lt 60 ]; do
         sleep 0.25
         i=$((i + 1))
     done
     if iface_ready; then
         log "wlan0 is up, firmware loaded (attempt $((try + 1)))"
+        # the driver logs the suffixes it derived from the chip's OTP
+        dmesg 2>/dev/null | grep -E "dhd_bus_download_firmware: firmware path|Firmware up:|CIS MATCH" | tail -3 | \
+            while read -r l; do log "driver: ${l#*] }"; done
         exit 0
     fi
+    log "attempt $((try + 1)): wlan0 did not come up"
+    dmesg 2>/dev/null | grep -i -E "dhd|wl_android|firmware" | grep -i -E "fail|error|not found|unable|invalid" | tail -3 | \
+        while read -r l; do log "driver: ${l#*] }"; done
     try=$((try + 1))
     sleep 1
 done
 
-log "wlan0 did not come up - firmware download failed (see dhd errors above)"
+log "giving up - see the dhd errors above"
 exit 1

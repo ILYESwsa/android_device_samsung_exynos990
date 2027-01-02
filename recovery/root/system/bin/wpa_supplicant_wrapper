@@ -21,6 +21,14 @@ export LD_LIBRARY_PATH=/system/lib64:/vendor/lib64
 conf=/system/etc/wifi/wpa_supplicant.conf
 svc=vendor.exynos-wifi-sh
 
+# same trace files exynos_wifi_init writes to (kmsg + recovery log)
+log() {
+    echo "wpa_supplicant_wrapper: $*" > /dev/kmsg 2>/dev/null
+    echo "[wifi] wpa_supplicant_wrapper: $*" >> /tmp/recovery/aera-wifi.log 2>/dev/null
+    echo "[wifi] wpa_supplicant_wrapper: $*" >> /tmp/recovery/log 2>/dev/null
+    return 0
+}
+
 if [ "$(getprop init.svc.$svc)" = "running" ]; then
     i=0
     while [ "$(getprop init.svc.$svc)" = "running" ] && [ $i -lt 120 ]; do
@@ -46,10 +54,11 @@ while [ $i -lt 60 ]; do
 done
 
 if [ "$up" -ne 1 ]; then
-    echo "wpa_supplicant_wrapper: wlan0 never came up (firmware not loaded)" > /dev/kmsg 2>/dev/null
+    log "wlan0 never came up (firmware not loaded)"
     exit 1
 fi
 
+log "wlan0 is up, starting wpa_supplicant"
 # Clean old sockets and launch the supplicant. -O overrides the
 # ctrl_interface directory so AERA's wlan.cpp finds the control socket at
 # /tmp/recovery/sockets/wlan0 regardless of the config.

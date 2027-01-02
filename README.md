@@ -47,7 +47,7 @@ instructions.
 |---|---|
 | SoC | Samsung Exynos 990 |
 | Kernel | stock universal9830 4.19.87 (`stock` branch of exynos990-KernelSU-Next-SuSFS), BCM4375 `dhd` built in; prebuilt Image + dtb.img + dtbo.img (boot header v2) |
-| WLAN | Broadcom BCM4375, Samsung `bcmdhd` driver (DTS node `samsung,brcm-wlan`), fw/nvram in `/vendor/etc/wifi` |
+| WLAN | Broadcom BCM4375, Samsung `bcmdhd` driver (DTS node `samsung,brcm-wlan`), fw/nvram in `/vendor/firmware` (fallback copy in the ramdisk's `/lib/firmware`) |
 | Panel | 1440x3200 AMOLED, punch-hole |
 | Partitions | non-A/B, dedicated recovery (69 MB), dynamic system/vendor/product/odm in super |
 | Encryption | FBE, fscrypt v2 policies (`aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized` + /metadata keydirectory). Decryption **enabled** (Teegris TEE + keymaster 4.0 blobs in ramdisk, ported from the ExtremeXT decryption branch): decrypts custom-ROM data; stock OneUI data is Knox-wrapped and cannot decrypt in third-party recoveries |
@@ -76,9 +76,32 @@ Untested on hardware - treat the first images as bring-up builds.
 Wi-Fi in recovery (AERA Wi-Fi scene), ported from the AERA pipa WLAN
 bring-up but Exynos instead of Qualcomm: no CNSS/QRTR remoteproc
 userspace - the x1s WLAN is a **Broadcom BCM4375** driven by Samsung's
-`bcmdhd` ("dhd") kernel module, and firmware/nvram come from the mounted
-`/vendor` (`/vendor/etc/wifi`: `bcmdhd_sta.bin`, `bcmdhd_apsta.bin`,
-`bcmdhd_clm.blob`, `nvram_net.txt_m`).
+`bcmdhd` ("dhd") kernel module (built into the stock kernel).
+
+Samsung stores the blobs in **`/vendor/firmware`** with the module
+suffix already in the name: `bcmdhd_sta.bin_b1`, `bcmdhd_clm.blob` and
+one `nvram.txt_<module>` per WiFi module variant
+(`nvram.txt_CS01_semco_b1`, `nvram.txt_1rh_es43_b1`, ...). The driver
+reads the module's CIS from the chip OTP (`dhd_custom_cis.c`,
+`bcm4375_naming_table`) and appends those suffixes **itself**, so
+userspace only passes the bare base names through the dhd module
+parameters:
+
+```
+echo bcmdhd_sta.bin  > /sys/module/dhd/parameters/firmware_path
+echo nvram.txt       > /sys/module/dhd/parameters/nvram_path
+echo bcmdhd_clm.blob > /sys/module/dhd/parameters/clm_path
+ip link set wlan0 up      # dhd_open() -> wl_android_wifi_on(): downloads
+                          # bcmdhd_sta.bin_b1 + nvram.txt_<module>
+```
+
+The kernel is built with `DHD_LINUX_STD_FW_API`, i.e. the files are read
+through `request_firmware()`: the names must stay bare and the firmware
+loader resolves them via `firmware_class.path` (set at runtime by the
+script), `/lib/firmware` (symlinks) or the ueventd fallback
+(`firmware_directories` in `ueventd.rc` includes `/vendor/firmware/`).
+IFF_UP on `wlan0` means "firmware loaded"; a failed download makes the
+`ip link set wlan0 up` fail.
 
 Wired up in this tree:
 
@@ -88,23 +111,26 @@ Wired up in this tree:
 - `recovery/root/init.recovery.wifi.rc`: `sys.aera.wlan.up=1` trigger,
   `vendor.exynos-wifi-sh` (driver bring-up) and `wpa_supplicant` services
 - `recovery/root/system/bin/exynos_wifi_init`: mounts `/vendor` if needed,
-  finds fw/nvram/CLM, writes them into the dhd module parameters
-  (`/sys/module/dhd/parameters/{firmware_path,nvram_path,clm_path}`) and
-  brings `wlan0` up - dhd registers `wlan0` at boot with the chip powered
-  **off**, and only downloads firmware when userspace sets those paths and
-  opens the interface (`dhd_open -> wl_android_wifi_on`; the driver clears
-  the params again after copying them, so they are written before every
-  wifi-on). IFF_UP on `wlan0` means "firmware loaded". `nvram_net.txt` is
-  staged as `/tmp/wifi/nvram.txt` because the driver is built with
-  `DHD_USE_SINGLE_NVRAM_FILE` (rewrites the path to `nvram.txt`).
+  finds the firmware directory (`/vendor/firmware`, `/vendor/etc/wifi`,
+  `/odm`, `/system/etc/wifi` or the ramdisk `/lib/firmware`), points the
+  kernel firmware loader at it, writes the base names into the dhd module
+  parameters and brings `wlan0` up. It logs to kmsg and to
+  `/tmp/recovery/aera-wifi.log` (+ the recovery log), including the
+  driver's own "firmware path=... nvram path=..." line.
 - `recovery/root/system/bin/wpa_supplicant_wrapper`: waits for the
   `vendor.exynos-wifi-sh` oneshot to finish (or runs `exynos_wifi_init`
   itself), then waits for IFF_UP, then
   `wpa_supplicant -Dnl80211 -iwlan0 -O/tmp/recovery/sockets`
+- `recovery/root/lib/firmware/`: fallback copy of the BCM4375 blobs
+  (`bcmdhd_sta.bin_b1`, `bcmdhd_clm.blob`, the `nvram.txt_*` set taken
+  from the x1s vendor tree) for ROMs whose vendor image carries none;
+  `/lib/firmware` is a default search path of the kernel firmware loader.
+  The phone's own `/vendor/firmware` always wins.
 - `recovery/root/system/etc/wifi/wpa_supplicant.conf` (+ a ramdisk
   fallback staged at `recovery/root/vendor/etc/wifi/` for AERA's
   wlan.cpp config check)
-- `ueventd.rc`: `firmware_directories` includes `/vendor/etc/wifi`
+- `ueventd.rc`: `firmware_directories` includes `/vendor/firmware/` and
+  `/vendor/etc/wifi/`
 
 Kernel side: done — the prebuilt Image/dtb.img/dtbo.img now come from the
 **stock universal9830 4.19.87** source (`stock` branch of
@@ -113,23 +139,29 @@ build enablers, no BakaSU/KSU code), whose stock
 `exynos9830-x1slte_defconfig` builds the BCM4375 `dhd` driver built in
 (=y, `bcmdhd_101_16`). No module staging is needed;
 `recovery/root/system/lib/modules/` is kept only as a fallback slot (see
-its README.md). The `firmware_class.path=/vendor/etc/wifi` kernel-cmdline
-entry plus `ueventd.rc`'s `firmware_directories` cover any
-`request_firmware()` lookups from the mounted `/vendor`.
+its README.md).
 
 Manual test from adb:
 
 ```sh
 setprop sys.aera.wlan.up 1          # driver + supplicant come up
+cat /tmp/recovery/aera-wifi.log     # what the bring-up did and loaded
 getprop init.svc.wpa_supplicant     # running
 cat /sys/class/net/wlan0/flags      # IFF_UP (0x1) set = firmware loaded
-dmesg | grep -E "exynos_wifi_init|dhd_update_fw|wl_android_wifi_on"
+dmesg | grep -E "dhd_bus_download_firmware|Firmware up|exynos_wifi_init"
 wpa_cli -p /tmp/recovery/sockets -i wlan0 scan
 wpa_cli -p /tmp/recovery/sockets -i wlan0 scan_results
 ```
 
 When reporting a WiFi problem, tap the Wi-Fi toggle *first* and export the
-recovery log *afterwards* - the bring-up only logs to kmsg when it runs.
+log *afterwards* - the bring-up trace is appended to the recovery log only
+when it runs.
+
+Nothing in the Wi-Fi bring-up writes to `efs`, `/data` or the vendor
+partition: the script only writes sysfs attributes (RAM), `/lib/firmware`
+symlinks in the ramdisk and log files. (The Broadcom "nvram" is a WiFi
+chip calibration text file read from `/vendor`; it is unrelated to the
+phone's EFS/IMEI storage.)
 
 ## Credits
 
