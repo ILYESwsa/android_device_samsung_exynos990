@@ -184,8 +184,7 @@ The stock kernel has no DRM, so AERA normally renders in software on fbdev
 (`Using fbdev graphics` in the log) - the UI works, it just is not
 accelerated. A Mali GPU backend exists as an **opt-in**:
 
-- `recovery/root/system/bin/s20-gpu-launch.sh` (started from `on post-fs`
-  in `init.recovery.exynos990.rc`): mounts the phone's own vendor+system
+- `recovery/root/system/bin/s20-gpu-launch.sh`: mounts the phone's own vendor+system
   read-only from `super` (loop mounts over the LP extents - nothing on the
   real partitions is written), resolves the ROM's Mali stack
   (`vendor/lib64/egl/libGLES_mali.so`, `vendor/lib64/hw/gralloc.exynos990.so`,
@@ -196,9 +195,16 @@ accelerated. A Mali GPU backend exists as an **opt-in**:
 - CI swaps in the AERA Mali backend (multi-vendor GpuRenderer + HWC2
   composer, `b4819c0` from apkreader's mali-testing, mirrored to
   ILYESwsa/android_bootable_recovery branch `aera-16.0-mali`) and applies
-  the five `patches/mali/*.patch` fixes on top (never dlclose the composer,
+  the six `patches/mali/*.patch` fixes on top (never dlclose the composer,
   register all HWC callbacks, dma-buf scanout import, screenshot support,
-  CPU readback fallback).
+  CPU readback fallback, and x1s staging at renderer time).
+- The staging script is invoked from `GpuRenderer::Initialize`
+  (0006-stage-the-mali-stack-at-renderer-time.patch), NOT from an init
+  trigger: on this Samsung the recovery binary itself creates the
+  `/dev/block/by-name` symlinks and mounts `/cache` only after init has
+  finished, so a post-fs hook runs before the opt-in flag is even visible
+  (first test boot: "mount ... No such file or directory / GPU not
+  requested", with the renderer started 6 ms later).
 
 Enable it for one boot:
 

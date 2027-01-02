@@ -1,0 +1,23 @@
+diff --git a/aeraui/core/gpu_renderer.cpp b/aeraui/core/gpu_renderer.cpp
+--- a/aeraui/core/gpu_renderer.cpp
++++ b/aeraui/core/gpu_renderer.cpp
+@@ -117,6 +117,19 @@ bool GpuRenderer::Initialize(int32_t width, int32_t height) {
+   width_ = width;
+   height_ = height;
+
++  // x1s: the recovery binary mounts /cache and creates the /dev/block/by-name
++  // symlinks only after init has finished, so a staging script hooked into an
++  // init trigger runs too early to see the opt-in flag on /cache and to open
++  // the super partition. The renderer is constructed after the partitions are
++  // mounted, so stage from here when the properties are unset and the device
++  // ships a staging script: the script is idempotent and a no-op when the
++  // opt-in flag is absent. Devices that stage from init (selene) set the
++  // properties there and skip this entirely.
++  if (android::base::GetProperty("ro.aera.gpu.mali_driver", "").empty() &&
++      access("/system/bin/s20-gpu-launch.sh", X_OK) == 0) {
++    system("/system/bin/sh /system/bin/s20-gpu-launch.sh");
++  }
++
+   if (!android::base::GetProperty("ro.aera.gpu.mali_driver", "").empty()) {
+     mali_display_ = new MaliDisplay();
+     egl_library_ = mali_display_->OpenDriver();

@@ -3,6 +3,12 @@
 # GlitchedBlue/android_device_xiaomi_selene-AERA (Apache-2.0).
 # One-shot opt-in: touch /cache/recovery/aera-gpu, then reboot recovery.
 # The flag is removed first, so a crash is followed by a software-rendered boot.
+#
+# Invoked from GpuRenderer::Initialize (patches/mali/0006), NOT from an init
+# trigger: on this Samsung the recovery binary itself creates the
+# /dev/block/by-name symlinks and mounts /cache only after init has finished,
+# so a post-fs hook runs before the flag is even visible. At renderer time
+# /cache is mounted and the by-name links exist.
 export PATH=/system/bin:/sbin:/vendor/bin
 LOG=/tmp/aera-gpu-boot.log
 : > "$LOG"
@@ -66,10 +72,18 @@ find_free_loop() {
     return 1
 }
 
+run_losetup() {
+    if command -v losetup >/dev/null 2>&1; then
+        losetup "$@"
+    else
+        /sbin/busybox losetup "$@"
+    fi
+}
+
 mount_part() {
     find_partition "$1" || { log "no partition $1 in super metadata"; return 1; }
     find_free_loop || { log "no free loop device for $1"; return 1; }
-    losetup -o "$P_OFF" -S "$P_SIZE" -r "$LOOP" "$SUPER" >>"$LOG" 2>&1 || return 1
+    run_losetup -o "$P_OFF" -S "$P_SIZE" -r "$LOOP" "$SUPER" >>"$LOG" 2>&1 || return 1
     mkdir -p "$2"
     mount -t ext4 -o ro "$LOOP" "$2" >>"$LOG" 2>&1 ||
         mount -t erofs -o ro "$LOOP" "$2" >>"$LOG" 2>&1
