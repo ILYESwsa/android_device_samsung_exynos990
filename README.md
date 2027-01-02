@@ -138,6 +138,12 @@ Wired up in this tree:
 - `recovery/root/system/etc/wifi/wpa_supplicant.conf` (+ a ramdisk
   fallback staged at `recovery/root/vendor/etc/wifi/` for AERA's
   wlan.cpp config check)
+- `patches/wlan-secureclock-dep.patch`: staged into AERA's `aera_build.mk`
+  by CI (like the screen-lock patch). `AERA_ENABLE_WLAN` relinks
+  `wpa_supplicant` against `android.hardware.security.keymint-V1-ndk.so`
+  but did not stage its dependency
+  `android.hardware.security.secureclock-V1-ndk.so`; without it the
+  linker refuses to start the supplicant ("CANNOT LINK EXECUTABLE").
 - `ueventd.rc`: `firmware_directories` includes `/vendor/firmware/` and
   `/vendor/etc/wifi/`
 
