@@ -366,6 +366,17 @@ jobs:
           cd "$GITHUB_WORKSPACE/aera/bootable/recovery"
           git apply "$GITHUB_WORKSPACE/aera/device/samsung/exynos990/patches/screen-lock-unavailable.patch"
 
+      - name: Patch AERA WLAN library list
+        # AERA_ENABLE_WLAN relinks wpa_supplicant against
+        # android.hardware.security.keymint-V1-ndk.so but does not stage its
+        # dependency android.hardware.security.secureclock-V1-ndk.so into the
+        # ramdisk; without it the dynamic linker refuses to start
+        # wpa_supplicant ("CANNOT LINK EXECUTABLE").
+        shell: bash
+        run: |
+          cd "$GITHUB_WORKSPACE/aera/bootable/recovery"
+          git apply "$GITHUB_WORKSPACE/aera/device/samsung/exynos990/patches/wlan-secureclock-dep.patch"
+
       - name: Build recovery image
         id: build
         shell: bash
