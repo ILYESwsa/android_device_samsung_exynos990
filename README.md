@@ -88,12 +88,17 @@ userspace only passes the bare base names through the dhd module
 parameters:
 
 ```
-echo bcmdhd_sta.bin  > /sys/module/dhd/parameters/firmware_path
-echo nvram.txt       > /sys/module/dhd/parameters/nvram_path
-echo bcmdhd_clm.blob > /sys/module/dhd/parameters/clm_path
+printf '%s' bcmdhd_sta.bin  > /sys/module/dhd/parameters/firmware_path
+printf '%s' nvram.txt       > /sys/module/dhd/parameters/nvram_path
+printf '%s' bcmdhd_clm.blob > /sys/module/dhd/parameters/clm_path
 ip link set wlan0 up      # dhd_open() -> wl_android_wifi_on(): downloads
                           # bcmdhd_sta.bin_b1 + nvram.txt_<module>
 ```
+
+Use `printf`, not `echo`: the parameters keep a trailing newline, and the
+driver only strips it from `firmware_path`/`nvram_path`. A `clm_path` of
+`"bcmdhd_clm.blob\n"` is not found and the driver aborts with
+`CLM set failed. Abort initialization.`
 
 The kernel is built with `DHD_LINUX_STD_FW_API`, i.e. the files are read
 through `request_firmware()`: the names must stay bare and the firmware
@@ -110,13 +115,16 @@ Wired up in this tree:
   which must be cloned at `-b android16-s2-release`)
 - `recovery/root/init.recovery.wifi.rc`: `sys.aera.wlan.up=1` trigger,
   `vendor.exynos-wifi-sh` (driver bring-up) and `wpa_supplicant` services
-- `recovery/root/system/bin/exynos_wifi_init`: mounts `/vendor` if needed,
-  finds the firmware directory (`/vendor/firmware`, `/vendor/etc/wifi`,
-  `/odm`, `/system/etc/wifi` or the ramdisk `/lib/firmware`), points the
-  kernel firmware loader at it, writes the base names into the dhd module
-  parameters and brings `wlan0` up. It logs to kmsg and to
-  `/tmp/recovery/aera-wifi.log` (+ the recovery log), including the
-  driver's own "firmware path=... nvram path=..." line.
+- `recovery/root/system/bin/exynos_wifi_init`: finds the firmware directory
+  (`/vendor/firmware` or `/vendor/etc/wifi` when AERA has mounted the real
+  vendor, `/odm`, `/system/etc/wifi`, otherwise the ramdisk `/lib/firmware`),
+  points the kernel firmware loader at it, writes the base names (without a
+  trailing newline) into the dhd module parameters and brings `wlan0` up.
+  It does not mount `/vendor` itself: the ramdisk `/vendor` carries AERA's
+  decryption blobs and the bundled firmware is identical to the stock
+  SM-G980F files. It logs to kmsg and to `/tmp/recovery/aera-wifi.log` (+ the
+  recovery log), including the driver's own "firmware path=... nvram
+  path=..." line and, on failure, the driver's kernel log.
 - `recovery/root/system/bin/wpa_supplicant_wrapper`: waits for the
   `vendor.exynos-wifi-sh` oneshot to finish (or runs `exynos_wifi_init`
   itself), then waits for IFF_UP, then
@@ -125,7 +133,8 @@ Wired up in this tree:
   (`bcmdhd_sta.bin_b1`, `bcmdhd_clm.blob`, the `nvram.txt_*` set taken
   from the x1s vendor tree) for ROMs whose vendor image carries none;
   `/lib/firmware` is a default search path of the kernel firmware loader.
-  The phone's own `/vendor/firmware` always wins.
+  Byte-identical to the stock SM-G980F (G980F) vendor blobs; the phone's
+  own `/vendor/firmware` is used when it is mounted.
 - `recovery/root/system/etc/wifi/wpa_supplicant.conf` (+ a ramdisk
   fallback staged at `recovery/root/vendor/etc/wifi/` for AERA's
   wlan.cpp config check)
