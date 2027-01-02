@@ -1,258 +1,258 @@
-== Sat Jan  2 07:16:34 UTC 2027 run=53260141673 sha=c1a55d092221cf37ff775385f861beb33aa2c2a4
+== Sat Jan  2 07:18:36 UTC 2027 run=53260141673 sha=c1a55d092221cf37ff775385f861beb33aa2c2a4
                total        used        free      shared  buff/cache   available
-Mem:           15988        5429        1911          18        8647       10193
-Swap:          28671         204       28467
-/dev/root       146G  114G   32G  79% /
+Mem:           15988        5285        1302          24        9400       10332
+Swap:          28671         195       28476
+/dev/root       146G  115G   31G  79% /
 == oom/kill messages
 == last 250 lines of build.log
-WARNING: system/security/keystore2/aidl/android/security/metrics/EcCurve.aidl:25.5-13: The enumerator 'EC_CURVE_UNSPECIFIED' has a redundant substring 'EC' being defined in 'EcCurve' [-Wredundant-name]
-WARNING: system/security/keystore2/aidl/android/security/metrics/EcCurve.aidl:25.5-13: The enumerator 'EC_CURVE_UNSPECIFIED' has a redundant substring 'CURVE' being defined in 'EcCurve' [-Wredundant-name]
-WARNING: system/security/keystore2/aidl/android/security/metrics/EcCurve.aidl:25.5-13: The enumerator 'CURVE_25519' has a redundant substring 'CURVE' being defined in 'EcCurve' [-Wredundant-name]
-[ 35% 9239/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/HardwareAuthenticatorType.aidl (priority: 18)
-WARNING: system/security/keystore2/aidl/android/security/metrics/HardwareAuthenticatorType.aidl:36.5-31: The enumerator 'AUTH_TYPE_UNSPECIFIED' has a redundant substring 'TYPE' being defined in 'HardwareAuthenticatorType' [-Wredundant-name]
-WARNING: system/security/keystore2/aidl/android/security/metrics/HardwareAuthenticatorType.aidl:36.5-31: The enumerator 'NO_AUTH_TYPE' has a redundant substring 'TYPE' being defined in 'HardwareAuthenticatorType' [-Wredundant-name]
-[ 35% 9240/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/IKeystoreMetrics.aidl (priority: 18)
-[ 35% 9241/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/KeyCreationWithAuthInfo.aidl (priority: 18)
-WARNING: system/security/keystore2/aidl/android/security/metrics/KeyCreationWithAuthInfo.aidl:28.30-45: The enum field 'user_auth_type' has no explicit value. [-Wenum-explicit-default]
-WARNING: system/security/keystore2/aidl/android/security/metrics/KeyCreationWithAuthInfo.aidl:34.18-33: The enum field 'security_level' has no explicit value. [-Wenum-explicit-default]
-[ 35% 9242/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/KeyCreationWithGeneralInfo.aidl (priority: 18)
-WARNING: system/security/keystore2/aidl/android/security/metrics/KeyCreationWithGeneralInfo.aidl:29.14-24: The enum field 'algorithm' has no explicit value. [-Wenum-explicit-default]
-WARNING: system/security/keystore2/aidl/android/security/metrics/KeyCreationWithGeneralInfo.aidl:31.12-21: The enum field 'ec_curve' has no explicit value. [-Wenum-explicit-default]
-WARNING: system/security/keystore2/aidl/android/security/metrics/KeyCreationWithGeneralInfo.aidl:32.14-25: The enum field 'key_origin' has no explicit value. [-Wenum-explicit-default]
-[ 35% 9243/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/KeyCreationWithPurposeAndModesInfo.aidl (priority: 18)
-WARNING: system/security/keystore2/aidl/android/security/metrics/KeyCreationWithPurposeAndModesInfo.aidl:27.14-24: The enum field 'algorithm' has no explicit value. [-Wenum-explicit-default]
-[ 35% 9244/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/KeyOperationWithGeneralInfo.aidl (priority: 18)
-WARNING: system/security/keystore2/aidl/android/security/metrics/KeyOperationWithGeneralInfo.aidl:28.12-20: The enum field 'outcome' has no explicit value. [-Wenum-explicit-default]
-WARNING: system/security/keystore2/aidl/android/security/metrics/KeyOperationWithGeneralInfo.aidl:31.18-33: The enum field 'security_level' has no explicit value. [-Wenum-explicit-default]
-[ 35% 9245/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/KeyOperationWithPurposeAndModesInfo.aidl (priority: 18)
-WARNING: system/security/keystore2/aidl/android/security/metrics/KeyOperationWithPurposeAndModesInfo.aidl:27.12-20: The enum field 'purpose' has no explicit value. [-Wenum-explicit-default]
-[ 35% 9246/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/KeyOrigin.aidl (priority: 18)
-WARNING: system/security/keystore2/aidl/android/security/metrics/KeyOrigin.aidl:25.5-15: The enumerator 'ORIGIN_UNSPECIFIED' has a redundant substring 'ORIGIN' being defined in 'KeyOrigin' [-Wredundant-name]
-[ 35% 9247/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/Keystore2AtomWithOverflow.aidl (priority: 18)
-WARNING: system/security/keystore2/aidl/android/security/metrics/Keystore2AtomWithOverflow.aidl:33.11-19: The enum field 'atom_id' has no explicit value. [-Wenum-explicit-default]
-[ 35% 9248/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/KeystoreAtom.aidl (priority: 18)
-[ 35% 9249/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/KeystoreAtomPayload.aidl (priority: 18)
-[ 35% 9250/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/Outcome.aidl (priority: 18)
-WARNING: system/security/keystore2/aidl/android/security/metrics/Outcome.aidl:25.5-13: The enumerator 'OUTCOME_UNSPECIFIED' has a redundant substring 'OUTCOME' being defined in 'Outcome' [-Wredundant-name]
-[ 35% 9251/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/Purpose.aidl (priority: 18)
-WARNING: system/security/keystore2/aidl/android/security/metrics/Purpose.aidl:25.5-13: The enumerator 'KEY_PURPOSE_UNSPECIFIED' has a redundant substring 'PURPOSE' being defined in 'Purpose' [-Wredundant-name]
-[ 35% 9252/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/RkpError.aidl (priority: 18)
-WARNING: system/security/keystore2/aidl/android/security/metrics/RkpError.aidl:24.5-14: The enumerator 'RKP_ERROR_UNSPECIFIED' has a redundant substring 'RKP' being defined in 'RkpError' [-Wredundant-name]
-WARNING: system/security/keystore2/aidl/android/security/metrics/RkpError.aidl:24.5-14: The enumerator 'RKP_ERROR_UNSPECIFIED' has a redundant substring 'ERROR' being defined in 'RkpError' [-Wredundant-name]
-[ 35% 9253/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/RkpErrorStats.aidl (priority: 18)
-WARNING: system/security/keystore2/aidl/android/security/metrics/RkpErrorStats.aidl:27.13-22: The enum field 'rkpError' has no explicit value. [-Wenum-explicit-default]
-WARNING: system/security/keystore2/aidl/android/security/metrics/RkpErrorStats.aidl:28.18-33: The enum field 'security_level' has no explicit value. [-Wenum-explicit-default]
-[ 35% 9254/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/SecurityLevel.aidl (priority: 18)
-WARNING: system/security/keystore2/aidl/android/security/metrics/SecurityLevel.aidl:24.5-19: The enumerator 'SECURITY_LEVEL_UNSPECIFIED' has a redundant substring 'SECURITY' being defined in 'SecurityLevel' [-Wredundant-name]
-WARNING: system/security/keystore2/aidl/android/security/metrics/SecurityLevel.aidl:24.5-19: The enumerator 'SECURITY_LEVEL_UNSPECIFIED' has a redundant substring 'LEVEL' being defined in 'SecurityLevel' [-Wredundant-name]
-WARNING: system/security/keystore2/aidl/android/security/metrics/SecurityLevel.aidl:24.5-19: The enumerator 'SECURITY_LEVEL_SOFTWARE' has a redundant substring 'SECURITY' being defined in 'SecurityLevel' [-Wredundant-name]
-WARNING: system/security/keystore2/aidl/android/security/metrics/SecurityLevel.aidl:24.5-19: The enumerator 'SECURITY_LEVEL_SOFTWARE' has a redundant substring 'LEVEL' being defined in 'SecurityLevel' [-Wredundant-name]
-WARNING: system/security/keystore2/aidl/android/security/metrics/SecurityLevel.aidl:24.5-19: The enumerator 'SECURITY_LEVEL_TRUSTED_ENVIRONMENT' has a redundant substring 'SECURITY' being defined in 'SecurityLevel' [-Wredundant-name]
-WARNING: system/security/keystore2/aidl/android/security/metrics/SecurityLevel.aidl:24.5-19: The enumerator 'SECURITY_LEVEL_TRUSTED_ENVIRONMENT' has a redundant substring 'LEVEL' being defined in 'SecurityLevel' [-Wredundant-name]
-WARNING: system/security/keystore2/aidl/android/security/metrics/SecurityLevel.aidl:24.5-19: The enumerator 'SECURITY_LEVEL_STRONGBOX' has a redundant substring 'SECURITY' being defined in 'SecurityLevel' [-Wredundant-name]
-WARNING: system/security/keystore2/aidl/android/security/metrics/SecurityLevel.aidl:24.5-19: The enumerator 'SECURITY_LEVEL_STRONGBOX' has a redundant substring 'LEVEL' being defined in 'SecurityLevel' [-Wredundant-name]
-WARNING: system/security/keystore2/aidl/android/security/metrics/SecurityLevel.aidl:24.5-19: The enumerator 'SECURITY_LEVEL_KEYSTORE' has a redundant substring 'SECURITY' being defined in 'SecurityLevel' [-Wredundant-name]
-WARNING: system/security/keystore2/aidl/android/security/metrics/SecurityLevel.aidl:24.5-19: The enumerator 'SECURITY_LEVEL_KEYSTORE' has a redundant substring 'LEVEL' being defined in 'SecurityLevel' [-Wredundant-name]
-[ 35% 9255/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/Storage.aidl (priority: 18)
-WARNING: system/security/keystore2/aidl/android/security/metrics/Storage.aidl:24.5-13: The enumerator 'STORAGE_UNSPECIFIED' has a redundant substring 'STORAGE' being defined in 'Storage' [-Wredundant-name]
-WARNING: system/security/keystore2/aidl/android/security/metrics/Storage.aidl:24.5-13: The enumerator 'LEGACY_STORAGE' has a redundant substring 'STORAGE' being defined in 'Storage' [-Wredundant-name]
-[ 35% 9256/26344] AIDL Rust system/security/keystore2/aidl/android/security/metrics/StorageStats.aidl (priority: 18)
-WARNING: system/security/keystore2/aidl/android/security/metrics/StorageStats.aidl:27.12-25: The enum field 'storage_type' has no explicit value. [-Wenum-explicit-default]
-[ 35% 9257/26344] //system/security/keystore2/aidl:android.security.postprocessor-rust rustc android_security_postprocessor.rs (priority: 18)
-[ 35% 9258/26344] //frameworks/base/core/java:android.security.rkp_aidl-rust rustc android_security_rkp_aidl.rs (priority: 18)
-[ 35% 9259/26344] //system/hardware/interfaces/keystore2/aidl:android.system.keystore2-V1-ndk clang++ android/system/keystore2/AuthenticatorSpec.cpp (priority: 18)
-[ 35% 9260/26344] //system/hardware/interfaces/keystore2/aidl:android.system.keystore2-V1-ndk clang++ android/system/keystore2/Authorization.cpp (priority: 18)
-[ 35% 9261/26344] //system/hardware/interfaces/keystore2/aidl:android.system.keystore2-V1-ndk clang++ android/system/keystore2/CreateOperationResponse.cpp (priority: 18)
-[ 35% 9262/26344] //system/hardware/interfaces/keystore2/aidl:android.system.keystore2-V1-ndk clang++ android/system/keystore2/Domain.cpp (priority: 18)
-[ 35% 9263/26344] //system/hardware/interfaces/keystore2/aidl:android.system.keystore2-V1-ndk clang++ android/system/keystore2/EphemeralStorageKeyResponse.cpp (priority: 18)
-[ 35% 9264/26344] //system/hardware/interfaces/keystore2/aidl:android.system.keystore2-V1-ndk clang++ android/system/keystore2/IKeystoreOperation.cpp (priority: 18)
-[ 35% 9265/26344] //system/hardware/interfaces/keystore2/aidl:android.system.keystore2-V1-ndk clang++ android/system/keystore2/IKeystoreSecurityLevel.cpp (priority: 18)
-[ 35% 9266/26344] //system/hardware/interfaces/keystore2/aidl:android.system.keystore2-V1-ndk clang++ android/system/keystore2/IKeystoreService.cpp (priority: 18)
-[ 35% 9267/26344] //system/hardware/interfaces/keystore2/aidl:android.system.keystore2-V1-ndk clang++ android/system/keystore2/KeyDescriptor.cpp (priority: 18)
-[ 35% 9268/26344] //system/hardware/interfaces/keystore2/aidl:android.system.keystore2-V1-ndk clang++ android/system/keystore2/KeyEntryResponse.cpp (priority: 18)
-[ 35% 9269/26344] //system/hardware/interfaces/keystore2/aidl:android.system.keystore2-V1-ndk clang++ android/system/keystore2/KeyMetadata.cpp (priority: 18)
-[ 35% 9270/26344] //system/hardware/interfaces/keystore2/aidl:android.system.keystore2-V1-ndk clang++ android/system/keystore2/KeyParameters.cpp (priority: 18)
-[ 35% 9271/26344] //system/hardware/interfaces/keystore2/aidl:android.system.keystore2-V1-ndk clang++ android/system/keystore2/KeyPermission.cpp (priority: 18)
-[ 35% 9272/26344] //system/hardware/interfaces/keystore2/aidl:android.system.keystore2-V1-ndk clang++ android/system/keystore2/OperationChallenge.cpp (priority: 18)
-[ 35% 9273/26344] //system/hardware/interfaces/keystore2/aidl:android.system.keystore2-V1-ndk clang++ android/system/keystore2/ResponseCode.cpp (priority: 18)
-[ 35% 9274/26344]  (priority: 18)
-[ 35% 9275/26344] AIDL Rust system/apex/apexd/aidl/android/apex/ApexInfo.aidl (priority: 18)
-WARNING: system/apex/apexd/aidl/android/apex/ApexInfo.aidl:54.14-24: The enum field 'partition' has no explicit value. [-Wenum-explicit-default]
-[ 35% 9276/26344] AIDL Rust system/apex/apexd/aidl/android/apex/ApexInfoList.aidl (priority: 18)
-[ 35% 9277/26344] AIDL Rust system/apex/apexd/aidl/android/apex/ApexSessionInfo.aidl (priority: 18)
-[ 35% 9278/26344] AIDL Rust system/apex/apexd/aidl/android/apex/ApexSessionParams.aidl (priority: 18)
-[ 35% 9279/26344] AIDL Rust system/apex/apexd/aidl/android/apex/CompressedApexInfo.aidl (priority: 18)
-[ 35% 9280/26344] AIDL Rust system/apex/apexd/aidl/android/apex/CompressedApexInfoList.aidl (priority: 18)
-[ 35% 9281/26344] AIDL Rust system/apex/apexd/aidl/android/apex/IApexService.aidl (priority: 18)
-[ 35% 9282/26344] //external/one-true-awk:awkgram.tab.h raw genrule.sbox.textproto (priority: 18)
-[ 35% 9283/26344] //frameworks/base/services/backup:backup_flags aconfig_declarations (priority: 18)
-[ 35% 9284/26344] //external/libcap:cap_names.h generate cap_names.h (priority: 18)
-[ 35% 9285/26344] //system/sepolicy/tests:check_prop_prefix python library archive [linux_glibc] (priority: 18)
-[ 35% 9286/26344] //bionic/libc:crtbegin_dynamic link crtbegin_dynamic.o (priority: 18)
-[ 35% 9287/26344] //bionic/libc:crtend_android clang arch-common/bionic/crtend.S (priority: 18)
-[ 35% 9288/26344] //system/sepolicy/tests:fc_sort embedded python archive [linux_glibc] (priority: 18)
-[ 35% 9289/26344] //system/sepolicy:plat_sepolicy.cil Building cil for plat_sepolicy.cil (priority: 19)
-[ 35% 9290/26344] //external/libdrm:generated_static_table_fourcc_h raw genrule.sbox.textproto (priority: 18)
-[ 35% 9291/26344] //system/core/init:generated_stub_builtin_function_map raw genrule.sbox.textproto (priority: 18)
-[ 35% 9292/26344]  (priority: 18)
-[ 35% 9293/26344] //system/tools/hidl/metadata:hidl_metadata_in_cpp generate metadata.cpp [linux_glibc] (priority: 18)
-[ 35% 9294/26344] //external/perfetto:ipc_plugin link ipc_plugin [linux_glibc] (priority: 18)
-[ 35% 9295/26344] //system/security/keystore2:keystore2_flags aconfig_declarations (priority: 18)
-[ 35% 9296/26344] //external/fmtlib:fmtlib header-abi-dumper src/format.cc (priority: 18)
-[ 35% 9297/26344] //build/make/tools/aconfig/aconfig_storage_read_api:libaconfig_storage_read_api clippy src/lib.rs (priority: 18)
-[ 35% 9298/26344] //external/icu/libandroidicuinit:libandroidicuinit clang++ IcuRegistration.cpp (priority: 18)
-[ 35% 9299/26344] //external/icu/libandroidicuinit:libandroidicuinit clang++ android_icu_init.cpp (priority: 18)
-[ 35% 9300/26344] //system/apex/libs/libapexsupport:libapexsupport header-abi-diff libapexsupport.so.llndk202404.abidiff (priority: 18)
-[ 35% 9301/26344] //system/apex/libs/libapexsupport:libapexsupport header-abi-diff libapexsupport.so.llndk.abidiff (priority: 18)
-[ 35% 9302/26344] //system/apex/libs/libapexsupport:libapexsupport clang stub.c (priority: 18)
-[ 35% 9303/26344] //bionic/libc/async_safe:libasync_safe header-abi-dumper async_safe_log.cpp (priority: 18)
-[ 35% 9304/26344] //system/core/libasyncio:libasyncio clang++ AsyncIO.cpp (priority: 18)
-[ 35% 9305/26344] //frameworks/native/libs/android_runtime_lazy:libandroid_runtime_lazy header-abi-dumper android_runtime_lazy.cpp (priority: 18)
-[ 35% 9306/26344] //system/libbase:libbase header-abi-dumper abi_compatibility.cpp (priority: 18)
-[ 35% 9307/26344] //system/libbase:libbase header-abi-dumper cmsg.cpp (priority: 18)
-[ 35% 9308/26344] //system/libbase:libbase header-abi-dumper chrono_utils.cpp (priority: 18)
-[ 35% 9309/26344] //system/libbase:libbase header-abi-dumper hex.cpp (priority: 18)
-[ 35% 9310/26344] //system/libbase:libbase header-abi-dumper file.cpp (priority: 18)
-[ 35% 9311/26344] //system/libbase:libbase header-abi-dumper mapped_file.cpp (priority: 18)
-[ 35% 9312/26344] //system/libbase:libbase header-abi-dumper parsebool.cpp (priority: 18)
-[ 35% 9313/26344] //system/libbase:libbase header-abi-dumper logging.cpp (priority: 18)
-[ 35% 9314/26344] //system/libbase:libbase header-abi-dumper posix_strerror_r.cpp (priority: 18)
-[ 35% 9315/26344] //system/libbase:libbase header-abi-dumper parsenetaddress.cpp (priority: 18)
-[ 35% 9316/26344] //system/libbase:libbase header-abi-dumper process.cpp (priority: 18)
-[ 35% 9317/26344] //system/libbase:libbase header-abi-dumper properties.cpp (priority: 18)
-[ 35% 9318/26344] //system/libbase:libbase header-abi-dumper result.cpp (priority: 18)
-[ 35% 9319/26344] //system/libbase:libbase header-abi-dumper stringprintf.cpp (priority: 18)
-[ 35% 9320/26344] //system/libbase:libbase header-abi-dumper threads.cpp (priority: 18)
-[ 35% 9321/26344] //system/libbase:libbase header-abi-dumper strings.cpp (priority: 18)
-[ 35% 9322/26344] //system/libbase:libbase header-abi-dumper test_utils.cpp (priority: 18)
-[ 35% 9323/26344] //frameworks/native/libs/binder:libbinder gen aidl (priority: 18)
-[ 35% 9324/26344] //system/libbase:libbase header-abi-dumper errors_unix.cpp (priority: 18)
-[ 35% 9325/26344] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper ibinder.cpp (priority: 18)
-[ 35% 9326/26344] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper libbinder.cpp (priority: 18)
-[ 35% 9327/26344] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper stability.cpp (priority: 18)
-[ 35% 9328/26344] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper parcel.cpp (priority: 18)
-[ 35% 9329/26344] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper status.cpp (priority: 18)
-[ 35% 9330/26344] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper ibinder_jni.cpp (priority: 18)
-[ 35% 9331/26344] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper parcel_jni.cpp (priority: 18)
-[ 35% 9332/26344] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper persistable_bundle.cpp (priority: 18)
-[ 35% 9333/26344] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper process.cpp (priority: 18)
-[ 35% 9334/26344] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper service_manager.cpp (priority: 18)
-[ 35% 9335/26344] //frameworks/native/libs/binder/ndk:libbinder_ndk generate toc libbinder_ndk.so (priority: 18)
-[ 35% 9336/26344] //external/boringssl:libbssl_sys cp out (priority: 18)
-[ 35% 9337/26344] //external/boringssl:libbssl_sys_raw_staticfns static link libbssl_sys_raw_staticfns.a (priority: 18)
-[ 35% 9338/26344] //frameworks/native/libs/binder/ndk:libbinder_ndk header-abi-dumper binder_rpc.cpp (priority: 18)
-[ 35% 9339/26344] //system/incremental_delivery/sysprop:libcom.android.sysprop.incremental clang++ sysprop/IncrementalProperties.sysprop.cpp (priority: 18)
-[ 35% 9340/26344] //external/rust/android-crates-io/crates/chrono:libchrono rustc src/lib.rs (priority: 18)
-[ 35% 9341/26344] //system/core/libcutils:libcutils header-abi-dumper config_utils.cpp (priority: 18)
-[ 35% 9342/26344] //system/core/libcutils:libcutils header-abi-dumper iosched_policy.cpp (priority: 18)
-[ 35% 9343/26344] //system/core/libcutils:libcutils header-abi-dumper load_file.cpp (priority: 18)
-[ 35% 9344/26344] //system/core/libcutils:libcutils header-abi-dumper native_handle.cpp (priority: 18)
-[ 35% 9345/26344] //system/core/libcutils:libcutils header-abi-dumper properties.cpp (priority: 18)
-[ 35% 9346/26344] //system/core/libcutils:libcutils header-abi-dumper record_stream.cpp (priority: 18)
-[ 35% 9347/26344] //system/core/libcutils:libcutils header-abi-dumper strlcpy.c (priority: 18)
-[ 35% 9348/26344] //system/core/libcutils:libcutils header-abi-dumper canned_fs_config.cpp (priority: 18)
-[ 35% 9349/26344] //system/core/libcutils:libcutils header-abi-dumper fs_config.cpp (priority: 18)
-[ 35% 9350/26344] //system/core/libcutils:libcutils header-abi-dumper fs.cpp (priority: 18)
-[ 35% 9351/26344] //system/core/libcutils:libcutils header-abi-dumper hashmap.cpp (priority: 18)
-[ 35% 9352/26344] //system/core/libcutils:libcutils header-abi-dumper multiuser.cpp (priority: 18)
-[ 35% 9353/26344] //system/core/libcutils:libcutils header-abi-dumper str_parms.cpp (priority: 18)
-[ 35% 9354/26344] //system/core/libcutils:libcutils header-abi-dumper android_reboot.cpp (priority: 18)
-[ 35% 9355/26344] //external/boringssl:libcrypto link libcrypto.so (priority: 18)
-[ 35% 9356/26344] //system/core/libcutils:libcutils header-abi-dumper klog.cpp (priority: 18)
-[ 35% 9357/26344] //system/core/libcutils:libcutils header-abi-dumper partition_utils.cpp (priority: 18)
-[ 35% 9358/26344] //system/core/libcutils:libcutils header-abi-dumper trace-dev.cpp (priority: 18)
-[ 35% 9359/26344] //system/core/libcutils:libcutils header-abi-dumper uevent.cpp (priority: 18)
-[ 35% 9360/26344] //system/librustutils:libcutils_bindgen rustc bindings.rs (priority: 18)
-[ 35% 9361/26344] //system/core/libcutils:libcutils_sockets header-abi-dumper sockets.cpp (priority: 18)
-[ 35% 9362/26344] //system/core/libcutils:libcutils header-abi-dumper ashmem-dev.cpp (priority: 18)
-[ 35% 9363/26344] //system/core/libcutils:libcutils_sockets header-abi-dumper socket_inaddr_any_server_unix.cpp (priority: 18)
-[ 35% 9364/26344] //system/core/libcutils:libcutils_sockets header-abi-dumper socket_local_client_unix.cpp (priority: 18)
-[ 35% 9365/26344] //system/core/libcutils:libcutils_sockets header-abi-dumper socket_local_server_unix.cpp (priority: 18)
-[ 35% 9366/26344] //system/core/libcutils:libcutils_sockets header-abi-dumper socket_network_client_unix.cpp (priority: 18)
-[ 35% 9367/26344] //system/core/libcutils:libcutils_sockets header-abi-dumper sockets_unix.cpp (priority: 18)
-[ 35% 9368/26344] //system/core/libcutils:libcutils_sockets clang++ sockets.cpp [linux_glibc] (priority: 18)
-[ 35% 9369/26344] //system/core/libcutils:libcutils_sockets clang++ socket_inaddr_any_server_unix.cpp [linux_glibc] (priority: 18)
-[ 35% 9370/26344] //system/core/libcutils:libcutils_sockets clang++ socket_local_client_unix.cpp [linux_glibc] (priority: 18)
-[ 35% 9371/26344] //system/core/libcutils:libcutils_sockets clang++ socket_local_server_unix.cpp [linux_glibc] (priority: 18)
-[ 35% 9372/26344] //system/core/libcutils:libcutils_sockets clang++ socket_network_client_unix.cpp [linux_glibc] (priority: 18)
-[ 35% 9373/26344] //system/core/libcutils:libcutils_sockets clang++ sockets_unix.cpp [linux_glibc] (priority: 18)
-[ 35% 9374/26344] //bionic/libdl:libdl_android strip libdl_android.so (priority: 18)
-[ 35% 9375/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang encoding.c (priority: 18)
-[ 35% 9376/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang errcode.c (priority: 18)
-[ 35% 9377/26344] //system/core/libcutils:libcutils_sockets header-abi-dumper android_get_control_file.cpp (priority: 18)
-[ 35% 9378/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang feature.c (priority: 18)
-[ 35% 9379/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang fgetflags.c (priority: 18)
-[ 35% 9380/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang fsetflags.c (priority: 18)
-[ 35% 9381/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang fgetproject.c (priority: 18)
-[ 35% 9382/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang fsetproject.c (priority: 18)
-[ 35% 9383/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang fgetversion.c (priority: 18)
-[ 35% 9384/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang fsetversion.c (priority: 18)
-[ 35% 9385/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang getflags.c (priority: 18)
-[ 35% 9386/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang getversion.c (priority: 18)
-[ 35% 9387/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang hashstr.c (priority: 18)
-[ 35% 9388/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang iod.c (priority: 18)
-[ 35% 9389/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang ljs.c (priority: 18)
-[ 35% 9390/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang ls.c (priority: 18)
-[ 35% 9391/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang mntopts.c (priority: 18)
-[ 35% 9392/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang parse_num.c (priority: 18)
-[ 35% 9393/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang pe.c (priority: 18)
-[ 35% 9394/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang pf.c (priority: 18)
-[ 35% 9395/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang ps.c (priority: 18)
-[ 35% 9396/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang setflags.c (priority: 18)
-[ 35% 9397/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang setversion.c (priority: 18)
-[ 35% 9398/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang uuid.c (priority: 18)
-[ 35% 9399/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang ostype.c (priority: 18)
-[ 35% 9400/26344] //external/e2fsprogs/lib/e2p:libext2_e2p clang percent.c (priority: 18)
-[ 35% 9401/26344] //external/e2fsprogs/misc:libext2_misc clang create_inode.c (priority: 18)
-[ 35% 9402/26344] //external/e2fsprogs/lib/support:libext2_quota generate toc libext2_quota.so (priority: 18)
-[ 35% 9403/26344] //external/e2fsprogs/misc:libext2_misc strip libext2_misc.so (priority: 18)
-[ 35% 9404/26344] //system/extras/libfec:libfec link libfec.so (priority: 18)
-[ 35% 9405/26344] //external/rust/android-crates-io/crates/hashbrown:libhashbrown rustc src/lib.rs (priority: 18)
-[ 35% 9406/26344] //external/rust/android-crates-io/crates/icu_provider_baked:libicu_provider_baked rustc src/lib.rs (priority: 18)
-[ 35% 9407/26344] //external/icu/icu4c/source:libicuuc_stubdata clang++ stubdata/stubdata.cpp (priority: 18)
-[ 35% 9408/26344] //external/jsoncpp:libjsoncpp link libjsoncpp.so (priority: 18)
-[ 35% 9409/26344] //external/jsoncpp:libjsoncpp static link libjsoncpp.a (priority: 18)
-[ 35% 9410/26344] //system/libvintf:libkernelconfigs clang++ KernelConfigs.cpp [linux_glibc] (priority: 18)
-[ 35% 9411/26344] //system/libvintf:libkernelconfigs clang++ KernelConfigParser.cpp [linux_glibc] (priority: 18)
-[ 35% 9412/26344] //system/security/keystore2/aaid:libkeystore2_aaid generate toc libkeystore2_aaid.so (priority: 18)
-[ 35% 9413/26344] //system/security/keystore2/aaid:libkeystore2_aaid_bindgen rustc bindings.rs (priority: 18)
-[ 35% 9414/26344] //system/security/keystore2/apc_compat:libkeystore2_apc_compat generate toc libkeystore2_apc_compat.so (priority: 18)
-[ 35% 9415/26344] //system/security/keystore2/apc_compat:libkeystore2_apc_compat_bindgen rustc bindings.rs (priority: 18)
-[ 35% 9416/26344] //system/security/keystore2/src/crypto:libkeystore2_crypto_bindgen rustc bindings.rs (priority: 18)
-[ 35% 9417/26344] //system/security/keystore2/src/hal_instance_names:libkeystore2_hal_names_cpp static link libkeystore2_hal_names_cpp.a (priority: 18)
-[ 35% 9418/26344] //system/security/keystore2/src/km_compat:libkm_compat_service generate toc libkm_compat_service.so (priority: 18)
-[ 35% 9419/26344] //packages/modules/Gki/libkver:libkver clang++ kernel_release.cpp [linux_glibc] (priority: 18)
-[ 35% 9420/26344] //packages/modules/Gki/libkver:libkver clang++ kmi_version.cpp [linux_glibc] (priority: 18)
-[ 35% 9421/26344] //packages/modules/Gki/libkver:libkver clang++ utils.cpp [linux_glibc] (priority: 18)
-[ 35% 9422/26344] //external/rust/android-crates-io/crates/libsqlite3-sys:liblibsqlite3_sys cp out (priority: 18)
-[ 35% 9423/26344] //system/logging/rust:liblog_event_list rustc liblog_event_list.rs (priority: 18)
-[ 35% 9424/26344] //system/logging/rust:liblogger clippy logger.rs (priority: 18)
-[ 35% 9425/26344] //system/core/fs_mgr:libfs_mgr link libfs_mgr.so (priority: 18)
-[ 35% 9426/26344] //system/extras/partition_tools:liblpdump protoc dynamic_partitions_device_info.proto (priority: 18)
-[ 35% 9427/26344] AIDL cpp system/extras/partition_tools/aidl/android/lpdump/ILpdump.aidl (priority: 18)
-[ 35% 9428/26344] //system/core/fs_mgr/liblp:liblp link liblp.so (priority: 18)
-[ 35% 9429/26344] //system/security/keystore2/message_macro:libmessage_macro rustc src/lib.rs (priority: 18)
-[ 35% 9430/26344] //external/lzma:liblzma link liblzma.so (priority: 18)
-[ 35% 9431/26344] //bootable/recovery/otautil:libotautil clang++ asn1_decoder.cpp (priority: 18)
-[ 35% 9432/26344] //bootable/recovery/otautil:libotautil clang++ dirutil.cpp (priority: 18)
-[ 35% 9433/26344] //bootable/recovery/otautil:libotautil clang++ package.cpp (priority: 18)
-[ 35% 9434/26344] //bootable/recovery/otautil:libotautil clang++ paths.cpp (priority: 18)
-[ 35% 9435/26344] //bootable/recovery/otautil:libotautil clang++ rangeset.cpp (priority: 18)
-[ 35% 9436/26344] //bootable/recovery/otautil:libotautil clang++ sysutil.cpp (priority: 18)
-[ 35% 9437/26344] //bootable/recovery/otautil:libotautil clang++ verifier.cpp (priority: 18)
-[ 35% 9438/26344] //external/libpng:libpng strip libpng.so (priority: 18)
-[ 35% 9439/26344] //external/rust/android-crates-io/crates/potential_utf:libpotential_utf rustc src/lib.rs (priority: 18)
-[ 35% 9440/26344] //external/rust/android-crates-io/crates/ppv-lite86:libppv_lite86 rustc src/lib.rs (priority: 18)
-[ 35% 9441/26344] //system/core/libprocessgroup:libprocessgroup clang++ cgroup_map.cpp (priority: 18)
-[ 35% 9442/26344] //system/core/libprocessgroup:libprocessgroup clang++ processgroup.cpp (priority: 18)
-[ 35% 9443/26344] //system/core/libprocessgroup:libprocessgroup clang++ sched_policy.cpp (priority: 18)
-[ 35% 9444/26344] //system/core/libprocessgroup:libprocessgroup clang++ task_profiles.cpp (priority: 18)
-[ 35% 9445/26344] //system/core/libprocessgroup/util:libprocessgroup_util static link libprocessgroup_util.a (priority: 18)
-[ 35% 9446/26344] //system/core/libprocessgroup/util:libprocessgroup_util clang++ cgroup_controller.cpp [linux_glibc] (priority: 18)
-[ 35% 9447/26344] //system/core/libprocessgroup/util:libprocessgroup_util clang++ cgroup_descriptor.cpp [linux_glibc] (priority: 18)
-[ 35% 9448/26344] //system/core/libprocessgroup/util:libprocessgroup_util clang++ util.cpp [linux_glibc] (priority: 18)
-[ 35% 9449/26344] //external/rust/android-crates-io/crates/nix:libnix rustc src/lib.rs (priority: 18)
-[ 35% 9450/26344] //external/protobuf:libprotobuf-cpp-lite strip libprotobuf-cpp-lite.so (priority: 18)
-[ 35% 9451/26344] //external/protobuf:libprotobuf-cpp-full link libprotobuf-cpp-full.so (priority: 18)
-[ 35% 9452/26344] //external/rust/android-crates-io/crates/rand_core:librand_core rustc src/lib.rs (priority: 18)
+[ 42% 11151/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pDirInfo.cpp (priority: 15)
+[ 42% 11152/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pDiscoveryInfo.cpp (priority: 15)
+[ 42% 11153/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pExtListenInfo.cpp (priority: 15)
+[ 42% 11154/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pFrameTypeMask.cpp (priority: 15)
+[ 42% 11155/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pGroupCapabilityMask.cpp (priority: 15)
+[ 42% 11156/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pGoNegotiationReqEventParams.cpp (priority: 15)
+[ 42% 11157/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pGroupStartedEventParams.cpp (priority: 15)
+[ 42% 11158/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pInvitationEventParams.cpp (priority: 15)
+[ 42% 11159/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pPairingBootstrappingMethodMask.cpp (priority: 15)
+[ 42% 11160/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pPeerClientDisconnectedEventParams.cpp (priority: 15)
+[ 42% 11161/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pProvDiscStatusCode.cpp (priority: 15)
+[ 42% 11162/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pPeerClientJoinedEventParams.cpp (priority: 15)
+[ 42% 11163/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pProvisionDiscoveryParams.cpp (priority: 15)
+[ 42% 11164/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pProvisionDiscoveryCompletedEventParams.cpp (priority: 15)
+[ 42% 11165/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pScanType.cpp (priority: 15)
+[ 42% 11166/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pStatusCode.cpp (priority: 15)
+[ 42% 11167/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pReinvokePersistentGroupParams.cpp (priority: 15)
+[ 42% 11168/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pUsdBasedServiceAdvertisementConfig.cpp (priority: 15)
+[ 42% 11169/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pUsdBasedServiceDiscoveryConfig.cpp (priority: 15)
+[ 42% 11170/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/PairwiseCipherMask.cpp (priority: 15)
+[ 42% 11171/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/P2pUsdBasedServiceDiscoveryResultParams.cpp (priority: 15)
+[ 42% 11172/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/PmkSaCacheData.cpp (priority: 15)
+[ 42% 11173/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/PortRange.cpp (priority: 15)
+[ 42% 11174/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/ProtoMask.cpp (priority: 15)
+[ 42% 11175/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/ProtocolNextHeader.cpp (priority: 15)
+[ 42% 11176/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/QosCharacteristics.cpp (priority: 15)
+In file included from out/soong/.intermediates/hardware/interfaces/wifi/supplicant/aidl/android.hardware.wifi.supplicant-V4-ndk-source/gen/android/hardware/wifi/supplicant/QosCharacteristics.cpp:9:
+In file included from out/soong/.intermediates/hardware/interfaces/wifi/supplicant/aidl/android.hardware.wifi.supplicant-V4-ndk-source/gen/include/aidl/android/hardware/wifi/supplicant/QosCharacteristics.h:16:
+In file included from prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/vector:3022:
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/locale:3288:1: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+ 3288 | wstring_convert<_Codecvt, _Elem, _WideAlloc, _ByteAlloc>::to_bytes(const _Elem* __frm, const _Elem* __frm_end) {
+      | ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/locale:3187:70: note: in instantiation of member function 'std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>::to_bytes' requested here
+ 3187 |   _LIBCPP_HIDE_FROM_ABI byte_string to_bytes(_Elem __wchar) { return to_bytes(&__wchar, &__wchar + 1); }
+      |                                                                      ^
+frameworks/native/libs/binder/ndk/include_cpp/android/binder_to_string.h:157:84: note: in instantiation of member function 'std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>::to_bytes' requested here
+  157 |         return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>().to_bytes(t);
+      |                                                                                    ^
+out/soong/.intermediates/hardware/interfaces/wifi/supplicant/aidl/android.hardware.wifi.supplicant-V4-ndk-source/gen/include/aidl/android/hardware/wifi/supplicant/QosCharacteristics.h:93:65: note: in instantiation of function template specialization 'android::internal::ToString<char16_t>' requested here
+   93 |     _aidl_os << ", maxMsduSizeOctets: " << ::android::internal::ToString(maxMsduSizeOctets);
+      |                                                                 ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/locale:3145:28: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+ 3145 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+      |                            ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:715:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  715 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:688:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  688 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+1 warning generated.
+[ 42% 11177/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/QosPolicyClassifierParams.cpp (priority: 15)
+[ 42% 11178/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/QosPolicyClassifierParamsMask.cpp (priority: 15)
+[ 42% 11179/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/QosPolicyRequestType.cpp (priority: 15)
+[ 42% 11180/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/QosPolicyData.cpp (priority: 15)
+[ 42% 11181/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/QosPolicyScsData.cpp (priority: 15)
+In file included from out/soong/.intermediates/hardware/interfaces/wifi/supplicant/aidl/android.hardware.wifi.supplicant-V4-ndk-source/gen/android/hardware/wifi/supplicant/QosPolicyScsData.cpp:9:
+In file included from out/soong/.intermediates/hardware/interfaces/wifi/supplicant/aidl/android.hardware.wifi.supplicant-V4-ndk-source/gen/include/aidl/android/hardware/wifi/supplicant/QosPolicyScsData.h:16:
+In file included from prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/vector:3022:
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/locale:3288:1: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+ 3288 | wstring_convert<_Codecvt, _Elem, _WideAlloc, _ByteAlloc>::to_bytes(const _Elem* __frm, const _Elem* __frm_end) {
+      | ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/locale:3187:70: note: in instantiation of member function 'std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>::to_bytes' requested here
+ 3187 |   _LIBCPP_HIDE_FROM_ABI byte_string to_bytes(_Elem __wchar) { return to_bytes(&__wchar, &__wchar + 1); }
+      |                                                                      ^
+frameworks/native/libs/binder/ndk/include_cpp/android/binder_to_string.h:157:84: note: in instantiation of member function 'std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>::to_bytes' requested here
+  157 |         return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>().to_bytes(t);
+      |                                                                                    ^
+out/soong/.intermediates/hardware/interfaces/wifi/supplicant/aidl/android.hardware.wifi.supplicant-V4-ndk-source/gen/include/aidl/android/hardware/wifi/supplicant/QosCharacteristics.h:93:65: note: in instantiation of function template specialization 'android::internal::ToString<char16_t>' requested here
+   93 |     _aidl_os << ", maxMsduSizeOctets: " << ::android::internal::ToString(maxMsduSizeOctets);
+      |                                                                 ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/locale:3145:28: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+ 3145 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+      |                            ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:715:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  715 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:688:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  688 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+1 warning generated.
+[ 42% 11182/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/QosPolicyScsRequestStatusCode.cpp (priority: 15)
+[ 42% 11183/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/QosPolicyScsRequestStatus.cpp (priority: 15)
+[ 42% 11184/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/QosPolicyScsResponseStatusCode.cpp (priority: 15)
+[ 42% 11185/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/QosPolicyScsResponseStatus.cpp (priority: 15)
+[ 42% 11186/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/QosPolicyStatusCode.cpp (priority: 15)
+[ 42% 11187/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/QosPolicyStatus.cpp (priority: 15)
+[ 42% 11188/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/RxFilterType.cpp (priority: 15)
+[ 42% 11189/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/SaeH2eMode.cpp (priority: 15)
+[ 42% 11190/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/StaIfaceCallbackState.cpp (priority: 15)
+[ 42% 11191/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/StaIfaceReasonCode.cpp (priority: 15)
+[ 42% 11192/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/SignalPollResult.cpp (priority: 15)
+[ 42% 11193/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/StaIfaceStatusCode.cpp (priority: 15)
+[ 42% 11194/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/SupplicantStatusCode.cpp (priority: 15)
+[ 42% 11195/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/TlsVersion.cpp (priority: 15)
+[ 42% 11196/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/SupplicantStateChangeData.cpp (priority: 15)
+[ 42% 11197/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/TransitionDisableIndication.cpp (priority: 15)
+[ 42% 11198/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/UsdBaseConfig.cpp (priority: 15)
+[ 42% 11199/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/UsdCapabilities.cpp (priority: 15)
+[ 42% 11200/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/UsdMessageInfo.cpp (priority: 15)
+[ 42% 11201/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/UsdPublishTransmissionType.cpp (priority: 15)
+[ 42% 11202/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/UsdPublishConfig.cpp (priority: 15)
+[ 42% 11203/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/UsdServiceProtoType.cpp (priority: 15)
+[ 42% 11204/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/UsdServiceDiscoveryInfo.cpp (priority: 15)
+[ 42% 11205/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/UsdTerminateReasonCode.cpp (priority: 15)
+[ 42% 11206/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/WifiChannelWidthInMhz.cpp (priority: 15)
+[ 42% 11207/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/UsdSubscribeConfig.cpp (priority: 15)
+[ 42% 11208/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/WifiTechnology.cpp (priority: 15)
+[ 42% 11209/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/WpaDriverCapabilitiesMask.cpp (priority: 15)
+[ 42% 11210/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/WpsConfigError.cpp (priority: 15)
+[ 42% 11211/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/WpsConfigMethods.cpp (priority: 15)
+[ 42% 11212/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/WpsDevPasswordId.cpp (priority: 15)
+[ 42% 11213/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/WpsErrorIndication.cpp (priority: 15)
+[ 42% 11214/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk clang++ android/hardware/wifi/supplicant/WpsProvisionMethod.cpp (priority: 15)
+[ 42% 11215/26344] //system/security/keystore2/aidl:android.security.apc-ndk clang++ android/security/apc/IConfirmationCallback.cpp (priority: 15)
+[ 42% 11216/26344] //system/libhidl/transport/token/1.0:android.hidl.token@1.0 clang++ android/hidl/token/1.0/TokenManagerAll.cpp (priority: 15)
+[ 42% 11217/26344] //system/security/keystore2/aidl:android.security.apc-ndk clang++ android/security/apc/ResponseCode.cpp (priority: 15)
+[ 42% 11218/26344] create /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/.intermediates/system/security/keystore2/aidl/android.security.authorization-ndk-source/gen/timestamp (priority: 15)
+[ 42% 11219/26344] //system/security/keystore2/aidl:android.security.apc-ndk clang++ android/security/apc/IProtectedConfirmation.cpp (priority: 15)
+[ 42% 11220/26344] create /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/.intermediates/system/security/keystore2/aidl/android.security.maintenance-ndk-source/gen/timestamp (priority: 15)
+[ 42% 11221/26344] //system/hardware/interfaces/keystore2/aidl:android.system.keystore2-V1-ndk generate toc android.system.keystore2-V1-ndk.so (priority: 15)
+[ 42% 11222/26344] create /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/.intermediates/system/hardware/interfaces/vold/android.system.vold-V1-cpp-source/gen/timestamp (priority: 15)
+[ 42% 11223/26344] AIDL CHECK API: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/.intermediates/system/hardware/interfaces/vold/android.system.vold_interface/dump against system/hardware/interfaces/vold/aidl_api/android.system.vold/current (priority: 15)
+[ 42% 11224/26344] Verify system/hardware/interfaces/vold/aidl_api/android.system.vold/1 files have not been modified (priority: 15)
+[ 42% 11225/26344]  (priority: 15)
+[ 42% 11226/26344] //system/apex/apexd:apex-info-list raw cpp.sbox.textproto (priority: 15)
+[ 42% 11227/26344] AIDL CHECK API: system/hardware/interfaces/vold/aidl_api/android.system.vold/current against system/hardware/interfaces/vold/aidl_api/android.system.vold/1 (priority: 15)
+[ 42% 11228/26344] //external/one-true-awk:awk-maketab clang maketab.c [linux_glibc] (priority: 15)
+[ 42% 11229/26344]  (priority: 15)
+[ 42% 11230/26344] //system/libvintf:assemble_vintf clang++ assemble_vintf_main.cpp [linux_glibc] (priority: 15)
+[ 42% 11231/26344] //external/bc:bc-version.h raw genrule.sbox.textproto (priority: 15)
+[ 42% 11232/26344] //frameworks/base/libs/androidfw:backup_flags_cc_lib clang++ com_android_server_backup.cc (priority: 15)
+[ 42% 11233/26344] //build/make/tools:check_elf_file python library archive [linux_glibc] (priority: 15)
+[ 42% 11234/26344] //system/sepolicy/tools:checkfc clang checkfc.c [linux_glibc] (priority: 15)
+[ 42% 11235/26344] //bionic/libc:crt_pad_segment clang arch-common/bionic/crt_pad_segment.S [apex31] (priority: 15)
+[ 42% 11236/26344] //bionic/libc:crtbegin_dynamic remove addrsig crtbegin_dynamic.o (priority: 15)
+[ 42% 11237/26344] //bionic/libc:crtbegin_dynamic clang arch-common/bionic/crtbegin.c (priority: 15)
+[ 42% 11238/26344] //bionic/libc:crtbrand clang arch-common/bionic/crtbrand.S (priority: 15)
+[ 42% 11239/26344] cp /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/.intermediates/bionic/libc/crtend_android/android_recovery_arm64_armv8-2a-dotprod/crtend_android.o (priority: 15)
+[ 42% 11240/26344] //bionic/libc:crtend_so clang arch-common/bionic/crtend_so.S [apex31] (priority: 15)
+[ 42% 11241/26344] //bionic/libc:crtbegin_so link crtbegin_so.o [apex31] (priority: 15)
+[ 42% 11242/26344] //external/e2fsprogs/misc:e2freefrag strip e2freefrag (priority: 15)
+[ 42% 11243/26344] //external/e2fsprogs/contrib/android:e2fsdroid strip e2fsdroid (priority: 15)
+[ 42% 11244/26344] //external/e2fsprogs/contrib/android:e2fsdroid.recovery clang e2fsdroid.c (priority: 15)
+[ 42% 11245/26344] //external/e2fsprogs/contrib/android:e2fsdroid.recovery clang block_range.c (priority: 15)
+[ 42% 11246/26344] //external/e2fsprogs/contrib/android:e2fsdroid.recovery clang fsmap.c (priority: 15)
+[ 42% 11247/26344] //external/e2fsprogs/contrib/android:e2fsdroid.recovery clang block_list.c (priority: 15)
+[ 42% 11248/26344] //external/e2fsprogs/contrib/android:e2fsdroid.recovery clang base_fs.c (priority: 15)
+[ 42% 11249/26344] //external/e2fsprogs/contrib/android:e2fsdroid.recovery clang perms.c (priority: 15)
+[ 42% 11250/26344] //system/sepolicy:file_contexts.device.tmp raw genrule.sbox.textproto (priority: 15)
+[ 42% 11251/26344] //external/e2fsprogs/contrib/android:e2fsdroid.recovery clang basefs_allocator.c (priority: 15)
+[ 42% 11252/26344] //external/fmtlib:fmtlib clang++ src/format.cc [apex31] (priority: 15)
+[ 42% 11253/26344]  (priority: 15)
+[ 42% 11254/26344]  (priority: 15)
+[ 42% 11255/26344] //system/core/init:host_init_verifier clang++ check_builtins.cpp [linux_glibc] (priority: 15)
+[ 42% 11256/26344] //system/core/init:host_init_verifier clang++ host_import_parser.cpp [linux_glibc] (priority: 15)
+[ 42% 11257/26344] //system/core/init:host_init_verifier clang++ host_init_verifier.cpp [linux_glibc] (priority: 15)
+system/core/init/host_init_verifier.cpp:108:19: warning: ISO C++ requires field designators to be specified in declaration order; field 'pw_dir' will be initialized after field 'pw_uid' [-Wreorder-init-list]
+  108 |         .pw_uid = 0,
+      |         ~~~~~~~~~~^
+system/core/init/host_init_verifier.cpp:107:19: note: previous initialization for field 'pw_dir' is here
+  107 |         .pw_dir = static_dir,
+      |                   ^~~~~~~~~~
+1 warning generated.
+[ 42% 11258/26344] //system/core/init:host_init_verifier clang++ interface_utils.cpp [linux_glibc] (priority: 15)
+[ 42% 11259/26344] //system/core/init:host_init_verifier clang++ action.cpp [linux_glibc] (priority: 15)
+[ 42% 11260/26344] //system/core/init:host_init_verifier clang++ action_manager.cpp [linux_glibc] (priority: 15)
+[ 42% 11261/26344] //system/core/init:host_init_verifier clang++ capabilities.cpp [linux_glibc] (priority: 15)
+[ 42% 11262/26344] //system/core/init:host_init_verifier clang++ action_parser.cpp [linux_glibc] (priority: 15)
+[ 42% 11263/26344] //system/core/init:host_init_verifier clang++ epoll.cpp [linux_glibc] (priority: 15)
+[ 42% 11264/26344] //system/core/init:host_init_verifier clang++ import_parser.cpp [linux_glibc] (priority: 15)
+[ 42% 11265/26344] //system/core/init:host_init_verifier clang++ interprocess_fifo.cpp [linux_glibc] (priority: 15)
+[ 42% 11266/26344] //system/core/init:host_init_verifier clang++ keychords.cpp [linux_glibc] (priority: 15)
+[ 42% 11267/26344] //system/core/init:host_init_verifier clang++ property_type.cpp [linux_glibc] (priority: 15)
+[ 42% 11268/26344] //system/core/init:host_init_verifier clang++ parser.cpp [linux_glibc] (priority: 15)
+[ 42% 11269/26344] //system/core/init:host_init_verifier clang++ rlimit_parser.cpp [linux_glibc] (priority: 15)
+[ 42% 11270/26344] //system/core/init:host_init_verifier clang++ service.cpp [linux_glibc] (priority: 15)
+system/core/init/service.cpp:490:14: warning: 'setProcessGroupSwappiness' is deprecated: Unsupported in memcg v2 [-Wdeprecated-declarations]
+  490 |         if (!setProcessGroupSwappiness(uid(), pid_, swappiness_)) {
+      |              ^
+system/core/libprocessgroup/include/processgroup/processgroup.h:82:3: note: 'setProcessGroupSwappiness' has been explicitly marked deprecated here
+   82 | [[deprecated("Unsupported in memcg v2")]]
+      |   ^
+1 warning generated.
+[ 42% 11271/26344] //system/core/init:host_init_verifier clang++ service_list.cpp [linux_glibc] (priority: 15)
+[ 42% 11272/26344] //system/core/init:host_init_verifier clang++ service_parser.cpp [linux_glibc] (priority: 15)
+[ 42% 11273/26344] //system/core/init:host_init_verifier clang++ service_utils.cpp [linux_glibc] (priority: 15)
+[ 42% 11274/26344] //system/core/init:host_init_verifier clang++ subcontext.cpp [linux_glibc] (priority: 15)
+[ 42% 11275/26344] //system/core/init:host_init_verifier clang++ tokenizer.cpp [linux_glibc] (priority: 15)
+[ 42% 11276/26344] //system/core/init:host_init_verifier clang++ proto/system/core/init/subcontext.pb.cc [linux_glibc] (priority: 15)
+[ 42% 11277/26344] //system/core/init:host_init_verifier clang++ util.cpp [linux_glibc] (priority: 15)
+[ 42% 11278/26344] //packages/modules/adb:libadb_sysdeps strip libadb_sysdeps.so (priority: 15)
+[ 42% 11279/26344] //packages/modules/adb/proto:libadb_protos strip libadb_protos.so (priority: 15)
+[ 42% 11280/26344] //frameworks/native/libs/adbd_auth:libadbd_auth clang++ adbd_auth.cpp (priority: 15)
+[ 42% 11281/26344] //packages/modules/adb/libs/libadbd_fs:libadbd_fs clang++ adbd_fs.cpp (priority: 15)
+[ 42% 11282/26344] //system/tools/aidl/metadata:libaidlmetadata static link libaidlmetadata.a [linux_glibc] (priority: 15)
+[ 42% 11283/26344] //frameworks/base/libs/androidfw:libandroidfw_pathutils clang++ PathUtils.cpp (priority: 15)
+[ 42% 11284/26344] //system/libvintf:libassemblevintf static link libassemblevintf.a [linux_glibc] (priority: 15)
+[ 42% 11285/26344] //packages/modules/adb/proto:libapp_processes_protos_lite clang++ proto/packages/modules/adb/proto/app_processes.pb.cc (priority: 15)
+[ 42% 11286/26344] //system/core/libasyncio:libasyncio clang++ AsyncIO.cpp (priority: 15)
+[ 42% 11287/26344] //system/core/libasyncio:libasyncio generate toc libasyncio.so (priority: 15)
+[ 42% 11288/26344] //hardware/interfaces/boot/aidl/client:libboot_control_client clang++ BootControlClient.cpp (priority: 15)
+[ 42% 11289/26344] //bootable/recovery/bootloader_message:libbootloader_message strip libbootloader_message.so (priority: 15)
+[ 42% 11290/26344] //bootable/recovery/bootloader_message:libbootloader_message clang++ bootloader_message.cpp (priority: 15)
+[ 42% 11291/26344] //prebuilts/clang/host/linux-x86:libc++ prebuilt shared library [apex31] (priority: 15)
+[ 42% 11292/26344] //external/libcap:libcap clang libcap/cap_alloc.c (priority: 15)
+[ 42% 11293/26344] //external/libcap:libcap clang libcap/cap_extint.c (priority: 15)
+[ 42% 11294/26344] //external/libcap:libcap clang libcap/cap_file.c (priority: 15)
+[ 42% 11295/26344] //external/libcap:libcap clang libcap/cap_flag.c (priority: 15)
+[ 42% 11296/26344] //external/libcap:libcap clang libcap/cap_proc.c (priority: 15)
+[ 42% 11297/26344] //external/libcap:libcap clang libcap/cap_text.c (priority: 15)
+[ 42% 11298/26344] //external/libcap:libcap static link libcap.a [linux_glibc] (priority: 15)
+[ 42% 11299/26344] //system/core/healthd:libcharger_sysprop sysprop charger.sysprop (priority: 15)
+[ 42% 11300/26344] //external/boringssl:libcrypto generate toc libcrypto.so (priority: 15)
+[ 42% 11301/26344] //system/core/libcutils:libcutils static link libcutils.a (priority: 15)
+[ 42% 11302/26344] //system/core/libcutils:libcutils generate toc libcutils.so [linux_glibc] (priority: 15)
+[ 42% 11303/26344] //external/libdrm:libdrm clang xf86drm.c (priority: 15)
+[ 42% 11304/26344] //external/libdrm:libdrm clang xf86drmHash.c (priority: 15)
+[ 42% 11305/26344] //external/libdrm:libdrm clang xf86drmRandom.c (priority: 15)
+[ 42% 11306/26344] //external/libdrm:libdrm clang xf86drmSL.c (priority: 15)
+[ 42% 11307/26344] //external/libdrm:libdrm clang xf86drmMode.c (priority: 15)
+[ 42% 11308/26344] //external/e2fsprogs/lib/e2p:libext2_e2p link libext2_e2p.so (priority: 15)
+[ 42% 11309/26344] //external/e2fsprogs/lib/e2p:libext2_e2p generate toc libext2_e2p.so (priority: 15)
+[ 42% 11310/26344] //external/e2fsprogs/misc:libext2_misc generate toc libext2_misc.so (priority: 15)
+[ 42% 11311/26344] //external/f2fs-tools:libf2fs_fmt clang lib/libf2fs.c (priority: 15)
+[ 42% 11312/26344] //external/f2fs-tools:libf2fs_fmt clang lib/libf2fs_zoned.c (priority: 15)
+[ 42% 11313/26344] //external/f2fs-tools:libf2fs_fmt clang lib/nls_utf8.c (priority: 15)
+[ 42% 11314/26344] //external/f2fs-tools:libf2fs_fmt clang mkfs/f2fs_format.c (priority: 15)
+[ 42% 11315/26344] //external/f2fs-tools:libf2fs_fmt clang mkfs/f2fs_format_utils.c (priority: 15)
+[ 42% 11316/26344] //frameworks/native/libs/binder:libbinder link libbinder.so (priority: 15)
+[ 42% 11317/26344] //system/core/fs_mgr/libfstab:libfstab static link libfstab.a [linux_glibc] (priority: 15)
+[ 42% 11318/26344] //external/freetype:libft2 strip libft2.so (priority: 15)
+[ 42% 11319/26344] //external/ntfs-3g:libfuse-lite clang libfuse-lite/fuse.c (priority: 15)
+[ 42% 11320/26344] //external/ntfs-3g:libfuse-lite clang libfuse-lite/fuse_kern_chan.c (priority: 15)
+[ 42% 11321/26344] //external/ntfs-3g:libfuse-lite clang libfuse-lite/fuse_loop.c (priority: 15)
+[ 42% 11322/26344] //external/ntfs-3g:libfuse-lite clang libfuse-lite/fuse_lowlevel.c (priority: 15)
+[ 42% 11323/26344] //external/ntfs-3g:libfuse-lite clang libfuse-lite/fuse_opt.c (priority: 15)
+[ 42% 11324/26344] //external/ntfs-3g:libfuse-lite clang libfuse-lite/fuse_session.c (priority: 15)
+[ 42% 11325/26344] //external/ntfs-3g:libfuse-lite clang libfuse-lite/fuse_signals.c (priority: 15)
+[ 42% 11326/26344] //external/ntfs-3g:libfuse-lite clang libfuse-lite/fusermount.c (priority: 15)
+[ 42% 11327/26344] //external/ntfs-3g:libfuse-lite clang libfuse-lite/helper.c (priority: 15)
+[ 43% 11328/26344] //external/ntfs-3g:libfuse-lite clang libfuse-lite/mount.c (priority: 15)
+[ 43% 11329/26344] //external/ntfs-3g:libfuse-lite clang libfuse-lite/mount_util.c (priority: 15)
+[ 43% 11330/26344] //bootable/recovery/fuse_sideload:libfusesideload strip libfusesideload.so (priority: 15)
+[ 43% 11331/26344] //system/core/gatekeeperd:libgatekeeper_aidl raw aidl.sbox.textproto (priority: 15)
+[ 43% 11332/26344] //system/sepolicy/compat/libgenfslabelsversion:libgenfslabelsversion.ffi clippy src/lib.rs (priority: 15)
+[ 43% 11333/26344] //system/gsid:libgsi link libgsi.so (priority: 15)
+[ 43% 11334/26344] //system/tools/hidl/utils:libhidl-gen-utils strip libhidl-gen-utils.so (priority: 15)
+[ 43% 11335/26344] //system/tools/hidl/utils:libhidl-gen-utils generate toc libhidl-gen-utils.so [linux_glibc] (priority: 15)
+[ 43% 11336/26344] //system/tools/hidl/metadata:libhidlmetadata generate toc libhidlmetadata.so [linux_glibc] (priority: 15)
 == out/error.log
