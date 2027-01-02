@@ -178,6 +178,45 @@ symlinks in the ramdisk and log files. (The Broadcom "nvram" is a WiFi
 chip calibration text file read from `/vendor`; it is unrelated to the
 phone's EFS/IMEI storage.)
 
+## GPU rendering (opt-in)
+
+The stock kernel has no DRM, so AERA normally renders in software on fbdev
+(`Using fbdev graphics` in the log) - the UI works, it just is not
+accelerated. A Mali GPU backend exists as an **opt-in**:
+
+- `recovery/root/system/bin/s20-gpu-launch.sh` (started from `on post-fs`
+  in `init.recovery.exynos990.rc`): mounts the phone's own vendor+system
+  read-only from `super` (loop mounts over the LP extents - nothing on the
+  real partitions is written), resolves the ROM's Mali stack
+  (`vendor/lib64/egl/libGLES_mali.so`, `vendor/lib64/hw/gralloc.exynos990.so`,
+  `vendor/lib64/hw/hwcomposer.exynos990.so`, with name variants tolerated),
+  stages it into `/gpu/lib64` and points AERA at it via the `ro.aera.gpu.*`
+  properties. SELinux is switched to Permissive for the loop mounts
+  (same as the selene reference).
+- CI swaps in the AERA Mali backend (multi-vendor GpuRenderer + HWC2
+  composer, `b4819c0` from apkreader's mali-testing, mirrored to
+  ILYESwsa/android_bootable_recovery branch `aera-16.0-mali`) and applies
+  the five `patches/mali/*.patch` fixes on top (never dlclose the composer,
+  register all HWC callbacks, dma-buf scanout import, screenshot support,
+  CPU readback fallback).
+
+Enable it for one boot:
+
+```sh
+adb shell touch /cache/recovery/aera-gpu
+adb shell reboot recovery
+```
+
+The flag is consumed at boot (one-shot): if the GPU path crashes the
+recovery, the next boot falls back to software rendering automatically.
+While GPU rendering is active, screenshots come from the composer client
+target instead of minui's canvas.
+
+The staging trace is in kmsg (`aera-gpu:` lines - the Diagnostics zip's
+kernel.log), in `/tmp/aera-gpu-boot.log` and in the recovery log
+(`[gpu]` lines). Kernel prerequisite: `/dev/mali0` must exist (the stock
+kernel builds the Valhall r38p1 driver in).
+
 ## Credits
 
 - ExtremeXT - exynos990 android-12.1 tree and kernel
