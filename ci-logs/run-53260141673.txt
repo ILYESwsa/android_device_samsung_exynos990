@@ -1,258 +1,258 @@
-== Sat Jan  2 07:20:38 UTC 2027 run=53260141673 sha=c1a55d092221cf37ff775385f861beb33aa2c2a4
+== Sat Jan  2 07:22:39 UTC 2027 run=53260141673 sha=c1a55d092221cf37ff775385f861beb33aa2c2a4
                total        used        free      shared  buff/cache   available
-Mem:           15988        5413         251          29       10324       10199
-Swap:          28671         190       28481
-/dev/root       146G  116G   30G  80% /
+Mem:           15988        6655         218          29        9113        8956
+Swap:          28671         187       28484
+/dev/root       146G  118G   28G  81% /
 == oom/kill messages
 == last 250 lines of build.log
-[ 62% 16335/26344] //external/e2fsprogs/e2fsck:e2fsck clang pass1.c (priority: 12)
-[ 62% 16336/26344] //external/e2fsprogs/e2fsck:e2fsck clang pass1b.c (priority: 12)
-[ 62% 16337/26344] //external/e2fsprogs/e2fsck:e2fsck clang pass2.c (priority: 12)
-[ 62% 16338/26344] //external/e2fsprogs/e2fsck:e2fsck clang pass3.c (priority: 12)
-[ 62% 16339/26344] //external/e2fsprogs/e2fsck:e2fsck clang pass4.c (priority: 12)
-[ 62% 16340/26344] //external/e2fsprogs/e2fsck:e2fsck clang pass5.c (priority: 12)
-[ 62% 16341/26344] //external/e2fsprogs/e2fsck:e2fsck clang logfile.c (priority: 12)
-[ 62% 16342/26344] //external/e2fsprogs/e2fsck:e2fsck clang journal.c (priority: 12)
-[ 62% 16343/26344] //external/e2fsprogs/e2fsck:e2fsck clang recovery.c (priority: 12)
-[ 62% 16344/26344] //external/e2fsprogs/e2fsck:e2fsck clang revoke.c (priority: 12)
-[ 62% 16345/26344] //external/e2fsprogs/e2fsck:e2fsck clang badblocks.c (priority: 12)
-[ 62% 16346/26344] //external/e2fsprogs/e2fsck:e2fsck clang util.c (priority: 12)
-[ 62% 16347/26344] //external/e2fsprogs/e2fsck:e2fsck clang unix.c (priority: 12)
-[ 62% 16348/26344] //external/e2fsprogs/e2fsck:e2fsck clang dirinfo.c (priority: 12)
-[ 62% 16349/26344] //external/e2fsprogs/e2fsck:e2fsck clang dx_dirinfo.c (priority: 12)
-[ 62% 16350/26344] //external/e2fsprogs/e2fsck:e2fsck clang ehandler.c (priority: 12)
-[ 62% 16351/26344] //external/e2fsprogs/e2fsck:e2fsck clang problem.c (priority: 12)
-[ 62% 16352/26344] //external/e2fsprogs/e2fsck:e2fsck clang message.c (priority: 12)
-[ 62% 16353/26344] //external/e2fsprogs/e2fsck:e2fsck clang ea_refcount.c (priority: 12)
-[ 62% 16354/26344] //external/e2fsprogs/e2fsck:e2fsck clang quota.c (priority: 12)
-[ 62% 16355/26344] //external/e2fsprogs/e2fsck:e2fsck clang rehash.c (priority: 12)
-[ 62% 16356/26344] //external/e2fsprogs/e2fsck:e2fsck clang region.c (priority: 12)
-[ 62% 16357/26344] //external/e2fsprogs/e2fsck:e2fsck clang sigcatcher.c (priority: 12)
-[ 62% 16358/26344] //external/e2fsprogs/e2fsck:e2fsck clang readahead.c (priority: 12)
-[ 62% 16359/26344] //external/e2fsprogs/e2fsck:e2fsck clang extents.c (priority: 12)
-[ 62% 16360/26344] //external/e2fsprogs/e2fsck:e2fsck clang encrypted_files.c (priority: 12)
-[ 62% 16361/26344] //system/core/fastboot:fastbootd clang++ device/aera_telemetry.cpp (priority: 12)
-[ 62% 16362/26344] //system/core/fastboot:fastbootd clang++ device/commands.cpp (priority: 12)
-[ 62% 16363/26344] //system/core/fastboot:fastbootd clang++ device/dual_client.cpp (priority: 12)
-[ 62% 16364/26344] //system/core/fastboot:fastbootd clang++ device/fastboot_device.cpp (priority: 12)
-[ 62% 16365/26344] //system/core/fastboot:fastbootd clang++ device/flashing.cpp (priority: 12)
-[ 62% 16366/26344] //system/core/fastboot:fastbootd clang++ device/main.cpp (priority: 12)
-[ 62% 16367/26344] //system/core/fastboot:fastbootd clang++ device/usb.cpp (priority: 12)
-[ 62% 16368/26344] //system/core/fastboot:fastbootd clang++ device/usb_iouring.cpp (priority: 12)
-[ 62% 16369/26344] //system/core/fastboot:fastbootd clang++ device/usb_client.cpp (priority: 12)
-[ 62% 16370/26344] //system/core/fastboot:fastbootd clang++ device/tcp_client.cpp (priority: 12)
-[ 62% 16371/26344] //system/core/fastboot:fastbootd clang++ device/utility.cpp (priority: 12)
-[ 62% 16372/26344] //system/core/fastboot:fastbootd clang++ device/variables.cpp (priority: 12)
-[ 62% 16373/26344] //system/core/fastboot:fastbootd clang++ socket.cpp (priority: 12)
-[ 62% 16374/26344] //system/sepolicy:file_contexts_bin_gen raw genrule.sbox.textproto (priority: 12)
-[ 62% 16375/26344] //system/sepolicy:file_contexts.concat.tmp generate file_contexts.concat.tmp (priority: 12)
-[ 62% 16376/26344] //external/ntfs-3g:fsck.ntfs clang ntfsprogs/ntfsfix.c (priority: 12)
-[ 62% 16377/26344] //external/ntfs-3g:fsck.ntfs clang ntfsprogs/utils.c (priority: 12)
-[ 62% 16378/26344] //external/libfuse:fusermount3 clang util/fusermount.c (priority: 12)
-[ 62% 16379/26344] //external/libfuse:fusermount3 clang lib/mount_util.c (priority: 12)
-[ 62% 16380/26344] //build/soong/scripts:gen_build_prop embedded python archive [linux_glibc] (priority: 12)
-[ 62% 16381/26344] //system/hwservicemanager:hwservicemanager clang++ service.cpp (priority: 12)
-[ 62% 16382/26344] //system/core/init:init_first_stage clang++ block_dev_initializer.cpp (priority: 12)
-[ 62% 16383/26344] //system/core/init:init_first_stage clang++ devices.cpp (priority: 12)
-[ 62% 16384/26344] //system/core/init:init_first_stage clang++ first_stage_console.cpp (priority: 12)
-[ 62% 16385/26344] //system/core/init:init_first_stage clang++ first_stage_init.cpp (priority: 12)
-[ 62% 16386/26344] //system/core/init:init_first_stage clang++ first_stage_main.cpp (priority: 12)
-[ 62% 16387/26344] //system/core/init:init_first_stage clang++ first_stage_mount.cpp (priority: 12)
-[ 62% 16388/26344] //system/core/init:init_first_stage clang++ reboot_utils.cpp (priority: 12)
-[ 62% 16389/26344] //system/core/init:init_first_stage clang++ selabel.cpp (priority: 12)
-[ 62% 16390/26344] //system/core/init:init_first_stage clang++ service_utils.cpp (priority: 12)
-[ 62% 16391/26344] //system/core/init:init_first_stage clang++ snapuserd_transition.cpp (priority: 12)
-[ 62% 16392/26344] //system/core/init:init_first_stage clang++ switch_root.cpp (priority: 12)
-[ 62% 16393/26344] //system/core/init:init_first_stage clang++ uevent_listener.cpp (priority: 12)
-system/core/init/uevent_listener.cpp:196:19: warning: ISO C++ requires field designators to be specified in declaration order; field 'events' will be initialized after field 'fd' [-Wreorder-init-list]
-  196 |             .fd = device_fd_.get(),
-      |             ~~~~~~^~~~~~~~~~~~~~~~
-system/core/init/uevent_listener.cpp:195:23: note: previous initialization for field 'events' is here
-  195 |             .events = POLLIN,
-      |                       ^~~~~~
-bionic/libc/kernel/uapi/asm-generic/poll.h:9:16: note: expanded from macro 'POLLIN'
-    9 | #define POLLIN 0x0001
-      |                ^~~~~~
+[ 89% 23572/26344] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/mkfs.ext3 (priority: 10)
+[ 89% 23573/26344] Symlink: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/mkfs.ext4 (priority: 10)
+[ 89% 23574/26344] Install: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/recovery/root/system/bin/sload_f2fs (priority: 10)
+[ 89% 23575/26344] target Executable: mkexfatfs (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/RECOVERY_EXECUTABLES/mkexfatfs_intermediates/LINKED/mkexfatfs) (priority: 10)
+[ 89% 23576/26344] target Executable: mkfs.fat (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/RECOVERY_EXECUTABLES/mkfs.fat_intermediates/LINKED/mkfs.fat) (priority: 10)
+[ 89% 23577/26344] target Executable: pigz (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/RECOVERY_EXECUTABLES/pigz_intermediates/LINKED/pigz) (priority: 10)
+[ 89% 23578/26344] target  C++: recovery <= bootable/recovery/twrp.cpp (priority: 10)
+[ 89% 23579/26344] target  C++: recovery <= bootable/recovery/fixContexts.cpp (priority: 10)
+[ 89% 23580/26344] target  C++: recovery <= bootable/recovery/twrpTar.cpp (priority: 10)
+[ 89% 23581/26344] target  C++: recovery <= bootable/recovery/exclude.cpp (priority: 10)
+[ 89% 23582/26344] target  C++: recovery <= bootable/recovery/find_file.cpp (priority: 10)
+[ 89% 23583/26344] target  C++: recovery <= bootable/recovery/infomanager.cpp (priority: 10)
+[ 89% 23584/26344] target  C++: recovery <= bootable/recovery/data.cpp (priority: 10)
+[ 89% 23585/26344] target  C++: recovery <= bootable/recovery/partition.cpp (priority: 10)
+[ 89% 23586/26344] target  C++: recovery <= bootable/recovery/partitionmanager.cpp (priority: 10)
+[ 89% 23587/26344] target  C++: recovery <= bootable/recovery/progresstracking.cpp (priority: 10)
+[ 89% 23588/26344] target  C++: recovery <= bootable/recovery/startupArgs.cpp (priority: 10)
+[ 89% 23589/26344] target  C++: recovery <= bootable/recovery/twrp-functions.cpp (priority: 10)
+bootable/recovery/twrp-functions.cpp:1414:29: warning: 'codecvt_utf8<wchar_t>' is deprecated [-Wdeprecated-declarations]
+ 1414 |   using convert_type = std::codecvt_utf8<wchar_t>;
+      |                             ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/codecvt:193:28: note: 'codecvt_utf8<wchar_t>' has been explicitly marked deprecated here
+  193 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 codecvt_utf8 : public __codecvt_utf8<_Elem> {
+      |                            ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:715:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  715 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:688:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  688 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+bootable/recovery/twrp-functions.cpp:1415:24: warning: 'convert_type' is deprecated [-Wdeprecated-declarations]
+ 1415 |   std::wstring_convert<convert_type, wchar_t> converter;
+      |                        ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/codecvt:193:28: note: 'codecvt_utf8<wchar_t>' has been explicitly marked deprecated here
+  193 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 codecvt_utf8 : public __codecvt_utf8<_Elem> {
+      |                            ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:715:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  715 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:688:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  688 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+bootable/recovery/twrp-functions.cpp:1415:8: warning: 'wstring_convert<std::codecvt_utf8<wchar_t>>' is deprecated [-Wdeprecated-declarations]
+ 1415 |   std::wstring_convert<convert_type, wchar_t> converter;
+      |        ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/locale:3145:28: note: 'wstring_convert<std::codecvt_utf8<wchar_t>>' has been explicitly marked deprecated here
+ 3145 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+      |                            ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:715:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  715 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:688:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  688 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+In file included from bootable/recovery/twrp-functions.cpp:28:
+In file included from prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/vector:3022:
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/locale:3288:1: warning: 'wstring_convert<std::codecvt_utf8<wchar_t>>' is deprecated [-Wdeprecated-declarations]
+ 3288 | wstring_convert<_Codecvt, _Elem, _WideAlloc, _ByteAlloc>::to_bytes(const _Elem* __frm, const _Elem* __frm_end) {
+      | ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/locale:3192:12: note: in instantiation of member function 'std::wstring_convert<std::codecvt_utf8<wchar_t>>::to_bytes' requested here
+ 3192 |     return to_bytes(__wstr.data(), __wstr.data() + __wstr.size());
+      |            ^
+bootable/recovery/twrp-functions.cpp:1417:20: note: in instantiation of member function 'std::wstring_convert<std::codecvt_utf8<wchar_t>>::to_bytes' requested here
+ 1417 |   return converter.to_bytes(wstr);
+      |                    ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/locale:3145:28: note: 'wstring_convert<std::codecvt_utf8<wchar_t>>' has been explicitly marked deprecated here
+ 3145 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+      |                            ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:715:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  715 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+prebuilts/clang/host/linux-x86/clang-r547379/include/c++/v1/__config:688:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  688 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+4 warnings generated.
+[ 89% 23590/26344] target  C++: recovery <= bootable/recovery/aera_core.cpp (priority: 10)
+[ 89% 23591/26344] target  C++: recovery <= bootable/recovery/aera_flash_log.cpp (priority: 10)
+[ 89% 23592/26344] target  C++: recovery <= bootable/recovery/aera_abl.cpp (priority: 10)
+[ 89% 23593/26344] target  C++: recovery <= bootable/recovery/aera_flash_log_platform.cpp (priority: 10)
+[ 89% 23594/26344] target  C++: recovery <= bootable/recovery/twrpDigestDriver.cpp (priority: 10)
+[ 89% 23595/26344] target  C++: recovery <= bootable/recovery/openrecoveryscript.cpp (priority: 10)
+[ 89% 23596/26344] target  C++: recovery <= bootable/recovery/aera_rpc/aera_channel.cpp (priority: 10)
+[ 89% 23597/26344] target  C++: recovery <= bootable/recovery/aera_rpc/aera_dispatcher.cpp (priority: 10)
+[ 89% 23598/26344] target  C++: recovery <= bootable/recovery/aera_rpc/aera_engine.cpp (priority: 10)
+[ 89% 23599/26344] target  C++: recovery <= bootable/recovery/aera_rpc/aera_protocol.cpp (priority: 10)
+[ 89% 23600/26344] target  C++: recovery <= bootable/recovery/aera_remote/aera_remote.cpp (priority: 10)
+[ 89% 23601/26344] target  C++: recovery <= bootable/recovery/aera_remote/pc_storage.cpp (priority: 10)
+[ 89% 23602/26344] target  C++: recovery <= bootable/recovery/aera_remote/pc_connection.cpp (priority: 10)
+[ 89% 23603/26344] target  C++: recovery <= bootable/recovery/aera_remote/input.cpp (priority: 10)
+[ 89% 23604/26344] target  C++: recovery <= bootable/recovery/aera_remote/frame_broker.cpp (priority: 10)
+[ 89% 23605/26344] target  C++: recovery <= bootable/recovery/aeraui/features/plugin_api/operations.cpp (priority: 10)
+[ 89% 23606/26344] target  C++: recovery <= bootable/recovery/twrpAdbBuFifo.cpp (priority: 10)
+[ 89% 23607/26344] target  C++: recovery <= bootable/recovery/twrpRepacker.cpp (priority: 10)
+bootable/recovery/twrpRepacker.cpp:114:22: warning: moving a temporary object prevents copy elision [-Wpessimizing-move]
+  114 |                                 ramdisk_format = std::move(magisk_unpack_output.substr(start + 1, end - start - 1));
+      |                                                  ^
+bootable/recovery/twrpRepacker.cpp:114:22: note: remove std::move call here
+  114 |                                 ramdisk_format = std::move(magisk_unpack_output.substr(start + 1, end - start - 1));
+      |                                                  ^~~~~~~~~~                                                       ~
 1 warning generated.
-[ 62% 16394/26344] //system/core/init:init_first_stage clang++ util.cpp (priority: 12)
-[ 62% 16395/26344] //external/f2fs-tools:fsck.f2fs link fsck.f2fs (priority: 12)
-[ 62% 16396/26344] cp /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/.intermediates/bootable/recovery/init_recovery.rc/android_recovery_arm64_armv8-2a-dotprod/init.rc (priority: 12)
-[ 62% 16397/26344] //system/core/init:init_first_stage rustc generated_rust_staticlib/librustlibs.rs (priority: 12)
-[ 62% 16398/26344] //system/security/keystore:keystore_cli_v2 clang++ keystore_cli_v2.cpp (priority: 12)
-system/security/keystore/keystore_cli_v2.cpp:704:9: warning: variable 'test_count' set but not used [-Wunused-but-set-variable]
-  704 |     int test_count = 0;
-      |         ^
-system/security/keystore/keystore_cli_v2.cpp:864:25: warning: 'listEntries' is deprecated: use listEntriesBatched instead. [-Wdeprecated-declarations]
-  864 |     auto rc = keystore->listEntries(ks2::Domain::APP, -1 /* nspace ignored */, &key_list);
-      |                         ^
-out/soong/.intermediates/system/hardware/interfaces/keystore2/aidl/android.system.keystore2-V5-ndk-source/gen/include/aidl/android/system/keystore2/IKeystoreService.h:66:210: note: 'listEntries' has been explicitly marked deprecated here
-   66 |   virtual ::ndk::ScopedAStatus listEntries(::aidl::android::system::keystore2::Domain in_domain, int64_t in_nspace, std::vector<::aidl::android::system::keystore2::KeyDescriptor>* _aidl_return) __attribute__((deprecated("use listEntriesBatched instead."))) = 0;
-      |                                                                                                                                                                                                                  ^
-system/security/keystore/keystore_cli_v2.cpp:1002:33: warning: 'AServiceManager_getService' is deprecated: this polls 5s, use AServiceManager_waitForService or AServiceManager_checkService [-Wdeprecated-declarations]
- 1002 |     ::ndk::SpAIBinder apcBinder(AServiceManager_getService("android.security.apc"));
-      |                                 ^
-frameworks/native/libs/binder/ndk/include_platform/android/binder_manager.h:107:3: note: 'AServiceManager_getService' has been explicitly marked deprecated here
-  107 | [[deprecated("this polls 5s, use AServiceManager_waitForService or AServiceManager_checkService")]]
-      |   ^
-3 warnings generated.
-[ 62% 16399/26344] //system/security/keystore:keystore_cli_v2 clang++ proto/system/security/keystore/keystore_client.pb.cc (priority: 12)
-[ 62% 16400/26344] //system/apex/proto:lib_apex_manifest_proto_lite clang++ proto/system/apex/proto/apex_manifest.pb.cc [linux_glibc] (priority: 12)
-[ 62% 16401/26344] //build/soong/linkerconfig/proto:lib_linker_config_proto_lite clang++ proto/build/soong/linkerconfig/proto/linker_config.pb.cc [linux_glibc] (priority: 12)
-[ 62% 16402/26344] //packages/modules/adb/crypto:libadb_crypto strip libadb_crypto.so (priority: 12)
-[ 62% 16403/26344] //packages/modules/adb/crypto:libadb_crypto static link libadb_crypto.a (priority: 12)
-[ 62% 16404/26344] //packages/modules/adb/crypto:libadb_crypto_static clang++ key.cpp (priority: 12)
-[ 62% 16405/26344] //packages/modules/adb/crypto:libadb_crypto_static clang++ rsa_2048_key.cpp (priority: 12)
-[ 62% 16406/26344] //packages/modules/adb/crypto:libadb_crypto_static clang++ x509_generator.cpp (priority: 12)
-[ 62% 16407/26344] //packages/modules/adb/pairing_auth:libadb_pairing_auth_static clang++ aes_128_gcm.cpp (priority: 12)
-[ 62% 16408/26344] //packages/modules/adb/pairing_auth:libadb_pairing_auth_static clang++ pairing_auth.cpp (priority: 12)
-[ 62% 16409/26344] //packages/modules/adb/pairing_connection:libadb_pairing_connection_static clang++ pairing_connection.cpp (priority: 12)
-[ 62% 16410/26344] //packages/modules/adb/pairing_connection:libadb_pairing_server_static clang++ pairing_server.cpp (priority: 12)
-[ 62% 16411/26344] //packages/modules/adb/proto:libadb_protos static link libadb_protos.a (priority: 12)
-[ 62% 16412/26344] //packages/modules/adb/proto:libadb_protos_static clang++ proto/packages/modules/adb/proto/adb_known_hosts.pb.cc (priority: 12)
-[ 62% 16413/26344] //packages/modules/adb/proto:libadb_protos_static clang++ proto/packages/modules/adb/proto/key_type.pb.cc (priority: 12)
-[ 62% 16414/26344] //packages/modules/adb/proto:libadb_protos_static clang++ proto/packages/modules/adb/proto/pairing.pb.cc (priority: 12)
-[ 62% 16415/26344] //packages/modules/adb:libadb_sysdeps clang++ sysdeps/env.cpp (priority: 12)
-[ 62% 16416/26344] //packages/modules/adb:libadb_sysdeps static link libadb_sysdeps.a (priority: 12)
-[ 62% 16417/26344] //packages/modules/adb/tls:libadb_tls_connection strip libadb_tls_connection.so (priority: 12)
-[ 62% 16418/26344] //packages/modules/adb/tls:libadb_tls_connection static link libadb_tls_connection.a (priority: 12)
-[ 62% 16419/26344] //packages/modules/adb/tls:libadb_tls_connection_static clang++ adb_ca_list.cpp (priority: 12)
-[ 62% 16420/26344] //packages/modules/adb/tls:libadb_tls_connection_static clang++ tls_connection.cpp (priority: 12)
-[ 62% 16421/26344] //packages/modules/adb/libs/adbconnection:libadbconnection_server strip libadbconnection_server.so (priority: 12)
-[ 62% 16422/26344] //packages/modules/adb/libs/adbconnection:libadbconnection_server static link libadbconnection_server.a (priority: 12)
-[ 62% 16423/26344] //packages/modules/adb:libadbd static link libadbd.a (priority: 12)
-[ 62% 16424/26344] //frameworks/native/libs/adbd_auth:libadbd_auth generate toc libadbd_auth.so (priority: 12)
-[ 62% 16425/26344] //packages/modules/adb:libadbd_core static link libadbd_core.a (priority: 12)
-[ 62% 16426/26344] //packages/modules/adb/libs/libadbd_fs:libadbd_fs generate toc libadbd_fs.so (priority: 12)
-[ 62% 16427/26344] //packages/modules/adb:libadbd_services clang++ daemon/file_sync_service.cpp (priority: 12)
-[ 62% 16428/26344] //packages/modules/adb:libadbd_services clang++ daemon/services.cpp (priority: 12)
-[ 62% 16429/26344] //packages/modules/adb:libadbd_services clang++ daemon/shell_service.cpp (priority: 12)
-[ 62% 16430/26344] //packages/modules/adb:libadbd_services clang++ daemon/tradeinmode.cpp (priority: 12)
-[ 62% 16431/26344] //packages/modules/adb:libadbd_services clang++ shell_service_protocol.cpp (priority: 12)
-[ 62% 16432/26344] //packages/modules/adb:libadbd_services clang++ daemon/framebuffer_service.cpp (priority: 12)
-[ 62% 16433/26344] //packages/modules/adb:libadbd_services clang++ daemon/mdns.cpp (priority: 12)
-[ 62% 16434/26344] //packages/modules/adb:libadbd_services clang++ daemon/restart_service.cpp (priority: 12)
-[ 62% 16435/26344] //bootable/recovery/aeraui:libaera_android_adb_rescue clang++ features/developer/android_adb_rescue.cpp (priority: 12)
-[ 62% 16436/26344] //bootable/recovery/aeraui:libaera_android_adb_rescue clang++ features/backup/android_packages_xml.cpp (priority: 12)
-[ 62% 16437/26344] //external/libfuse:libaera_fuse3 clang lib/fuse.c (priority: 12)
-[ 62% 16438/26344] //external/libfuse:libaera_fuse3 clang lib/fuse_loop.c (priority: 12)
-[ 62% 16439/26344] //external/libfuse:libaera_fuse3 clang lib/aera_loop_single.c (priority: 12)
-[ 62% 16440/26344] //external/libfuse:libaera_fuse3 clang lib/fuse_lowlevel.c (priority: 12)
-[ 62% 16441/26344] //external/libfuse:libaera_fuse3 clang lib/fuse_opt.c (priority: 12)
-[ 62% 16442/26344] //external/libfuse:libaera_fuse3 clang lib/fuse_signals.c (priority: 12)
-[ 62% 16443/26344] //external/libfuse:libaera_fuse3 clang lib/buffer.c (priority: 12)
-[ 62% 16444/26344] //external/libfuse:libaera_fuse3 clang lib/cuse_lowlevel.c (priority: 12)
-[ 62% 16445/26344] //external/libfuse:libaera_fuse3 clang lib/helper.c (priority: 12)
-[ 62% 16446/26344] //external/libfuse:libaera_fuse3 clang lib/modules/subdir.c (priority: 12)
-[ 62% 16447/26344] //external/libfuse:libaera_fuse3 clang lib/mount_util.c (priority: 12)
-[ 62% 16448/26344] //external/libfuse:libaera_fuse3 clang lib/fuse_log.c (priority: 12)
-[ 62% 16449/26344] //external/libfuse:libaera_fuse3 clang lib/compat.c (priority: 12)
-[ 62% 16450/26344] //external/libfuse:libaera_fuse3 clang lib/util.c (priority: 12)
-[ 62% 16451/26344] //external/libfuse:libaera_fuse3 clang lib/mount.c (priority: 12)
-[ 62% 16452/26344] //bootable/recovery/aeraui/platform:libaera_recovery_host clang++ aera_backend.cpp (priority: 12)
-[ 62% 16453/26344] //bootable/recovery/aeraui/platform:libaera_recovery_host clang++ screen_lock.cpp (priority: 12)
-[ 62% 16454/26344] //bootable/recovery/aeraui/platform:libaera_recovery_host clang++ aera_log.cpp (priority: 12)
-[ 62% 16455/26344] //bootable/recovery/aeraui/platform:libaera_recovery_host clang++ aera_message.cpp (priority: 12)
-[ 62% 16456/26344] //bootable/recovery/aeraui/platform:libaera_recovery_host clang++ aera_screen_timer.cpp (priority: 12)
-[ 62% 16457/26344] //bootable/recovery/aeraui/platform:libaera_recovery_host clang++ aera_terminal.cpp (priority: 12)
-[ 62% 16458/26344] //bootable/recovery/aeraui/platform:libaera_recovery_host clang++ aera_ui_host.cpp (priority: 12)
-[ 62% 16459/26344] //bootable/recovery/aeraui/platform:libaera_recovery_host clang++ aera_xml_support.cpp (priority: 12)
-[ 62% 16460/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dec/alpha_dec.c (priority: 12)
-[ 62% 16461/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dec/buffer_dec.c (priority: 12)
-[ 62% 16462/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dec/frame_dec.c (priority: 12)
-[ 62% 16463/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dec/idec_dec.c (priority: 12)
-[ 62% 16464/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dec/io_dec.c (priority: 12)
-[ 62% 16465/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dec/quant_dec.c (priority: 12)
-[ 62% 16466/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dec/tree_dec.c (priority: 12)
-[ 62% 16467/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dec/vp8_dec.c (priority: 12)
-[ 62% 16468/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dec/vp8l_dec.c (priority: 12)
-[ 62% 16469/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dec/webp_dec.c (priority: 12)
-[ 62% 16470/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dsp/alpha_processing.c (priority: 12)
-[ 62% 16471/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dsp/alpha_processing_neon.c (priority: 12)
-[ 62% 16472/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dsp/cpu.c (priority: 12)
-[ 62% 16473/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dsp/dec.c (priority: 12)
-[ 62% 16474/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dsp/dec_clip_tables.c (priority: 12)
-[ 62% 16475/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dsp/dec_neon.c (priority: 12)
-[ 62% 16476/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dsp/filters.c (priority: 12)
-[ 62% 16477/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dsp/filters_neon.c (priority: 12)
-[ 62% 16478/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dsp/lossless.c (priority: 12)
-[ 62% 16479/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dsp/lossless_neon.c (priority: 12)
-[ 62% 16480/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dsp/rescaler.c (priority: 12)
-[ 62% 16481/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dsp/upsampling.c (priority: 12)
-[ 62% 16482/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dsp/upsampling_neon.c (priority: 12)
-[ 62% 16483/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dsp/yuv.c (priority: 12)
-[ 62% 16484/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/dsp/yuv_neon.c (priority: 12)
-[ 62% 16485/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/utils/bit_reader_utils.c (priority: 12)
-[ 62% 16486/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/utils/color_cache_utils.c (priority: 12)
-[ 62% 16487/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/utils/filters_utils.c (priority: 12)
-[ 62% 16488/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/utils/huffman_utils.c (priority: 12)
-[ 62% 16489/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/utils/palette.c (priority: 12)
-[ 62% 16490/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/utils/quant_levels_dec_utils.c (priority: 12)
-[ 62% 16491/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/utils/random_utils.c (priority: 12)
-[ 62% 16492/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/utils/rescaler_utils.c (priority: 12)
-[ 62% 16493/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/utils/thread_utils.c (priority: 12)
-[ 62% 16494/26344] //bootable/recovery/aeraui/third_party/libwebp:libaera_webp_decoder clang src/utils/utils.c (priority: 12)
-[ 62% 16495/26344] //bootable/recovery/aeraui:libaeraui clang++ components/aera_logo.cpp (priority: 12)
-[ 62% 16496/26344] //bootable/recovery/aeraui:libaeraui clang++ components/home_plugin_grid.cpp (priority: 12)
-[ 62% 16497/26344] //bootable/recovery/aeraui:libaeraui clang++ components/android_icon.cpp (priority: 12)
-[ 62% 16498/26344] //bootable/recovery/aeraui:libaeraui clang++ components/plugin_desktop.cpp (priority: 12)
-[ 62% 16499/26344] //bootable/recovery/aeraui:libaeraui clang++ components/matrix_engraving.cpp (priority: 12)
-[ 62% 16500/26344] //bootable/recovery/aeraui:libaeraui clang++ components/picture_decode.cpp (priority: 12)
-[ 62% 16501/26344] //bootable/recovery/aeraui:libaeraui clang++ components/picture_viewer.cpp (priority: 12)
-[ 62% 16502/26344] //bootable/recovery/aeraui:libaeraui clang++ components/power_transition.cpp (priority: 12)
-[ 62% 16503/26344] //bootable/recovery/aeraui:libaeraui clang++ components/retroarch_icon.cpp (priority: 12)
-[ 62% 16504/26344] //bootable/recovery/aeraui:libaeraui clang++ components/text_edit.cpp (priority: 12)
-[ 62% 16505/26344] //bootable/recovery/aeraui:libaeraui clang++ components/lock_credential.cpp (priority: 12)
-[ 62% 16506/26344] //bootable/recovery/aeraui:libaeraui clang++ features/security/lock_security.cpp (priority: 12)
-[ 62% 16507/26344] //bootable/recovery/aeraui:libaeraui clang++ components/wallpaper.cpp (priority: 12)
-[ 62% 16508/26344] //bootable/recovery/aeraui:libaeraui clang++ components/webkit_icon.cpp (priority: 12)
-[ 62% 16509/26344] //bootable/recovery/aeraui:libaeraui clang++ features/developer/kernel_settings.cpp (priority: 12)
-[ 62% 16510/26344] //bootable/recovery/aeraui:libaeraui clang++ core/engine.cpp (priority: 12)
-[ 62% 16511/26344] //bootable/recovery/aeraui:libaeraui clang++ core/gpu_renderer.cpp (priority: 12)
-[ 62% 16512/26344] //bootable/recovery/aeraui:libaeraui clang++ core/runner.cpp (priority: 12)
-[ 62% 16513/26344] //bootable/recovery/aeraui:libaeraui clang++ core/status_bar.cpp (priority: 12)
-[ 62% 16514/26344] //bootable/recovery/aeraui:libaeraui clang++ scenes/mobile_data_scene.cpp (priority: 12)
-[ 62% 16515/26344] //bootable/recovery/aeraui:libaeraui clang++ features/artillery/game.cpp (priority: 12)
-[ 62% 16516/26344] //bootable/recovery/aeraui:libaeraui clang++ features/backup/app_registration.cpp (priority: 12)
-[ 62% 16517/26344] //bootable/recovery/aeraui:libaeraui clang++ features/backup/app_registration_io.cpp (priority: 12)
-[ 62% 16518/26344] //bootable/recovery/aeraui:libaeraui clang++ features/backup/incremental_apks.cpp (priority: 12)
-[ 62% 16519/26344] //bootable/recovery/aeraui:libaeraui clang++ features/browser/launcher.cpp (priority: 12)
-[ 62% 16520/26344] //bootable/recovery/aeraui:libaeraui clang++ features/browser/runtime.cpp (priority: 12)
-[ 62% 16521/26344] //bootable/recovery/aeraui:libaeraui clang++ features/browser/session.cpp (priority: 12)
-[ 62% 16522/26344] //bootable/recovery/aeraui:libaeraui clang++ features/browser/web_scene.cpp (priority: 12)
-[ 62% 16523/26344] //bootable/recovery/aeraui:libaeraui clang++ features/doom/launcher.cpp (priority: 12)
-[ 62% 16524/26344] //bootable/recovery/aeraui:libaeraui clang++ features/doom/session.cpp (priority: 12)
-[ 62% 16525/26344] //bootable/recovery/aeraui:libaeraui clang++ features/files/file_manager.cpp (priority: 12)
-[ 62% 16526/26344] //bootable/recovery/aeraui:libaeraui clang++ features/fonts/fontsource.cpp (priority: 12)
-[ 62% 16527/26344] //bootable/recovery/aeraui:libaeraui clang++ features/fonts/font_library.cpp (priority: 12)
-[ 62% 16528/26344] //bootable/recovery/aeraui:libaeraui clang++ features/fonts/fontsource_download.cpp (priority: 12)
-[ 62% 16529/26344] //bootable/recovery/aeraui:libaeraui clang++ features/media/launcher.cpp (priority: 12)
-[ 62% 16530/26344] //bootable/recovery/aeraui:libaeraui clang++ features/media/session.cpp (priority: 12)
-[ 62% 16531/26344] //bootable/recovery/aeraui:libaeraui clang++ features/nas/smb_browser.cpp (priority: 12)
-[ 62% 16532/26344] //bootable/recovery/aeraui:libaeraui clang++ features/plugin_api/launcher.cpp (priority: 12)
-[ 62% 16533/26344] //bootable/recovery/aeraui:libaeraui clang++ features/plugin_api/activity.cpp (priority: 12)
-[ 62% 16534/26344] //bootable/recovery/aeraui:libaeraui clang++ features/plugin_api/session.cpp (priority: 12)
-[ 62% 16535/26344] //bootable/recovery/aeraui:libaeraui clang++ features/plugins/plugin_manager.cpp (priority: 12)
-[ 62% 16536/26344] //bootable/recovery/aeraui:libaeraui clang++ features/plugins/console_commands.cpp (priority: 12)
-[ 62% 16537/26344] //bootable/recovery/aeraui:libaeraui clang++ features/plugins/store_metadata.cpp (priority: 12)
-[ 62% 16538/26344] //bootable/recovery/aeraui:libaeraui clang++ features/update/payload_inspector.cpp (priority: 12)
-bootable/recovery/aeraui/features/update/payload_inspector.cpp:124:28: warning: 'MOVE' is deprecated [-Wdeprecated-declarations]
-  124 |     case InstallOperation::MOVE: return "move";
-      |                            ^
-out/soong/.intermediates/system/update_engine/update_metadata-protos/android_arm64_armv8-2a-dotprod_static/gen/proto/update_engine/update_metadata.pb.h:934:3: note: 'MOVE' has been explicitly marked deprecated here
-  934 |   PROTOBUF_DEPRECATED_ENUM static constexpr Type MOVE =
-      |   ^
-external/protobuf/src/google/protobuf/port_def.inc:354:50: note: expanded from macro 'PROTOBUF_DEPRECATED_ENUM'
-  354 | # define PROTOBUF_DEPRECATED_ENUM __attribute__((deprecated))
-      |                                                  ^
-bootable/recovery/aeraui/features/update/payload_inspector.cpp:125:28: warning: 'BSDIFF' is deprecated [-Wdeprecated-declarations]
-  125 |     case InstallOperation::BSDIFF: return "bsdiff";
-      |                            ^
-out/soong/.intermediates/system/update_engine/update_metadata-protos/android_arm64_armv8-2a-dotprod_static/gen/proto/update_engine/update_metadata.pb.h:936:3: note: 'BSDIFF' has been explicitly marked deprecated here
-  936 |   PROTOBUF_DEPRECATED_ENUM static constexpr Type BSDIFF =
-      |   ^
-external/protobuf/src/google/protobuf/port_def.inc:354:50: note: expanded from macro 'PROTOBUF_DEPRECATED_ENUM'
-  354 | # define PROTOBUF_DEPRECATED_ENUM __attribute__((deprecated))
-      |                                                  ^
-2 warnings generated.
-[ 62% 16539/26344] //bootable/recovery/aeraui:libaeraui clang++ features/update/image_zip.cpp (priority: 12)
+[ 89% 23608/26344] target  C++: recovery <= bootable/recovery/aera_remote/pc_terminal.cpp (priority: 10)
+[ 89% 23609/26344] target  C++: recovery <= bootable/recovery/aera_wifi_dispatcher.cpp (priority: 10)
+[ 89% 23610/26344] target  C++: recovery <= bootable/recovery/wlan.cpp (priority: 10)
+[ 89% 23611/26344] target  C++: recovery <= bootable/recovery/aera_supplicant_link.cpp (priority: 10)
+[ 89% 23612/26344] target  C++: recovery <= bootable/recovery/aera_adbd.cpp (priority: 10)
+[ 89% 23613/26344] target  C++: recovery <= bootable/recovery/aera_secrets/aera_secrets.cpp (priority: 10)
+[ 89% 23614/26344] target  C++: recovery <= bootable/recovery/nas/NasManager.cpp (priority: 10)
+[ 89% 23615/26344] target  C: recovery <= bootable/recovery/tarWrite.c (priority: 10)
+[ 89% 23616/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libssl_intermediates/libssl.so.toc (priority: 10)
+[ 89% 23617/26344] target  C++: recovery <= bootable/recovery/BasePartition.cpp (priority: 10)
+[ 89% 23618/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/android.hardware.boot@1.0_intermediates/android.hardware.boot@1.0.so.toc (priority: 10)
+[ 89% 23619/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/android.hardware.boot@1.1_intermediates/android.hardware.boot@1.1.so.toc (priority: 10)
+[ 89% 23620/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/android.hardware.boot@1.2_intermediates/android.hardware.boot@1.2.so.toc (priority: 10)
+[ 89% 23621/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/android.hardware.health@2.0_intermediates/android.hardware.health@2.0.so.toc (priority: 10)
+[ 89% 23622/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/android.hardware.health@2.1_intermediates/android.hardware.health@2.1.so.toc (priority: 10)
+[ 89% 23623/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/android.hardware.health-V3-ndk_intermediates/android.hardware.health-V3-ndk.so.toc (priority: 10)
+[ 89% 23624/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/android.hardware.health-translate-ndk_intermediates/android.hardware.health-translate-ndk.so.toc (priority: 10)
+[ 89% 23625/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libbinder_intermediates/libbinder.so.toc (priority: 10)
+[ 89% 23626/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libbinder_ndk_intermediates/libbinder_ndk.so.toc (priority: 10)
+[ 89% 23627/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libboot_control_client_intermediates/libboot_control_client.so.toc (priority: 10)
+[ 89% 23628/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libfs_mgr_intermediates/libfs_mgr.so.toc (priority: 10)
+[ 89% 23629/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libhardware_intermediates/libhardware.so.toc (priority: 10)
+[ 89% 23630/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libhidlbase_intermediates/libhidlbase.so.toc (priority: 10)
+[ 89% 23631/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/liblp_intermediates/liblp.so.toc (priority: 10)
+[ 89% 23632/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/liblz4_intermediates/liblz4.so.toc (priority: 10)
+[ 89% 23633/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libprotobuf-cpp-lite_intermediates/libprotobuf-cpp-lite.so.toc (priority: 10)
+[ 89% 23634/26344] build /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libtar_intermediates/libtar.so.toc (priority: 10)
+[ 89% 23635/26344] build /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libblkid_intermediates/libblkid.so.toc (priority: 10)
+[ 89% 23636/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libminuitwrp_intermediates/libminuitwrp.so.toc (priority: 10)
+[ 89% 23637/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libjpeg_intermediates/libjpeg.so.toc (priority: 10)
+[ 89% 23638/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libpng_intermediates/libpng.so.toc (priority: 10)
+[ 89% 23639/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libbootloader_message_intermediates/libbootloader_message.so.toc (priority: 10)
+[ 89% 23640/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libaosprecovery_intermediates/libaosprecovery.so.toc (priority: 10)
+[ 89% 23641/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libandroidfw_intermediates/libandroidfw.so.toc (priority: 10)
+[ 89% 23642/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libziparchive_intermediates/libziparchive.so.toc (priority: 10)
+[ 89% 23643/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libdl_android.bootstrap_intermediates/libdl_android.bootstrap.so.toc (priority: 10)
+[ 89% 23644/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libft2_intermediates/libft2.so.toc (priority: 10)
+[ 89% 23645/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libtinyxml2_intermediates/libtinyxml2.so.toc (priority: 10)
+[ 89% 23646/26344] Copy: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libresetprop_intermediates/libresetprop.so.toc (priority: 10)
+[ 89% 23647/26344] build /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libtwrpmtp-ffs_intermediates/libtwrpmtp-ffs.so.toc (priority: 10)
+[ 89% 23648/26344] target Prebuilt: libjsoncpp (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libjsoncpp_intermediates/libjsoncpp.a) (priority: 10)
+[ 89% 23649/26344] target Prebuilt: libadb_pairing_server_static (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libadb_pairing_server_static_intermediates/libadb_pairing_server_static.a) (priority: 10)
+[ 89% 23650/26344] target Prebuilt: libadb_pairing_connection_static (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libadb_pairing_connection_static_intermediates/libadb_pairing_connection_static.a) (priority: 10)
+[ 89% 23651/26344] target Prebuilt: libadb_pairing_auth_static (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libadb_pairing_auth_static_intermediates/libadb_pairing_auth_static.a) (priority: 10)
+[ 89% 23652/26344] target Prebuilt: libadb_crypto_static (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libadb_crypto_static_intermediates/libadb_crypto_static.a) (priority: 10)
+[ 89% 23653/26344] target Prebuilt: libadb_tls_connection_static (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libadb_tls_connection_static_intermediates/libadb_tls_connection_static.a) (priority: 10)
+[ 89% 23654/26344] target Prebuilt: libadb_protos_static (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libadb_protos_static_intermediates/libadb_protos_static.a) (priority: 10)
+[ 89% 23655/26344] target Prebuilt: libadb_sysdeps (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libadb_sysdeps_intermediates/libadb_sysdeps.a) (priority: 10)
+[ 89% 23656/26344] target Prebuilt: libcrypto_utils (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libcrypto_utils_intermediates/libcrypto_utils.a) (priority: 10)
+[ 89% 23657/26344] target Prebuilt: libavb_user (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libavb_user_intermediates/libavb_user.a) (priority: 10)
+[ 89% 23658/26344] target Prebuilt: libhealthhalutils (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libhealthhalutils_intermediates/libhealthhalutils.a) (priority: 10)
+[ 89% 23659/26344] target Prebuilt: libhealthshim (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libhealthshim_intermediates/libhealthshim.a) (priority: 10)
+[ 89% 23660/26344] target Prebuilt: libminadbd_services (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libminadbd_services_intermediates/libminadbd_services.a) (priority: 10)
+[ 89% 23661/26344] target Prebuilt: libinit (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libinit_intermediates/libinit.a) (priority: 10)
+[ 89% 23662/26344] target Prebuilt: libsnapshot (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libsnapshot_intermediates/libsnapshot.a) (priority: 10)
+[ 89% 23663/26344] target Prebuilt: libsnapshot_cow (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libsnapshot_cow_intermediates/libsnapshot_cow.a) (priority: 10)
+[ 89% 23664/26344] target Prebuilt: libzstd (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libzstd_intermediates/libzstd.a) (priority: 10)
+[ 89% 23665/26344] target Prebuilt: libsnapshot_nobinder (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libsnapshot_nobinder_intermediates/libsnapshot_nobinder.a) (priority: 10)
+[ 89% 23666/26344] target Prebuilt: update_metadata-protos (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/update_metadata-protos_intermediates/update_metadata-protos.a) (priority: 10)
+[ 89% 23667/26344] target Prebuilt: libaera_recovery_host (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libaera_recovery_host_intermediates/libaera_recovery_host.a) (priority: 10)
+[ 89% 23668/26344] target Prebuilt: libaera_webp_decoder (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libaera_webp_decoder_intermediates/libaera_webp_decoder.a) (priority: 10)
+[ 89% 23669/26344] target Prebuilt: liblvgl_recovery (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/liblvgl_recovery_intermediates/liblvgl_recovery.a) (priority: 10)
+[ 89% 23670/26344] target Prebuilt: libxz (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libxz_intermediates/libxz.a) (priority: 10)
+[ 89% 23671/26344] target Prebuilt: libbz (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libbz_intermediates/libbz.a) (priority: 10)
+[ 89% 23672/26344] target Prebuilt: libvold (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libvold_intermediates/libvold.a) (priority: 10)
+[ 89% 23673/26344] target Prebuilt: libaeraui (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/STATIC_LIBRARIES/libaeraui_intermediates/libaeraui.a) (priority: 10)
+[ 89% 23674/26344] Copy symbols with mapping: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/symbols/system/lib64/libkeystore2_aaid.so (priority: 10)
+[ 89% 23675/26344] target Prebuilt: libkeystore-attestation-application-id (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libkeystore-attestation-application-id_intermediates/libkeystore-attestation-application-id.so) (priority: 10)
+[ 89% 23676/26344] Install: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/system/lib64/android.security.aaid_aidl-cpp.so (priority: 10)
+[ 89% 23677/26344] Copy symbols with mapping: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/symbols/system/lib64/libkeystore2_apc_compat.so (priority: 10)
+[ 89% 23678/26344] target Prebuilt: android.hardware.confirmationui-V1-ndk (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/android.hardware.confirmationui-V1-ndk_intermediates/android.hardware.confirmationui-V1-ndk.so) (priority: 10)
+[ 89% 23679/26344] target Prebuilt: android.hardware.confirmationui@1.0 (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/android.hardware.confirmationui@1.0_intermediates/android.hardware.confirmationui@1.0.so) (priority: 10)
+[ 89% 23680/26344] Copy symbols with mapping: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/symbols/system/lib64/libkm_compat_service.so (priority: 10)
+[ 89% 23681/26344] target Prebuilt: libkm_compat (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libkm_compat_intermediates/libkm_compat.so) (priority: 10)
+[ 89% 23682/26344] Install: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/system/lib64/android.security.compat-ndk.so (priority: 10)
+[ 89% 23683/26344] Install: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/system/lib64/libkeymaster4_1support.so (priority: 10)
+[ 89% 23684/26344] Check prebuilt ELF binary: bootable/recovery/etc/init/android.system.keystore2-service.xml (priority: 10)
+[ 89% 23685/26344] Install: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/system/lib64/libkeymint.so (priority: 10)
+[ 89% 23686/26344] Install: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/system/lib64/libkeystore2_crypto.so (priority: 10)
+[ 89% 23687/26344] Copy symbols with mapping: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/symbols/system/lib64/libsqlite.so (priority: 10)
+[ 89% 23688/26344] Copy symbols with mapping: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/symbols/recovery/root/system/lib64/libadbconnection_server.so (priority: 10)
+[ 89% 23689/26344] Copy symbols with mapping: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/symbols/recovery/root/system/lib64/libadb_crypto.so (priority: 10)
+[ 89% 23690/26344] Copy symbols with mapping: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/symbols/recovery/root/system/lib64/libapp_processes_protos_lite.so (priority: 10)
+[ 89% 23691/26344] target Prebuilt: libadb_protos.recovery (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libadb_protos.recovery_intermediates/libadb_protos.recovery.so) (priority: 10)
+[ 89% 23692/26344] target Prebuilt: libadb_sysdeps.recovery (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libadb_sysdeps.recovery_intermediates/libadb_sysdeps.recovery.so) (priority: 10)
+[ 89% 23693/26344] target Prebuilt: libssl.recovery (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libssl.recovery_intermediates/libssl.recovery.so) (priority: 10)
+[ 89% 23694/26344] Copy symbols with mapping: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/symbols/recovery/root/system/lib64/libadb_tls_connection.so (priority: 10)
+[ 89% 23695/26344] Copy symbols with mapping: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/symbols/recovery/root/system/lib64/libcutils_sockets.so (priority: 10)
+[ 89% 23696/26344] Copy symbols with mapping: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/symbols/recovery/root/system/lib64/libmdnssd.so (priority: 10)
+[ 89% 23697/26344] target Prebuilt: libicuuc.recovery (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/SHARED_LIBRARIES/libicuuc.recovery_intermediates/libicuuc.recovery.so) (priority: 10)
+[ 89% 23698/26344] Copy symbols with mapping: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/symbols/recovery/root/system/lib64/libicui18n.so (priority: 10)
+[ 89% 23699/26344] target Executable: orscmd (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/RECOVERY_EXECUTABLES/orscmd_intermediates/LINKED/twrp) (priority: 10)
+[ 89% 23700/26344] target Executable: recovery-persist (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/EXECUTABLES/recovery-persist_intermediates/LINKED/recovery-persist) (priority: 10)
+[ 89% 23701/26344] Copy symbols with mapping: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/symbols/recovery/root/system/lib64/libresetprop.so (priority: 10)
+[ 89% 23702/26344] target Executable: simg2img_twrp (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/EXECUTABLES/simg2img_twrp_intermediates/LINKED/simg2img) (priority: 10)
+[ 89% 23703/26344] Install: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/post_process_props (priority: 10)
+[ 89% 23704/26344] target Executable: recovery-refresh (/home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/target/product/x1s/obj/EXECUTABLES/recovery-refresh_intermediates/LINKED/recovery-refresh) (priority: 10)
+[ 89% 23705/26344] build /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/dexpreopt/kernel_version_for_uffd_gc.txt (priority: 10)
+[ 89% 23706/26344] Install: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/check_radio_versions (priority: 10)
+[ 89% 23707/26344] Install: /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/gen_build_prop (priority: 10)
+[ 89% 23708/26344] //packages/modules/adb:adbd.recovery clang++ daemon/main.cpp (priority: 10)
+[ 89% 23709/26344] //bootable/recovery/aeraui:aera-artillery-audio link aera-artillery-audio (priority: 10)
+[ 90% 23710/26344] //bootable/recovery/aeraui:aera-audio-null-bridge strip aera-audio-null-bridge (priority: 10)
+[ 90% 23711/26344] //bootable/recovery/aeraui:aera-browser-jail link aera-browser-jail (priority: 10)
+[ 90% 23712/26344] //bootable/recovery/tools/otaripper:aera-otaripper prebuilt (priority: 10)
+[ 90% 23713/26344] //bootable/recovery/third_party/htop:aera_htop link htop (priority: 10)
+[ 90% 23714/26344] //bootable/recovery/nas/native:aera-netfs link aera-netfs (priority: 10)
+[ 90% 23715/26344] //frameworks/hardware/interfaces/stats/1.0:android.frameworks.stats@1.0 strip android.frameworks.stats@1.0.so (priority: 10)
+[ 90% 23716/26344] //hardware/interfaces/fastboot/1.0:android.hardware.fastboot@1.0 strip android.hardware.fastboot@1.0.so (priority: 10)
+[ 90% 23717/26344] //hardware/interfaces/health/aidl:android.hardware.health-V4-ndk static link android.hardware.health-V4-ndk.a (priority: 10)
+[ 90% 23718/26344] //external/aeracli:aeracli link aera (priority: 10)
+[ 90% 23719/26344] //hardware/interfaces/health/2.1/default:android.hardware.health@2.1-service strip android.hardware.health@2.1-service (priority: 10)
+[ 90% 23720/26344] //hardware/interfaces/vibrator/aidl:android.hardware.vibrator-V1-cpp strip android.hardware.vibrator-V1-cpp.so (priority: 10)
+[ 90% 23721/26344] //hardware/interfaces/vibrator/aidl:android.hardware.vibrator-V1-ndk strip android.hardware.vibrator-V1-ndk.so (priority: 10)
+[ 90% 23722/26344] //hardware/interfaces/vibrator/aidl:android.hardware.vibrator-V2-cpp strip android.hardware.vibrator-V2-cpp.so (priority: 10)
+[ 90% 23723/26344] //hardware/interfaces/vibrator/aidl:android.hardware.vibrator-V2-ndk strip android.hardware.vibrator-V2-ndk.so (priority: 10)
+[ 90% 23724/26344] //hardware/interfaces/health/2.1/default:android.hardware.health@2.1-impl link android.hardware.health@2.0-impl-2.1.so (priority: 10)
+[ 90% 23725/26344] //hardware/interfaces/vibrator/1.2:android.hardware.vibrator@1.2 strip android.hardware.vibrator@1.2.so (priority: 10)
+[ 90% 23726/26344] //system/hardware/interfaces/keystore2/aidl:android.system.keystore2-V1-ndk strip android.system.keystore2-V1-ndk.so (priority: 10)
+[ 90% 23727/26344] //system/security/keystore2:android.system.keystore2-service.xml Process vintf fragment /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/.intermediates/system/security/keystore2/android.system.keystore2-service.xml/android_common/android.system.keystore2-service.xml (priority: 10)
+[ 90% 23728/26344] //hardware/interfaces/wifi/supplicant/aidl:android.hardware.wifi.supplicant-V4-ndk strip android.hardware.wifi.supplicant-V4-ndk.so (priority: 10)
+[ 90% 23729/26344] //external/one-true-awk:awk strip awk (priority: 10)
+[ 90% 23730/26344] //external/bash:bash strip bash (priority: 10)
+[ 90% 23731/26344] cp /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/.intermediates/external/bash/bash-etc/android_arm64_armv8-2a-dotprod/bashrc (priority: 10)
+[ 90% 23732/26344] cp /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/.intermediates/external/bash/bash-etc/android_arm64_armv8-2a-dotprod/inputrc (priority: 10)
+[ 90% 23733/26344] //external/bc:bc strip bc (priority: 10)
+[ 90% 23734/26344] //build/make/backported_fixes:applied_backported_fixes generate applied_backported_fixes.prop (priority: 10)
+[ 90% 23735/26344] //external/boringssl:bcm_object clang++ src/crypto/fipsmodule/bcm.cc [linux_glibc x86] (priority: 10)
+[ 90% 23736/26344] //system/extras/bootctl:bootctl strip bootctl (priority: 10)
+[ 90% 23737/26344] //system/core/healthd:charger clang++ charger.cpp (priority: 10)
+[ 90% 23738/26344] //system/core/healthd:charger strip charger (priority: 10)
+[ 90% 23739/26344] //bionic/libc:crtbegin_dynamic clang arch-common/bionic/crtbegin.c [apex31] (priority: 10)
+[ 90% 23740/26344] //system/core/healthd:charger clang++ charger_utils.cpp (priority: 10)
+[ 90% 23741/26344] //system/core/libnetutils:dhcptool link dhcptool (priority: 10)
+[ 90% 23742/26344] //external/e2fsprogs/e2fsck:e2fsck strip e2fsck (priority: 10)
+[ 90% 23743/26344] cp /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/soong/.intermediates/system/sepolicy/file_contexts.bin/android_arm64_armv8-2a-dotprod/file_contexts.bin (priority: 10)
+[ 90% 23744/26344] //system/core/fastboot:fastbootd strip fastbootd (priority: 10)
+[ 90% 23745/26344] link /home/runner/work/android_device_samsung_exynos990/android_device_samsung_exynos990/aera/out/host/linux-x86/bin/go/fileslist/linux_glibc_x86_64/obj/fileslist (priority: 10)
+[ 90% 23746/26344] //external/ntfs-3g:fsck.ntfs strip fsck.ntfs (priority: 10)
+[ 90% 23747/26344] //external/libfuse:fusermount3 strip fusermount3 (priority: 10)
+[ 90% 23748/26344] //system/linkerconfig:generate_recovery_linker_config raw genrule.sbox.textproto (priority: 10)
+[ 90% 23749/26344] //system/core/rootdir:init.environ.rc.gen generate init.environ.rc (priority: 10)
+[ 90% 23750/26344] //system/hwservicemanager:hwservicemanager strip hwservicemanager (priority: 10)
+[ 90% 23751/26344] //system/core/init:init_first_stage strip init (priority: 10)
+[ 90% 23752/26344] //system/security/keystore:keystore_cli_v2 strip keystore_cli_v2 (priority: 10)
+[ 90% 23753/26344] //packages/modules/adb:libadbd link libadbd.so (priority: 10)
+[ 90% 23754/26344] //frameworks/native/libs/adbd_auth:libadbd_auth clang stub.c (priority: 10)
+[ 90% 23755/26344] //frameworks/native/libs/adbd_auth:libadbd_auth clang++ adbd_auth.cpp [linux_glibc] (priority: 10)
+[ 90% 23756/26344] //packages/modules/adb/libs/libadbd_fs:libadbd_fs clang stub.c (priority: 10)
+[ 90% 23757/26344] //packages/modules/adb/libs/libadbd_fs:libadbd_fs clang++ adbd_fs.cpp [linux_glibc] (priority: 10)
 == out/error.log
