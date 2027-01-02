@@ -88,10 +88,19 @@ Wired up in this tree:
 - `recovery/root/init.recovery.wifi.rc`: `sys.aera.wlan.up=1` trigger,
   `vendor.exynos-wifi-sh` (driver bring-up) and `wpa_supplicant` services
 - `recovery/root/system/bin/exynos_wifi_init`: mounts `/vendor` if needed,
-  finds fw/nvram, insmods `cfg80211.ko` + `dhd.ko` (with explicit
-  `firmware_path`/`nvram_path` params), waits for `wlan0`
-- `recovery/root/system/bin/wpa_supplicant_wrapper`: waits for `wlan0`,
-  then `wpa_supplicant -Dnl80211 -iwlan0 -O/tmp/recovery/sockets`
+  finds fw/nvram/CLM, writes them into the dhd module parameters
+  (`/sys/module/dhd/parameters/{firmware_path,nvram_path,clm_path}`) and
+  brings `wlan0` up - dhd registers `wlan0` at boot with the chip powered
+  **off**, and only downloads firmware when userspace sets those paths and
+  opens the interface (`dhd_open -> wl_android_wifi_on`; the driver clears
+  the params again after copying them, so they are written before every
+  wifi-on). IFF_UP on `wlan0` means "firmware loaded". `nvram_net.txt` is
+  staged as `/tmp/wifi/nvram.txt` because the driver is built with
+  `DHD_USE_SINGLE_NVRAM_FILE` (rewrites the path to `nvram.txt`).
+- `recovery/root/system/bin/wpa_supplicant_wrapper`: waits for the
+  `vendor.exynos-wifi-sh` oneshot to finish (or runs `exynos_wifi_init`
+  itself), then waits for IFF_UP, then
+  `wpa_supplicant -Dnl80211 -iwlan0 -O/tmp/recovery/sockets`
 - `recovery/root/system/etc/wifi/wpa_supplicant.conf` (+ a ramdisk
   fallback staged at `recovery/root/vendor/etc/wifi/` for AERA's
   wlan.cpp config check)
@@ -105,17 +114,22 @@ build enablers, no BakaSU/KSU code), whose stock
 (=y, `bcmdhd_101_16`). No module staging is needed;
 `recovery/root/system/lib/modules/` is kept only as a fallback slot (see
 its README.md). The `firmware_class.path=/vendor/etc/wifi` kernel-cmdline
-entry plus `ueventd.rc`'s `firmware_directories` make `request_firmware()`
-resolve `bcmdhd_sta.bin` / `nvram_net.txt_m` from the mounted `/vendor`.
+entry plus `ueventd.rc`'s `firmware_directories` cover any
+`request_firmware()` lookups from the mounted `/vendor`.
 
 Manual test from adb:
 
 ```sh
 setprop sys.aera.wlan.up 1          # driver + supplicant come up
 getprop init.svc.wpa_supplicant     # running
+cat /sys/class/net/wlan0/flags      # IFF_UP (0x1) set = firmware loaded
+dmesg | grep -E "exynos_wifi_init|dhd_update_fw|wl_android_wifi_on"
 wpa_cli -p /tmp/recovery/sockets -i wlan0 scan
 wpa_cli -p /tmp/recovery/sockets -i wlan0 scan_results
 ```
+
+When reporting a WiFi problem, tap the Wi-Fi toggle *first* and export the
+recovery log *afterwards* - the bring-up only logs to kmsg when it runs.
 
 ## Credits
 
